@@ -75,6 +75,10 @@
       "name": "Account Deletion Requests"
     },
     {
+      "name": "Account Request Config",
+      "description": "Use these APIs to get and update who may submit a standalone human account request. These APIs are experimental\nand require the `X-SailPoint-Experimental` header.\n"
+    },
+    {
       "name": "Account Usages",
       "description": "Use this API to implement account usage insight functionality.\nWith this functionality in place, administrators can gather information and insights about how their tenants' source accounts are being used.\nThis allows organizations to get the information they need to start optimizing and securing source account usage.\n"
     },
@@ -6251,6 +6255,187 @@
             "$ref": "#/components/responses/500"
           }
         }
+      }
+    },
+    "/accounts/v2/account-request-config": {
+      "get": {
+        "summary": "Get account request config",
+        "description": "Get the tenant configuration that controls who may submit a standalone human account request. The first read for a tenant creates the configuration with every option false.",
+        "operationId": "getAccountRequestConfigV2",
+        "tags": [
+          "Account Request Config"
+        ],
+        "parameters": [
+          {
+            "name": "X-SailPoint-Experimental",
+            "in": "header",
+            "description": "Use this header to enable this experimental API.",
+            "example": "true",
+            "schema": {
+              "type": "string",
+              "default": "true"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Account request configuration for the tenant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/accountrequestconfig"
+                },
+                "examples": {
+                  "AccountRequestConfig": {
+                    "value": {
+                      "allowRequestForSelf": false,
+                      "requestOnBehalfOfConfig": {
+                        "allowRequestOnBehalfOfAnyoneByAnyone": false,
+                        "allowRequestOnBehalfOfEmployeeByManager": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        },
+        "security": [
+          {
+            "userAuth": [
+              "idn:account-request-config:read"
+            ]
+          },
+          {
+            "applicationAuth": [
+              "idn:account-request-config:read"
+            ]
+          }
+        ],
+        "x-sailpoint-userLevels": [
+          "ORG_ADMIN"
+        ]
+      },
+      "patch": {
+        "summary": "Update account request config",
+        "description": "Update who may submit a standalone human account request. The body is a JSON Patch document. Each operation must replace one of `/allowRequestForSelf`, `/requestOnBehalfOfConfig/allowRequestOnBehalfOfAnyoneByAnyone`, or `/requestOnBehalfOfConfig/allowRequestOnBehalfOfEmployeeByManager` with a boolean. A request with any other path or operation returns 400 and leaves the stored configuration unchanged.",
+        "operationId": "updateAccountRequestConfigV2",
+        "tags": [
+          "Account Request Config"
+        ],
+        "parameters": [
+          {
+            "name": "X-SailPoint-Experimental",
+            "in": "header",
+            "description": "Use this header to enable this experimental API.",
+            "example": "true",
+            "schema": {
+              "type": "string",
+              "default": "true"
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "JSON Patch operations, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/jsonpatchoperation"
+                }
+              },
+              "examples": {
+                "AllowRequestForSelf": {
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "/allowRequestForSelf",
+                      "value": true
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated account request configuration for the tenant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/accountrequestconfig"
+                },
+                "examples": {
+                  "AccountRequestConfig": {
+                    "value": {
+                      "allowRequestForSelf": true,
+                      "requestOnBehalfOfConfig": {
+                        "allowRequestOnBehalfOfAnyoneByAnyone": false,
+                        "allowRequestOnBehalfOfEmployeeByManager": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        },
+        "security": [
+          {
+            "userAuth": [
+              "idn:account-request-config:update"
+            ]
+          },
+          {
+            "applicationAuth": [
+              "idn:account-request-config:update"
+            ]
+          }
+        ],
+        "x-sailpoint-userLevels": [
+          "ORG_ADMIN"
+        ]
       }
     },
     "/account-usages/v1/{accountId}/summaries": {
@@ -108788,6 +108973,37 @@
             "description": "Id of the account request",
             "type": "string",
             "example": "2d81808474683da6017468693c260196"
+          }
+        }
+      },
+      "accountrequestconfig": {
+        "type": "object",
+        "title": "Account Request Config",
+        "description": "Who may submit a standalone human account request.",
+        "properties": {
+          "allowRequestForSelf": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, a user can request a new human account for themselves.",
+            "example": false
+          },
+          "requestOnBehalfOfConfig": {
+            "type": "object",
+            "description": "Who may request a human account for someone else. Independent of allowRequestForSelf.",
+            "properties": {
+              "allowRequestOnBehalfOfAnyoneByAnyone": {
+                "type": "boolean",
+                "default": false,
+                "description": "When true, any user can request a human account for any other user.",
+                "example": false
+              },
+              "allowRequestOnBehalfOfEmployeeByManager": {
+                "type": "boolean",
+                "default": false,
+                "description": "When true, a manager can request a human account for a direct report.",
+                "example": false
+              }
+            }
           }
         }
       },
