@@ -4,13 +4,19 @@ description: |-
 
   The `*` value does not include the `workflowsummaries` index. To search workflow summaries, specify `workflowsummaries` explicitly.
 type: string
+x-sailpoint-lint-ignore:
+  schema-enum-values-must-be-upper-snake-case: These are the search service's index names. Clients send these exact lowercase values, so they cannot be converted to UPPER_SNAKE_CASE.
 enum:
   - accessprofiles
   - accountactivities
+  - connections
   - entitlements
   - events
   - identities
+  - machineidentities
+  - resources
   - roles
+  - workflowexecutions
   - workflowsummaries
   - '*'
 example: identities

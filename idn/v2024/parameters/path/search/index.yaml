@@ -3,16 +3,20 @@ name: index
 description: |
   The index from which to fetch the specified document.
 
-  The currently supported index names are: *accessprofiles*, *accountactivities*, *entitlements*, *events*, *identities*, *roles*, and *workflowsummaries*.
+  The currently supported index names are: *accessprofiles*, *accountactivities*, *connections*, *entitlements*, *events*, *identities*, *machineidentities*, *resources*, *roles*, *workflowexecutions*, and *workflowsummaries*.
 schema:
   type: string
   enum:
     - accessprofiles
     - accountactivities
+    - connections
     - entitlements
     - events
     - identities
+    - machineidentities
+    - resources
     - roles
+    - workflowexecutions
     - workflowsummaries
 required: true
 example: identities
