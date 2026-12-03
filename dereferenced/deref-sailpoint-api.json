@@ -49727,13 +49727,12 @@
             "in": "path",
             "name": "identity-profile-id",
             "schema": {
-              "type": "string",
-              "format": "uuid"
+              "type": "string"
             },
             "required": true,
             "x-sailpoint-resource-operation-id": "listIdentityProfilesV1",
             "description": "Identity profile ID.",
-            "example": "2b838de9-db9b-abcf-e646-d4f274ad4238"
+            "example": "2b838de9db9babcfe646d4f274ad4238"
           }
         ],
         "responses": {
@@ -49795,8 +49794,7 @@
             "in": "path",
             "name": "identity-profile-id",
             "schema": {
-              "type": "string",
-              "format": "uuid"
+              "type": "string"
             },
             "required": true,
             "x-sailpoint-resource-operation-id": "listIdentityProfilesV1",
@@ -49864,8 +49862,7 @@
             "in": "path",
             "name": "identity-profile-id",
             "schema": {
-              "type": "string",
-              "format": "uuid"
+              "type": "string"
             },
             "required": true,
             "x-sailpoint-resource-operation-id": "listIdentityProfilesV1",
@@ -49970,13 +49967,12 @@
             "in": "path",
             "name": "identity-profile-id",
             "schema": {
-              "type": "string",
-              "format": "uuid"
+              "type": "string"
             },
             "required": true,
             "x-sailpoint-resource-operation-id": "listIdentityProfilesV1",
             "description": "The Identity Profile ID.",
-            "example": "2b838de9-db9b-abcf-e646-d4f274ad4238"
+            "example": "2b838de9db9babcfe646d4f274ad4238"
           }
         ],
         "responses": {
@@ -50044,8 +50040,7 @@
             "in": "path",
             "name": "identity-profile-id",
             "schema": {
-              "type": "string",
-              "format": "uuid"
+              "type": "string"
             },
             "required": true,
             "x-sailpoint-resource-operation-id": "listIdentityProfilesV1",
@@ -131921,12 +131916,13 @@
         "properties": {
           "taskResultId": {
             "type": "string",
-            "format": "uuid",
+            "default": "",
             "description": "Task result ID.",
-            "example": "2b838de9-db9b-abcf-e646-d4f274ad4238"
+            "example": "2b838de9db9babcfe646d4f274ad4238"
           },
           "reportName": {
             "type": "string",
+            "default": "",
             "example": "My annual report",
             "description": "Report name."
           }
@@ -132260,10 +132256,12 @@
       "identitypreviewrequest": {
         "type": "object",
         "title": "Identity Preview Request",
+        "required": [
+          "identityId"
+        ],
         "properties": {
           "identityId": {
             "type": "string",
-            "format": "uuid",
             "example": "2c9180857893f12901789445619b0366",
             "description": "The Identity id"
           },
