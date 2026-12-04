@@ -625,6 +625,10 @@ tags:
       A governance group is a group of users that can make governance decisions about access. If your organization has the Access Request or Certifications service, you can configure governance groups to review access requests or certifications. A governance group can determine whether specific access is appropriate for a user.
 
       Refer to [Creating and Managing Governance Groups](https://documentation.sailpoint.com/saas/help/common/users/governance_groups.html) for more information about how to build Governance Groups in the visual builder in the SailPoint Identity Security UI.
+  - name: Human Account Requests
+    description: |
+      Use these APIs to submit a standalone human account request and to read its status. These APIs are experimental
+      and require the `X-SailPoint-Experimental` header.
   - name: Human Account Subtypes
     description: |
       Use these APIs to get, create, update, and delete human account subtypes for sources, and to get and update
@@ -5876,11 +5880,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
-  /accounts/v2/account-request-config:
+  /accounts/v1/account-request-config:
     get:
       summary: Get account request config
       description: Get the tenant configuration that controls who may submit a standalone human account request. The first read for a tenant creates the configuration with every option false.
-      operationId: getAccountRequestConfigV2
+      operationId: getAccountRequestConfigV1
       tags:
         - Account Request Config
       parameters:
@@ -5928,7 +5932,7 @@ paths:
     patch:
       summary: Update account request config
       description: Update who may submit a standalone human account request. The body is a JSON Patch document. Each operation must replace one of `/allowRequestForSelf`, `/requestOnBehalfOfConfig/allowRequestOnBehalfOfAnyoneByAnyone`, or `/requestOnBehalfOfConfig/allowRequestOnBehalfOfEmployeeByManager` with a boolean. A request with any other path or operation returns 400 and leaves the stored configuration unchanged.
-      operationId: updateAccountRequestConfigV2
+      operationId: updateAccountRequestConfigV1
       tags:
         - Account Request Config
       parameters:
@@ -5944,7 +5948,7 @@ paths:
         required: true
         description: JSON Patch operations, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).
         content:
-          application/json-patch+json:
+          application/json:
             schema:
               type: array
               items:
@@ -30377,6 +30381,151 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+  /accounts/v1/account-requests/human-account-create:
+    post:
+      x-sailpoint-lint-ignore:
+        path-create-operations-must-return-201: Accepts the request and returns 202. Callers poll the status path for the result.
+      summary: Submit human account create request
+      description: |-
+        Submit a request for a new account of a HUMAN account subtype, for the caller or for another identity. A successful request is accepted and starts the account-create workflow. Follow it with `GET /accounts/v1/account-requests/human-account-create/{accountRequestId}`.
+        The tenant account request configuration decides who may submit. A self-request requires `allowRequestForSelf`. A request for someone else requires `allowRequestOnBehalfOfAnyoneByAnyone`, or `allowRequestOnBehalfOfEmployeeByManager` when the caller is that identity's manager. The subtype must be a HUMAN account subtype whose account creation is enabled, and its source must support provisioning. While human account provisioning is disabled, this endpoint returns 404.
+      operationId: createHumanAccountRequestV1
+      tags:
+        - Human Account Requests
+      parameters:
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: 'true'
+          required: true
+      requestBody:
+        required: true
+        description: The identity, human account subtype, and optional form input for the account to create.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/humanaccountcreaterequest'
+            examples:
+              HumanAccountCreateRequest:
+                value:
+                  identityId: 2c91808568c529c60168cca6f90c1313
+                  subtypeId: 38453251-6be2-5f8f-df93-5ce19e295838
+                  formId: f5dd23fe-3414-42b7-bb1c-869400ad7a10
+                  userInput:
+                    department: Engineering
+                    location: Austin
+      responses:
+        '202':
+          description: The request was accepted. Use accountRequestId to read its status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/humanaccountcreateresponse'
+              examples:
+                HumanAccountCreateResponse:
+                  value:
+                    accountRequestId: 2d81808474683da6017468693c260196
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+      security:
+        - userAuth:
+            - idn:account-request:create
+        - applicationAuth:
+            - idn:account-request:create
+      x-sailpoint-userLevels:
+        - USER
+        - ORG_ADMIN
+        - SOURCE_ADMIN
+        - HELPDESK
+  /accounts/v1/account-requests/human-account-create/{accountRequestId}:
+    get:
+      summary: Get human account create request
+      description: Get the status of a human account create request. The caller must be the requester, the identity the account is for, or an admin. An unknown id, or the id of another kind of request, is not found. While human account provisioning is disabled, this endpoint returns 404.
+      operationId: getHumanAccountRequestV1
+      tags:
+        - Human Account Requests
+      parameters:
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: 'true'
+          required: true
+        - in: path
+          name: accountRequestId
+          schema:
+            type: string
+          required: true
+          x-sailpoint-resource-operation-id: createHumanAccountRequestV1
+          description: Id returned when the human account create request was submitted.
+          example: 2d81808474683da6017468693c260196
+      responses:
+        '200':
+          description: Status of the human account create request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/humanaccountcreatestatus'
+              examples:
+                HumanAccountCreateStatus:
+                  value:
+                    accountRequestId: 2d81808474683da6017468693c260196
+                    requestType: CREATE_HUMAN_ACCOUNT
+                    createdAt: '2026-11-01T10:15:30Z'
+                    completedAt: '2026-11-01T11:05:01Z'
+                    overallStatus: SUCCESS
+                    requester:
+                      type: IDENTITY
+                      id: 2c91808568c529c60168cca6f90c1313
+                      name: William Wilson
+                    approvalRequestId: 90a7b947-578b-4285-98dc-5d5d01c7b736
+                    accountRequestPhases:
+                      - name: APPROVAL_PHASE
+                        state: APPROVED
+                        started: '2026-11-01T10:16:00Z'
+                        finished: '2026-11-01T11:00:00Z'
+                      - name: PROVISIONING_PHASE
+                        state: PASSED
+                        started: '2026-11-01T11:01:00Z'
+                        finished: '2026-11-01T11:05:00Z'
+                    errorDetails: null
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+      security:
+        - userAuth:
+            - idn:account-request-status:read
+        - applicationAuth:
+            - idn:account-request-status:read
+      x-sailpoint-userLevels:
+        - USER
+        - ORG_ADMIN
+        - SOURCE_ADMIN
+        - HELPDESK
   /accounts/v2/sources/{sourceId}/subtypes:
     get:
       x-sailpoint-lint-ignore:
@@ -93613,6 +93762,158 @@ components:
         - id: 464ae7bf791e49fdb74606a2e4a89635
           status: 204
           description: Identity deleted from Governance Group members list.
+    humanaccountcreaterequest:
+      type: object
+      title: Human Account Create Request
+      description: Body of a request for a new account of a HUMAN account subtype.
+      required:
+        - identityId
+        - subtypeId
+      properties:
+        identityId:
+          type: string
+          description: Id of the identity the account is requested for.
+          example: 2c91808568c529c60168cca6f90c1313
+        subtypeId:
+          type: string
+          description: Id of the HUMAN account subtype of the account. Account creation must be enabled on this subtype.
+          example: 38453251-6be2-5f8f-df93-5ce19e295838
+        formId:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: There is no default form. When formId is omitted, the request has no form.
+          type: string
+          description: Id of the form the user filled in. Omit this when the request has no form.
+          example: f5dd23fe-3414-42b7-bb1c-869400ad7a10
+        userInput:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: There is no default input. When userInput is omitted, the request has no form input.
+          type: object
+          additionalProperties: true
+          description: Input collected from the user through the form.
+          example:
+            department: Engineering
+            location: Austin
+    humanaccountcreateresponse:
+      type: object
+      title: Human Account Create Response
+      description: Accepted human account create request.
+      required:
+        - accountRequestId
+      properties:
+        accountRequestId:
+          type: string
+          description: Id of the tracking task for this request. Use it to read the request status.
+          example: 2d81808474683da6017468693c260196
+    humanaccountrequestphase:
+      type: object
+      title: Human Account Request Phase
+      description: One phase of a human account create request.
+      properties:
+        name:
+          type: string
+          description: Phase of the request.
+          enum:
+            - APPROVAL_PHASE
+            - PROVISIONING_PHASE
+          example: APPROVAL_PHASE
+        state:
+          type: string
+          description: State of this phase.
+          enum:
+            - NOT_STARTED
+            - PENDING
+            - CANCELLED
+            - APPROVED
+            - AUTO_APPROVED
+            - REJECTED
+            - EXPIRED
+            - PASSED
+            - FAILED
+            - SKIPPED
+          example: APPROVED
+        started:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          description: Date and time this phase started. Null when the phase has not started.
+          example: '2026-11-01T10:16:00Z'
+        finished:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          description: Date and time this phase finished. Null when the phase has not finished.
+          example: '2026-11-01T11:00:00Z'
+    humanaccountcreatestatus:
+      type: object
+      title: Human Account Create Status
+      description: Status of a human account create request, read from its tracking task.
+      properties:
+        accountRequestId:
+          type: string
+          description: Id of the human account create request.
+          example: 2d81808474683da6017468693c260196
+        requestType:
+          type: string
+          description: Kind of account request. Human account creation is CREATE_HUMAN_ACCOUNT.
+          example: CREATE_HUMAN_ACCOUNT
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Date and time the request was created.
+          example: '2026-11-01T10:15:30Z'
+        completedAt:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          description: Date and time the request completed. Null while the request is still in progress.
+          example: '2026-11-01T11:05:01Z'
+        overallStatus:
+          type: string
+          description: 'Overall status of the request. PENDING while provisioning has not finished. Otherwise the tracking task completion status: SUCCESS, WARNING, ERROR, TERMINATED, or TEMPERROR.'
+          enum:
+            - PENDING
+            - SUCCESS
+            - WARNING
+            - ERROR
+            - TERMINATED
+            - TEMPERROR
+          example: SUCCESS
+        requester:
+          allOf:
+            - $ref: '#/components/schemas/basereferencedto'
+            - description: The identity who submitted the request.
+              example:
+                type: IDENTITY
+                id: 2c91808568c529c60168cca6f90c1313
+                name: William Wilson
+        approvalRequestId:
+          type: string
+          nullable: true
+          description: Id of the approval request. Null when the request has no approval.
+          example: 90a7b947-578b-4285-98dc-5d5d01c7b736
+        accountRequestPhases:
+          type: array
+          description: Approval and provisioning phases of the request, in that order.
+          items:
+            $ref: '#/components/schemas/humanaccountrequestphase'
+          example:
+            - name: APPROVAL_PHASE
+              state: APPROVED
+              started: '2026-11-01T10:16:00Z'
+              finished: '2026-11-01T11:00:00Z'
+            - name: PROVISIONING_PHASE
+              state: PASSED
+              started: '2026-11-01T11:01:00Z'
+              finished: '2026-11-01T11:05:00Z'
+        errorDetails:
+          type: string
+          nullable: true
+          description: Error recorded on the request. Null when the request has no error.
+          example: Provisioning failed for source 6d0458373bec4b4b80460992b76016da
     humanaccountsubtype:
       type: object
       title: Human Account Subtype
