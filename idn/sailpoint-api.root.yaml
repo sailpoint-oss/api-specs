@@ -1128,7 +1128,9 @@ tags:
     Use these APIs to configure JIT provisioning activation policy for the tenant.
 
     OAuth scopes: **idn:jit-policy:read** and **idn:jit-policy:manage** (get config), **idn:jit-policy:update** and
-    **idn:jit-policy:manage** (update config). JIT activation workflow APIs use **idn:jit-activation-workflow:***
+    **idn:jit-policy:manage** (update config). Ticket and notification configuration uses
+    **idn:jit-config:read**, **idn:jit-config:create**, and **idn:jit-config:update**.
+    JIT activation workflow APIs use **idn:jit-activation-workflow:***
     scopes (activate, extend, deactivate, manage, and **idn:jit-activation-workflow-internal:manage**).
 
     For REST contract details, use the JIT Access operations in this specification and the [SailPoint API
@@ -1137,6 +1139,7 @@ tags:
   description: |
     Use this API to start and manage Just-In-Time (JIT) Privileged activation workflows for entitlement connections,
     and to read and submit activation frictions.
+    Cancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.
 - name: Lifecycle States
   description: >
     Use this API to implement and customize lifecycle state functionality.
@@ -3427,10 +3430,26 @@ paths:
     $ref: ./apis/intelligence/paths/intelligence-v1-response-actions.yaml
   /intelligence/v1/response-actions/{id}/status:
     $ref: ./apis/intelligence/paths/intelligence-v1-response-actions-by-id-status.yaml
-  /jit-activation-config/v1/{configType}:
-    $ref: ./apis/jit-access/paths/jit-activation-config-v1-by-configtype.yaml
+  /jit-activation-config/v1:
+    $ref: ./apis/jit-access/paths/jit-activation-config-v1.yaml
+  /jit-activation-config/v1/notification:
+    $ref: ./apis/jit-access/paths/jit-activation-config-v1-notification.yaml
+  /jit-activation-config/v1/notification/{configId}:
+    $ref: ./apis/jit-access/paths/jit-activation-config-v1-notification-by-configid.yaml
+  /jit-activation-config/v1/policy:
+    $ref: ./apis/jit-access/paths/jit-activation-config-v1-policy.yaml
+  /jit-activation-config/v1/ticket:
+    $ref: ./apis/jit-access/paths/jit-activation-config-v1-ticket.yaml
+  /jit-activation-config/v1/ticket/validate-reference:
+    $ref: ./apis/jit-access/paths/jit-activation-config-v1-ticket-validate-reference.yaml
+  /jit-activation-config/v1/ticket/{configId}/test-connection:
+    $ref: ./apis/jit-access/paths/jit-activation-config-v1-ticket-test-connection.yaml
+  /jit-activation-config/v1/ticket/{configId}:
+    $ref: ./apis/jit-access/paths/jit-activation-config-v1-ticket-by-configid.yaml
   /jit-activations/v1/activate:
     $ref: ./apis/jit-activations/paths/jit-activations-v1-activate.yaml
+  /jit-activations/v1/cancel:
+    $ref: ./apis/jit-activations/paths/jit-activations-v1-cancel.yaml
   /jit-activations/v1/deactivate:
     $ref: ./apis/jit-activations/paths/jit-activations-v1-deactivate.yaml
   /jit-activations/v1/extend:

@@ -10,9 +10,6 @@ get:
     **idn:jit-activation-workflow:manage**. The JWT identity id must match the
     activation identity.
 
-    Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or
-    **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.
-
     Returns HTTP 404 when the activation does not exist.
   security:
   - userAuth:
@@ -33,7 +30,7 @@ get:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
       default: true
@@ -135,6 +132,8 @@ get:
     '500':
       $ref: ../../shared/responses/500.yaml
 patch:
+  x-sailpoint-lint-ignore:
+    path-response-codes-must-be-standard: Request bodies larger than 16 KB return HTTP 413.
   operationId: patchJitActivationFrictionsV1
   tags:
   - JIT Activations
@@ -145,9 +144,6 @@ patch:
     Requires OAuth scope **idn:jit-activation-workflow:activate** or
     **idn:jit-activation-workflow:manage**. The JWT identity id must match the
     activation identity.
-
-    Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or
-    **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.
 
     Request bodies larger than 16 KB return HTTP 413.
   security:
@@ -169,7 +165,7 @@ patch:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
       default: true

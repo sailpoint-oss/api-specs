@@ -13,6 +13,7 @@ info:
     name: MIT
     url: https://opensource.org/licenses/MIT
   version: v1
+  x-audience: external-public
 servers:
   - url: https://{tenant}.api.identitynow.com
     description: This is the production API server.
@@ -33,10 +34,13 @@ tags:
       to read and submit activation frictions, and to search activation history.
 
       OAuth scopes: **idn:jit-activation-workflow:*** (activate, extend, deactivate, manage) for workflow APIs.
+      Cancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.
       **idn:jit-activation-history:read** (admin history view) and **idn:jit-activation-history-self:read** (self history view).
 paths:
   /jit-activations/v1/activate:
     $ref: ./paths/jit-activations-v1-activate.yaml
+  /jit-activations/v1/cancel:
+    $ref: ./paths/jit-activations-v1-cancel.yaml
   /jit-activations/v1/deactivate:
     $ref: ./paths/jit-activations-v1-deactivate.yaml
   /jit-activations/v1/extend:

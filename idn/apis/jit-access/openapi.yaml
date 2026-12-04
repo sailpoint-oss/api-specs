@@ -1,4 +1,6 @@
 openapi: 3.0.1
+x-sailpoint-lint-ignore:
+  path-resource-names-must-be-plural: The service and the tenant-settings UI call /ticket/{configId}, /ticket/{configId}/test-connection, and /notification/{configId}. A plural segment would be a different URL.
 info:
   title: SailPoint Identity Security API - JIT Access
   description: >-
@@ -13,6 +15,7 @@ info:
     name: MIT
     url: https://opensource.org/licenses/MIT
   version: v1
+  x-audience: external-public
 servers:
   - url: https://{tenant}.api.identitynow.com
     description: This is the production API server.
@@ -32,14 +35,30 @@ tags:
       Use these APIs to configure JIT provisioning activation policy for the tenant.
 
       OAuth scopes: **idn:jit-policy:read** and **idn:jit-policy:manage** (get config), **idn:jit-policy:update** and
-      **idn:jit-policy:manage** (update config). JIT activation workflow APIs use **idn:jit-activation-workflow:***
+      **idn:jit-policy:manage** (update config). Ticket and notification configuration uses
+      **idn:jit-config:read**, **idn:jit-config:create**, and **idn:jit-config:update**.
+      JIT activation workflow APIs use **idn:jit-activation-workflow:***
       scopes (activate, extend, deactivate, manage, and **idn:jit-activation-workflow-internal:manage**).
 
       For REST contract details, use the JIT Access operations in this specification and the [SailPoint API
       documentation](https://developer.sailpoint.com/docs/api/).
 paths:
-  /jit-activation-config/v1/{configType}:
-    $ref: ./paths/jit-activation-config-v1-by-configtype.yaml
+  /jit-activation-config/v1:
+    $ref: ./paths/jit-activation-config-v1.yaml
+  /jit-activation-config/v1/notification:
+    $ref: ./paths/jit-activation-config-v1-notification.yaml
+  /jit-activation-config/v1/notification/{configId}:
+    $ref: ./paths/jit-activation-config-v1-notification-by-configid.yaml
+  /jit-activation-config/v1/policy:
+    $ref: ./paths/jit-activation-config-v1-policy.yaml
+  /jit-activation-config/v1/ticket:
+    $ref: ./paths/jit-activation-config-v1-ticket.yaml
+  /jit-activation-config/v1/ticket/validate-reference:
+    $ref: ./paths/jit-activation-config-v1-ticket-validate-reference.yaml
+  /jit-activation-config/v1/ticket/{configId}/test-connection:
+    $ref: ./paths/jit-activation-config-v1-ticket-test-connection.yaml
+  /jit-activation-config/v1/ticket/{configId}:
+    $ref: ./paths/jit-activation-config-v1-ticket-by-configid.yaml
 security:
   - userAuth:
       - sp:scopes:all

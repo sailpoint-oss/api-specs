@@ -7,10 +7,8 @@ get:
     Returns the tenant's current JIT activation policy configuration, including governed entitlement IDs, activation and
     extension time limits, default periods, notification settings, and whether the policy applies to future assignments.
 
-
-    The tenant comes from the authenticated request context (not the URL). Use **configType** to select which
-    configuration to read. Returns **404** if that configuration has not been stored yet.
-
+    The tenant comes from the authenticated request context (not the URL). Returns **404** if the policy has not been stored
+    yet.
 
     **User level:** POLICY_ADMIN (policy administrator).
   security:
@@ -20,20 +18,10 @@ get:
   x-sailpoint-userLevels:
   - POLICY_ADMIN
   parameters:
-  - in: path
-    name: configType
-    required: true
-    schema:
-      type: string
-      enum:
-      - policy
-    description: |
-      Configuration kind to read. Only **policy** (JIT activation policy) is supported today.
-    example: policy
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
       default: true
@@ -69,12 +57,10 @@ patch:
     as JSON Patch: **op**, **path**, **value**). Use this to change entitlement lists, max/default activation and
     extension durations, notification recipients or template, and the apply-to-future-assignments flag.
 
-
     The body must be a non-empty array. Only **replace** is supported; each **path** must be one of the values
-    documented on the request item schema. The tenant is taken from the request context. **configType** selects which
-    configuration to update. Returns **404** if the configuration does not exist, or **400** for an empty body, unknown
-    **configType**, or invalid path/value.
-
+    documented on the request item schema. The tenant is taken from the request context. 
+    Returns **404** if the configuration does not exist, or **400**
+    for an empty body or an invalid path or value.
 
     **User level:** POLICY_ADMIN (policy administrator).
   security:
@@ -84,20 +70,10 @@ patch:
   x-sailpoint-userLevels:
   - POLICY_ADMIN
   parameters:
-  - in: path
-    name: configType
-    required: true
-    schema:
-      type: string
-      enum:
-      - policy
-    description: |
-      Configuration kind to update. Only **policy** (JIT activation policy) is supported today.
-    example: policy
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
       default: true
