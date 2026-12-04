@@ -712,7 +712,7 @@ tags:
   - name: JIT Access
     description: |
       Use these APIs to configure JIT provisioning activation policy for the tenant.
-      OAuth scopes: **idn:jit-policy:read** and **idn:jit-policy:manage** (get config), **idn:jit-policy:update** and **idn:jit-policy:manage** (update config). JIT activation workflow APIs use **idn:jit-activation-workflow:*** scopes (activate, extend, deactivate, manage, and **idn:jit-activation-workflow-internal:manage**).
+      OAuth scopes: **idn:jit-policy:read** and **idn:jit-policy:manage** (get config), **idn:jit-policy:update** and **idn:jit-policy:manage** (update config). Ticket and notification configuration uses **idn:jit-config:read**, **idn:jit-config:create**, and **idn:jit-config:update**. JIT activation workflow APIs use **idn:jit-activation-workflow:*** scopes (activate, extend, deactivate, manage, and **idn:jit-activation-workflow-internal:manage**).
       For REST contract details, use the JIT Access operations in this specification and the [SailPoint API documentation](https://developer.sailpoint.com/docs/api/).
   - name: JIT Activation Convert
     description: |
@@ -726,6 +726,7 @@ tags:
       to read and submit activation frictions, and to search activation history.
 
       OAuth scopes: **idn:jit-activation-workflow:*** (activate, extend, deactivate, manage) for workflow APIs.
+      Cancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.
       **idn:jit-activation-history:read** (admin history view) and **idn:jit-activation-history-self:read** (self history view).
   - name: Launchers
     description: |
@@ -38039,7 +38040,327 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/errorresponsedto'
-  /jit-activation-config/v1/{configType}:
+  /jit-activation-config/v1:
+    get:
+      x-sailpoint-lint-ignore:
+        path-list-endpoints-must-support-pagination: gov-jit-access returns exactly three config kinds (policy, ticket, notification). The API does not support offset or limit.
+      operationId: getJitActivationConfigsV1
+      tags:
+        - JIT Access
+      summary: Get JIT activation configurations
+      description: |
+        Returns the tenant's policy, ticket, and notification JIT activation configurations.
+
+        The tenant comes from the authenticated request context. Requires **idn:jit-config:read**.
+
+        A successful response is a JSON array of three entries in order: policy, ticket, and notification.
+        Each entry has top-level **type** and **config**. Policy **config** is one object. Ticket and
+        notification **config** are arrays of stored rows and may be empty. Notification rows are one per
+        stored subtype. When the policy configuration has not been stored, the service returns **404**
+        with an empty body.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:read
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      responses:
+        '200':
+          description: |
+            Policy, ticket, and notification entries. Each entry uses **type** and **config** as documented
+            on the response schema.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitactivationconfigsresponse'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+  /jit-activation-config/v1/notification:
+    get:
+      operationId: getJitNotificationActivationConfigV1
+      tags:
+        - JIT Access
+      summary: List JIT notification configurations
+      description: |
+        Returns every notification configuration for the tenant, one row per subtype.
+
+        Requires **idn:jit-config:read**. 
+
+        HTTP 200 includes **type** **notification** and a **config** array. The array is empty when the
+        tenant has no notification configuration. This operation does not return 404 for an empty list.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:read
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      responses:
+        '200':
+          description: Notification configurations for the tenant. The config array may be empty.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitactivationconfignotificationitem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+    post:
+      x-sailpoint-lint-ignore:
+        path-create-operations-must-return-201: The service returns 200 with the saved row.
+      operationId: createJitNotificationActivationConfigV1
+      tags:
+        - JIT Access
+      summary: Create JIT notification configuration
+      description: |
+        Creates a notification configuration for the tenant.
+
+        The response is HTTP 200, not 201. **config** contains the saved row.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:create
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/jitnotificationconfigcreaterequest'
+      responses:
+        '200':
+          description: The created notification configuration, wrapped with type notification.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitactivationconfignotificationitem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+  /jit-activation-config/v1/notification/{configId}:
+    get:
+      operationId: getJitNotificationActivationConfigByIdV1
+      tags:
+        - JIT Access
+      summary: Get a JIT notification configuration
+      description: |
+        Returns one notification configuration by id.
+
+        **configId** must be a UUID. Requires **idn:jit-config:read**. A missing row returns **404** with an empty body.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:read
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - in: path
+          name: configId
+          required: true
+          x-sailpoint-resource-operation-id: getJitNotificationActivationConfigV1
+          schema:
+            type: string
+            format: uuid
+          description: Notification configuration id.
+          example: 8a9b0c1d-2e3f-4a5b-6c7d-8e9f0a1b2c3d
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      responses:
+        '200':
+          description: The notification configuration, wrapped with type notification. config has one element.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitactivationconfignotificationitem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+    patch:
+      operationId: patchJitNotificationActivationConfigV1
+      tags:
+        - JIT Access
+      summary: Update a JIT notification configuration
+      description: |
+        Updates one notification configuration by applying one or more **replace** operations.
+
+        **configId** must be a UUID. A missing row returns **404** with an empty body.
+        The response is the updated row.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:update
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - in: path
+          name: configId
+          required: true
+          x-sailpoint-resource-operation-id: getJitNotificationActivationConfigV1
+          schema:
+            type: string
+            format: uuid
+          description: Notification configuration id.
+          example: 8a9b0c1d-2e3f-4a5b-6c7d-8e9f0a1b2c3d
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              minItems: 1
+              items:
+                $ref: '#/components/schemas/jitactivationconfigresourcepatchoperation'
+      responses:
+        '200':
+          description: The updated notification configuration, wrapped with type notification. config has one element.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitactivationconfignotificationitem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+    delete:
+      operationId: deleteJitNotificationActivationConfigV1
+      tags:
+        - JIT Access
+      summary: Delete a JIT notification configuration
+      description: |
+        Deletes one notification configuration.
+
+        **configId** must be a UUID. A missing row returns **404** with an empty body. A successful
+        delete returns **204** with an empty body.
+
+        Requires **idn:jit-config:update**. There is no separate delete scope.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:update
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - in: path
+          name: configId
+          required: true
+          x-sailpoint-resource-operation-id: getJitNotificationActivationConfigV1
+          schema:
+            type: string
+            format: uuid
+          description: Notification configuration id.
+          example: 8a9b0c1d-2e3f-4a5b-6c7d-8e9f0a1b2c3d
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+  /jit-activation-config/v1/policy:
     get:
       operationId: getJitActivationConfigV1
       tags:
@@ -38047,9 +38368,7 @@ paths:
       summary: Get JIT activation policy configuration
       description: |
         Returns the tenant's current JIT activation policy configuration, including governed entitlement IDs, activation and extension time limits, default periods, notification settings, and whether the policy applies to future assignments.
-
-        The tenant comes from the authenticated request context (not the URL). Use **configType** to select which configuration to read. Returns **404** if that configuration has not been stored yet.
-
+        The tenant comes from the authenticated request context (not the URL). Returns **404** if the policy has not been stored yet.
         **User level:** POLICY_ADMIN (policy administrator).
       security:
         - userAuth:
@@ -38058,20 +38377,10 @@ paths:
       x-sailpoint-userLevels:
         - POLICY_ADMIN
       parameters:
-        - in: path
-          name: configType
-          required: true
-          schema:
-            type: string
-            enum:
-              - policy
-          description: |
-            Configuration kind to read. Only **policy** (JIT activation policy) is supported today.
-          example: policy
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
             default: true
@@ -38102,9 +38411,7 @@ paths:
       summary: Update JIT activation policy configuration
       description: |
         Updates the tenant's JIT activation policy configuration by applying one or more **replace** operations (same shape as JSON Patch: **op**, **path**, **value**). Use this to change entitlement lists, max/default activation and extension durations, notification recipients or template, and the apply-to-future-assignments flag.
-
-        The body must be a non-empty array. Only **replace** is supported; each **path** must be one of the values documented on the request item schema. The tenant is taken from the request context. **configType** selects which configuration to update. Returns **404** if the configuration does not exist, or **400** for an empty body, unknown **configType**, or invalid path/value.
-
+        The body must be a non-empty array. Only **replace** is supported; each **path** must be one of the values documented on the request item schema. The tenant is taken from the request context.  Returns **404** if the configuration does not exist, or **400** for an empty body or an invalid path or value.
         **User level:** POLICY_ADMIN (policy administrator).
       security:
         - userAuth:
@@ -38113,20 +38420,10 @@ paths:
       x-sailpoint-userLevels:
         - POLICY_ADMIN
       parameters:
-        - in: path
-          name: configType
-          required: true
-          schema:
-            type: string
-            enum:
-              - policy
-          description: |
-            Configuration kind to update. Only **policy** (JIT activation policy) is supported today.
-          example: policy
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
             default: true
@@ -38147,6 +38444,410 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/jitactivationconfigresponse'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+  /jit-activation-config/v1/ticket:
+    get:
+      operationId: getJitTicketActivationConfigV1
+      tags:
+        - JIT Access
+      summary: List JIT ticket configurations
+      description: |
+        Returns every ticket configuration for the tenant.
+
+        Requires **idn:jit-config:read**. 
+
+        HTTP 200 includes **type** **ticket** and a **config** array. The array is empty when the tenant
+        has no ticket configuration. This operation does not return 404 for an empty list.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:read
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      responses:
+        '200':
+          description: Ticket configurations for the tenant. The config array may be empty.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitactivationconfigticketitem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+    post:
+      x-sailpoint-lint-ignore:
+        path-create-operations-must-return-201: The service returns 200 with the saved row. When the tenant already has that ticket type, this call updates the row.
+      operationId: createJitTicketActivationConfigV1
+      tags:
+        - JIT Access
+      summary: Create JIT ticket configuration
+      description: |
+        Creates a ticket configuration for the tenant.
+
+        Requires **idn:jit-config:create**. 
+
+        The response is HTTP 200, not 201. **config** contains the saved row. When the tenant already
+        has a row for the same **ticketType**, that row is updated and returned. A Parameter Storage
+        failure returns **500**.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:create
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/jitticketconfigcreaterequest'
+      responses:
+        '200':
+          description: The created or updated ticket configuration, wrapped with type ticket.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitactivationconfigticketitem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+  /jit-activation-config/v1/ticket/validate-reference:
+    post:
+      operationId: testJitTicketReferenceV1
+      tags:
+        - JIT Access
+      summary: Test JIT ticket reference
+      description: |
+        Checks a Parameter Storage parameter or reference before it is saved on a ticket configuration.
+
+        Requires **idn:jit-config:update**. 
+
+        HTTP 200 is returned for both accepted and rejected references. **valid** is false when
+        **spsParameterId** is blank, when **spsReferenceId** is already linked to a ticket config for
+        the tenant, or when Parameter Storage does not return parameter data. **message** is null when
+        **valid** is true.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:update
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/jitvalidatereferencerequest'
+      responses:
+        '200':
+          description: Reference check result. Invalid references are still returned with HTTP 200.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitvalidatereferenceresponse'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+  /jit-activation-config/v1/ticket/{configId}/test-connection:
+    post:
+      x-sailpoint-lint-ignore:
+        path-response-codes-must-be-standard: A failed ServiceNow probe returns 502 with the probe body. That status is the upstream failure.
+        path-error-responses-must-use-standard-error-schema: The 502 body is the probe result, with success, statusCode, and errorMessage.
+      operationId: testJitTicketConnectionV1
+      tags:
+        - JIT Access
+      summary: Test JIT ticket connection
+      description: |
+        Probes the ServiceNow instance stored on a ticket configuration.
+
+        Requires **idn:jit-config:update**. 
+
+        **configId** must be a UUID. A missing ticket configuration returns **404** with an empty body.
+
+        HTTP 200 means the probe succeeded. **success** is true, **statusCode** is the HTTP status
+        returned by ServiceNow, and **errorMessage** is null.
+
+        A failed probe returns **502** with the same body. That includes an unsupported integration
+        type, a missing Parameter Storage credential reference, an OAuth token failure, a ServiceNow
+        error, or a transport failure. **success** is false. **statusCode** is the upstream HTTP status
+        when one was received, and null when no HTTP response was received.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:update
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - in: path
+          name: configId
+          required: true
+          x-sailpoint-resource-operation-id: getJitTicketActivationConfigV1
+          schema:
+            type: string
+            format: uuid
+          description: Ticket configuration id.
+          example: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      responses:
+        '200':
+          description: The ServiceNow probe succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitticketconnectiontestresponse'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+        '502':
+          description: |
+            The probe failed. The body reports success false, the upstream status when one was received,
+            and the error message.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitticketconnectiontestresponse'
+  /jit-activation-config/v1/ticket/{configId}:
+    get:
+      operationId: getJitTicketActivationConfigByIdV1
+      tags:
+        - JIT Access
+      summary: Get a JIT ticket configuration
+      description: |
+        Returns one ticket configuration by id.
+
+        **configId** must be a UUID. Requires **idn:jit-config:read**.  
+        A missing row returns **404** with an empty body.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:read
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - in: path
+          name: configId
+          required: true
+          x-sailpoint-resource-operation-id: getJitTicketActivationConfigV1
+          schema:
+            type: string
+            format: uuid
+          description: Ticket configuration id.
+          example: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      responses:
+        '200':
+          description: The ticket configuration, wrapped with type ticket. config has one element.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitactivationconfigticketitem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+    patch:
+      operationId: patchJitTicketActivationConfigV1
+      tags:
+        - JIT Access
+      summary: Update a JIT ticket configuration
+      description: |
+        Updates one ticket configuration by applying one or more **replace** operations.
+
+        **configId** must be a UUID. A missing row returns **404** with an empty body.
+        The response is the updated row.
+
+        Requires **idn:jit-config:update**. 
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:update
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - in: path
+          name: configId
+          required: true
+          x-sailpoint-resource-operation-id: getJitTicketActivationConfigV1
+          schema:
+            type: string
+            format: uuid
+          description: Ticket configuration id.
+          example: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              minItems: 1
+              items:
+                $ref: '#/components/schemas/jitactivationconfigresourcepatchoperation'
+      responses:
+        '200':
+          description: The updated ticket configuration, wrapped with type ticket. config has one element.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitactivationconfigticketitem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+    delete:
+      operationId: deleteJitTicketActivationConfigV1
+      tags:
+        - JIT Access
+      summary: Delete a JIT ticket configuration
+      description: |
+        Deletes one ticket configuration.
+
+        **configId** must be a UUID. A missing row returns **404** with an empty body. A successful
+        delete returns **204** with an empty body.
+
+        Deleting a ticket configuration also deletes its Parameter Storage reference when one is stored.
+        A failure from Parameter Storage returns **500** and leaves the ticket row in place.
+
+        Requires **idn:jit-config:update**. There is no separate delete scope.
+
+        **User level:** ORG_ADMIN.
+      security:
+        - userAuth:
+            - idn:jit-config:update
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+      parameters:
+        - in: path
+          name: configId
+          required: true
+          x-sailpoint-resource-operation-id: getJitTicketActivationConfigV1
+          schema:
+            type: string
+            format: uuid
+          description: Ticket configuration id.
+          example: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
         '400':
           $ref: '#/components/responses/400'
         '401':
@@ -38231,7 +38932,7 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
             default: true
@@ -38260,6 +38961,66 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+  /jit-activations/v1/cancel:
+    post:
+      operationId: cancelJitActivationV1
+      tags:
+        - JIT Activations
+      summary: Cancel JIT activation before provisioning
+      description: |
+        Cancels a JIT Privileged (JIT P) activation before provisioning starts.
+
+        Either **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage** is sufficient.
+        The request body uses the same fields as deactivate. Cancel reads **connectionId** only.
+
+        **connectionId** must be present and non-blank.
+
+        Cancel is accepted only while the workflow status is **CREATING**, **ACTIVATING**, or
+        **AWAITING_FRICTIONS**. Any other current status, including a missing status, returns **400**.
+        A missing workflow returns **404**. A workflow that has already completed returns **400**.
+
+        The response is HTTP 202 Accepted after the cancel signal is accepted. **status** is **CANCELLED**.
+      security:
+        - userAuth:
+            - idn:jit-activation-workflow:deactivate
+            - idn:jit-activation-workflow:manage
+      x-sailpoint-userLevels:
+        - USER
+      parameters:
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/jitactivationdeactivaterequest'
+      responses:
+        '202':
+          description: |
+            Accepted. The cancel signal was accepted. The activation status is CANCELLED.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitactivationcancelresponse'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
   /jit-activations/v1/deactivate:
     post:
       operationId: startDeactivateWorkflowV1
@@ -38283,7 +39044,7 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
             default: true
@@ -38338,7 +39099,7 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
             default: true
@@ -38382,9 +39143,6 @@ paths:
         **idn:jit-activation-workflow:manage**. The JWT identity id must match the
         activation identity.
 
-        Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or
-        **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.
-
         Returns HTTP 404 when the activation does not exist.
       security:
         - userAuth:
@@ -38405,7 +39163,7 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
             default: true
@@ -38507,6 +39265,8 @@ paths:
         '500':
           $ref: '#/components/responses/500'
     patch:
+      x-sailpoint-lint-ignore:
+        path-response-codes-must-be-standard: Request bodies larger than 16 KB return HTTP 413.
       operationId: patchJitActivationFrictionsV1
       tags:
         - JIT Activations
@@ -38517,9 +39277,6 @@ paths:
         Requires OAuth scope **idn:jit-activation-workflow:activate** or
         **idn:jit-activation-workflow:manage**. The JWT identity id must match the
         activation identity.
-
-        Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or
-        **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.
 
         Request bodies larger than 16 KB return HTTP 413.
       security:
@@ -38541,7 +39298,7 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
             default: true
@@ -38648,8 +39405,6 @@ paths:
 
         This is the admin/operator view - it returns activations across all identities in the tenant.
         Requires `idn:jit-activation-history:read`.
-
-        Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled.
       security:
         - userAuth:
             - idn:jit-activation-history:read
@@ -38665,6 +39420,7 @@ paths:
           schema:
             type: string
             format: comma-separated
+            default: '-activationInitiated'
           description: |-
             Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
@@ -38678,6 +39434,7 @@ paths:
           schema:
             type: string
             format: comma-separated
+            default: ''
           style: form
           explode: true
           description: |-
@@ -38716,7 +39473,7 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
             default: true
@@ -38725,7 +39482,7 @@ paths:
         '200':
           description: List of JIT activation history records matching the request.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: The total result count (returned when count=true is passed).
               schema:
                 type: integer
@@ -38757,8 +39514,6 @@ paths:
 
         This is the self-service view - results are automatically scoped to the calling identity.
         Requires `idn:jit-activation-history-self:read`.
-
-        Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled.
       security:
         - userAuth:
             - idn:jit-activation-history-self:read
@@ -38774,6 +39529,7 @@ paths:
           schema:
             type: string
             format: comma-separated
+            default: '-activationInitiated'
           description: |-
             Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
@@ -38787,6 +39543,7 @@ paths:
           schema:
             type: string
             format: comma-separated
+            default: ''
           style: form
           explode: true
           description: |-
@@ -38823,7 +39580,7 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
             default: true
@@ -38832,7 +39589,7 @@ paths:
         '200':
           description: List of JIT activation history records for the authenticated identity.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: The total result count (returned when count=true is passed).
               schema:
                 type: integer
@@ -99233,6 +99990,405 @@ components:
           type: boolean
           description: Whether the policy applies to future entitlement assignments.
           example: true
+    jitactivationconfigpolicyitem:
+      type: object
+      title: JIT Activation Config Policy Item
+      description: Policy entry in the JIT activation config list. config is the policy object, not an array.
+      required:
+        - type
+        - config
+      properties:
+        type:
+          x-sailpoint-lint-ignore:
+            schema-property-names-must-not-be-type: The wrapper field name is type. Clients use it to tell this entry from a ticket or notification entry.
+            schema-enum-values-must-be-upper-snake-case: The stored value is policy. The tenant-settings UI matches that string.
+          type: string
+          description: Config kind. This entry is the policy configuration.
+          enum:
+            - policy
+          example: policy
+        config:
+          $ref: '#/components/schemas/jitactivationconfigresponse'
+    jitticketconfigresponse:
+      type: object
+      title: JIT Ticket Config
+      description: One ServiceNow ticket-lookup configuration row.
+      required:
+        - id
+        - type
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Ticket configuration id.
+          example: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+        type:
+          x-sailpoint-lint-ignore:
+            schema-property-names-must-not-be-type: The stored field name is type. The tenant-settings UI reads it.
+          type: string
+          description: Record type stored on the ticket config. New rows use TICKET.
+          example: TICKET
+        authenticationType:
+          type: string
+          nullable: true
+          description: ServiceNow authentication type. Create and update accept BASIC or OAUTH.
+          example: OAUTH
+        name:
+          type: string
+          nullable: true
+          maxLength: 128
+          description: Display name of the ticket integration.
+          example: ServiceNow
+        integrationType:
+          type: string
+          nullable: true
+          description: Integration kind. Create and update accept SERVICE_NOW_TICKET_LOOKUP.
+          example: SERVICE_NOW_TICKET_LOOKUP
+        ticketType:
+          type: string
+          nullable: true
+          description: ServiceNow ticket type key, such as incident. One row per ticket type is kept for the tenant.
+          example: incident
+        connectionType:
+          type: string
+          nullable: true
+          description: Where the ServiceNow connection runs. Create and update accept SAAS or ON_PREM.
+          example: SAAS
+        serviceNowUrl:
+          type: string
+          format: uri
+          nullable: true
+          description: Absolute http or https ServiceNow instance URL, including a host.
+          example: https://acme.service-now.com
+        spsParameterId:
+          type: string
+          nullable: true
+          description: Parameter Storage parameter id that holds the ServiceNow credentials.
+          example: param-1
+        spsParameterType:
+          type: string
+          nullable: true
+          description: Parameter Storage parameter type supplied at create. Patch cannot change this field.
+          example: BASIC
+        spsReferenceId:
+          type: string
+          nullable: true
+          description: Parameter Storage reference id created for this ticket config. Not accepted on create.
+          example: 3f2a9c1e-7b44-4d11-9a0e-6c5d8e7f1234
+        enabled:
+          type: boolean
+          default: true
+          description: |
+            Integration toggle. Explicit false disables remote ticket lookup. True leaves the integration
+            active. A stored row with no value is returned as true.
+          example: true
+        createdAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Time the row was created (ISO-8601).
+          example: '2026-01-15T18:30:00Z'
+        updatedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Time the row was last updated (ISO-8601).
+          example: '2026-01-15T18:30:00Z'
+    jitactivationconfigticketitem:
+      type: object
+      title: JIT Activation Config Ticket Item
+      description: |
+        Ticket entry. config is the list of ticket rows for the tenant. An empty list is a successful read
+        when no ticket config has been stored. Create, get-by-id, and patch return a one-element list.
+      required:
+        - type
+        - config
+      properties:
+        type:
+          x-sailpoint-lint-ignore:
+            schema-property-names-must-not-be-type: The wrapper field name is type. Clients use it to tell this entry from a notification or policy entry.
+            schema-enum-values-must-be-upper-snake-case: The stored value is ticket. The tenant-settings UI matches that string.
+          type: string
+          description: Config kind. This entry is the ticket configuration.
+          enum:
+            - ticket
+          example: ticket
+        config:
+          type: array
+          items:
+            $ref: '#/components/schemas/jitticketconfigresponse'
+    jitnotificationconfigresponse:
+      type: object
+      title: JIT Notification Config
+      description: One tenant notification configuration row.
+      required:
+        - id
+        - type
+        - subType
+        - sendTo
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Notification configuration id.
+          example: 8a9b0c1d-2e3f-4a5b-6c7d-8e9f0a1b2c3d
+        type:
+          x-sailpoint-lint-ignore:
+            schema-property-names-must-not-be-type: The stored field name is type. The tenant-settings UI reads it.
+          type: string
+          description: Record type stored on the notification config. New rows use notification.
+          example: notification
+        subType:
+          type: string
+          description: |
+            Notification kind. Canonical values are activationReady, activationExtended, activationFailed,
+            activationEndingSoon, and activationDeactivated. The service also persists other strings.
+          example: activationReady
+        sendTo:
+          type: array
+          description: |
+            Recipient roles. Known values are user, userManager, policyOwner, entitlementOwner,
+            sourceOwner, identity, and governanceGroup. Unknown values are stored and ignored when mail is sent.
+          items:
+            type: string
+            nullable: true
+          example:
+            - user
+            - userManager
+        identities:
+          x-sailpoint-lint-ignore:
+            schema-arrays-must-not-be-nullable: A missing identity list is stored and returned as null. An empty array means the client sent no ids.
+          type: array
+          nullable: true
+          description: Identity ids used when sendTo contains identity.
+          items:
+            type: string
+            nullable: true
+          example:
+            - 2c9180837dfe6949017e208e25967b22
+        governanceGroups:
+          x-sailpoint-lint-ignore:
+            schema-arrays-must-not-be-nullable: A missing governance group list is stored and returned as null. An empty array means the client sent no ids.
+          type: array
+          nullable: true
+          description: Governance group ids used when sendTo contains governanceGroup.
+          items:
+            type: string
+            nullable: true
+          example:
+            - 7c2e1b44-1d0a-4f6e-9b3c-5a8d0e1f2468
+        enabled:
+          type: boolean
+          default: true
+          description: |
+            Send toggle. Explicit false suppresses the notification. True means the notification is sent.
+            A stored row with no value is returned as true.
+          example: true
+        createdAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Time the row was created (ISO-8601).
+          example: '2026-01-15T18:30:00Z'
+        updatedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Time the row was last updated (ISO-8601).
+          example: '2026-01-15T18:30:00Z'
+    jitactivationconfignotificationitem:
+      type: object
+      title: JIT Activation Config Notification Item
+      description: |
+        Notification entry. config is the list of notification rows for the tenant. An empty list is a
+        successful read when no notification config has been stored. Create, get-by-id, and patch return
+        a one-element list.
+      required:
+        - type
+        - config
+      properties:
+        type:
+          x-sailpoint-lint-ignore:
+            schema-property-names-must-not-be-type: The wrapper field name is type. Clients use it to tell this entry from a ticket or policy entry.
+            schema-enum-values-must-be-upper-snake-case: The stored value is notification. The tenant-settings UI matches that string.
+          type: string
+          description: Config kind. This entry is the notification configuration.
+          enum:
+            - notification
+          example: notification
+        config:
+          type: array
+          items:
+            $ref: '#/components/schemas/jitnotificationconfigresponse'
+    jitactivationconfigsresponse:
+      type: array
+      title: JIT Activation Config List
+      description: |
+        The tenant's JIT activation configuration as three entries in a fixed order: policy, ticket, then
+        notification. Each entry has a top-level **type** that identifies the kind and a **config** payload.
+        Policy **config** is a single object. Ticket and notification **config** are arrays of stored rows
+        and may be empty. When the policy configuration has not been stored, the service returns **404** with
+        an empty body.
+      minItems: 3
+      maxItems: 3
+      items:
+        oneOf:
+          - $ref: '#/components/schemas/jitactivationconfigpolicyitem'
+          - $ref: '#/components/schemas/jitactivationconfigticketitem'
+          - $ref: '#/components/schemas/jitactivationconfignotificationitem'
+      example:
+        - type: policy
+          config:
+            id: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+            entitlementIds:
+              - ae735f40-4de9-4163-801d-4a1444e59d35
+            maxActivationPeriodMins: 120
+            applyToFutureAssignments: true
+        - type: ticket
+          config:
+            - id: 6d38a587-302a-41d1-a3b1-ffae2c25c961
+              type: TICKET
+              name: ServiceNow
+              authenticationType: OAUTH
+              integrationType: SERVICE_NOW_TICKET_LOOKUP
+              ticketType: incident
+              connectionType: SAAS
+              serviceNowUrl: https://acme.service-now.com
+              spsParameterId: param-1
+              enabled: true
+        - type: notification
+          config:
+            - id: 8a9b0c1d-2e3f-4a5b-6c7d-8e9f0a1b2c3d
+              type: notification
+              subType: activationReady
+              sendTo:
+                - user
+                - userManager
+              enabled: true
+    jitnotificationconfigcreaterequest:
+      type: object
+      title: JIT Notification Config Create Request
+      description: Body for creating a notification configuration.
+      properties:
+        subType:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Omitted or null is stored as JITActivationEmail. That fallback is not one of the canonical subtypes, so it is not a schema default.
+          type: string
+          nullable: true
+          description: |
+            Notification kind. Canonical values are activationReady, activationExtended, activationFailed,
+            activationEndingSoon, and activationDeactivated. Other strings are stored. When this field is
+            omitted or null, the service stores JITActivationEmail.
+          example: activationReady
+        sendTo:
+          type: array
+          default: []
+          description: |
+            Recipient roles. Known values are user, userManager, policyOwner, entitlementOwner,
+            sourceOwner, identity, and governanceGroup. Omit the field or send an empty array. The
+            service stores an empty list.
+          items:
+            type: string
+            nullable: true
+          example:
+            - user
+            - userManager
+        identities:
+          x-sailpoint-lint-ignore:
+            schema-arrays-must-not-be-nullable: Omitted is stored as null. An empty array means the client sent no ids.
+            schema-optional-properties-must-have-default: Omitted is stored as null. There is no default identity list.
+          type: array
+          nullable: true
+          description: Identity ids used when sendTo contains identity. Omitted is stored as null.
+          items:
+            type: string
+            nullable: true
+          example:
+            - 2c9180837dfe6949017e208e25967b22
+        governanceGroups:
+          x-sailpoint-lint-ignore:
+            schema-arrays-must-not-be-nullable: Omitted is stored as null. An empty array means the client sent no ids.
+            schema-optional-properties-must-have-default: Omitted is stored as null. There is no default governance group list.
+          type: array
+          nullable: true
+          description: Governance group ids used when sendTo contains governanceGroup. Omitted is stored as null.
+          items:
+            type: string
+            nullable: true
+          example:
+            - 7c2e1b44-1d0a-4f6e-9b3c-5a8d0e1f2468
+        enabled:
+          type: boolean
+          default: true
+          description: |
+            Send toggle. Explicit false suppresses the notification. Omit the field to leave it active.
+            The service stores true when the field is omitted.
+          example: true
+    jitactivationconfigresourcepatchoperation:
+      type: object
+      title: JIT Activation Config Resource Patch Operation
+      description: |
+        One replace operation for a ticket or notification config row.
+        Only replace is supported. When op is omitted, the service treats it as replace.
+
+        Ticket paths: /name, /authenticationType, /integrationType, /ticketType, /connectionType,
+        /serviceNowUrl, /enabled.
+        Ticket values: BASIC or OAUTH for /authenticationType, SERVICE_NOW_TICKET_LOOKUP for
+        /integrationType, SAAS or ON_PREM for /connectionType, a non-blank name of at most 128 characters,
+        a non-blank ticketType, and an absolute http(s) URL for /serviceNowUrl.
+        spsParameterId, spsParameterType, and spsReferenceId cannot be patched.
+
+        Notification paths: /sendTo, /identities, /governanceGroups, /enabled.
+        subType cannot be patched.
+      required:
+        - path
+        - value
+      properties:
+        op:
+          x-sailpoint-lint-ignore:
+            schema-enum-values-must-be-upper-snake-case: The service accepts replace, the JSON Patch operation name.
+          type: string
+          description: Operation type. Defaults to replace when omitted. Any other value is rejected.
+          default: replace
+          enum:
+            - replace
+          example: replace
+        path:
+          x-sailpoint-lint-ignore:
+            schema-enum-values-must-be-upper-snake-case: These values are JSON Pointer paths. The service matches them exactly.
+          type: string
+          description: |
+            JSON Pointer-style field to replace. Ticket and notification accept different paths.
+            A path for the other config type is rejected.
+          enum:
+            - /name
+            - /authenticationType
+            - /integrationType
+            - /ticketType
+            - /connectionType
+            - /serviceNowUrl
+            - /enabled
+            - /sendTo
+            - /identities
+            - /governanceGroups
+          example: /name
+        value:
+          description: |
+            New value. String for ticket text fields, boolean for /enabled, and an array of strings for
+            /sendTo, /identities, and /governanceGroups. A single string on those list paths is stored as
+            a one-element list.
+          oneOf:
+            - type: string
+              example: ServiceNow
+            - type: boolean
+              example: true
+            - type: array
+              items:
+                type: string
+                nullable: true
+              example:
+                - user
+                - userManager
     jitaccessoperationrequest:
       type: object
       description: |
@@ -99287,6 +100443,148 @@ components:
               description: Value for `/applyToFutureAssignments`.
               example: true
           example: 60
+    jitticketconfigcreaterequest:
+      type: object
+      title: JIT Ticket Config Create Request
+      description: |
+        Body for creating a ticket configuration. A row that already uses the same ticketType for the tenant
+        is updated and returned instead of inserting a second row.
+      required:
+        - name
+        - authenticationType
+        - integrationType
+        - ticketType
+        - connectionType
+        - serviceNowUrl
+        - spsParameterId
+      properties:
+        name:
+          type: string
+          maxLength: 128
+          description: Display name of the ticket integration.
+          example: ServiceNow
+        authenticationType:
+          type: string
+          description: ServiceNow authentication type.
+          enum:
+            - BASIC
+            - OAUTH
+          example: OAUTH
+        integrationType:
+          type: string
+          description: Integration kind.
+          enum:
+            - SERVICE_NOW_TICKET_LOOKUP
+          example: SERVICE_NOW_TICKET_LOOKUP
+        ticketType:
+          type: string
+          description: ServiceNow ticket type key. The tenant keeps one config per ticket type.
+          example: incident
+        connectionType:
+          type: string
+          description: Where the ServiceNow connection runs.
+          enum:
+            - SAAS
+            - ON_PREM
+          example: SAAS
+        serviceNowUrl:
+          type: string
+          format: uri
+          description: Absolute http or https ServiceNow instance URL, including a host.
+          example: https://acme.service-now.com
+        spsParameterId:
+          type: string
+          description: Parameter Storage parameter id that holds the ServiceNow credentials.
+          example: param-1
+        spsParameterType:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: The service stores this only when the client sends it. There is no default parameter type.
+          type: string
+          nullable: true
+          description: Parameter Storage parameter type. Stored on create and preserved by later patches.
+          example: BASIC
+        enabled:
+          type: boolean
+          default: true
+          description: |
+            Integration toggle. Explicit false disables remote ticket lookup. Omit the field to leave
+            the integration active. The service stores true when the field is omitted.
+          example: true
+    jitvalidatereferencerequest:
+      type: object
+      title: JIT Ticket Validate Reference Request
+      description: |
+        Checks a Parameter Storage parameter or reference before it is saved on a ticket config.
+        Every field may be omitted. A blank spsParameterId is returned as valid false with HTTP 200.
+      properties:
+        spsParameterId:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Every field may be omitted. A blank or omitted parameter id is an invalid result, not a default id.
+          type: string
+          nullable: true
+          description: Parameter Storage parameter id to check. Blank or omitted makes the result invalid.
+          example: param-1
+        spsReferenceId:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: The service reads an existing reference only when the client sends this id. There is no default reference.
+          type: string
+          nullable: true
+          description: |
+            Existing Parameter Storage reference id. When set, the service rejects a reference already
+            linked to a ticket config for this tenant. When both this and certificate are set, the service
+            also reads the parameter from Parameter Storage.
+          example: 3f2a9c1e-7b44-4d11-9a0e-6c5d8e7f1234
+        certificate:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: The service uses a certificate only when the client sends one. There is no default certificate.
+          type: string
+          nullable: true
+          description: Certificate used to read the Parameter Storage reference. Used together with spsReferenceId.
+          example: pem-certificate
+    jitvalidatereferenceresponse:
+      type: object
+      title: JIT Ticket Validate Reference Response
+      description: |
+        Validation outcome. Invalid input is still HTTP 200 with valid false. message is null when the
+        reference is accepted.
+      required:
+        - valid
+      properties:
+        valid:
+          type: boolean
+          description: True when the parameter or reference can be used.
+          example: true
+        message:
+          type: string
+          nullable: true
+          description: Reason the reference was rejected. Null when valid is true.
+          example: SPS reference is already linked to a ticket config for this tenant.
+    jitticketconnectiontestresponse:
+      type: object
+      title: JIT Ticket Connection Test Response
+      description: |
+        Result of probing the ServiceNow instance stored on a ticket configuration. HTTP 200 means the
+        probe succeeded. HTTP 502 means the probe failed and still returns this body.
+      required:
+        - success
+      properties:
+        success:
+          type: boolean
+          description: True when the connection to the configured ServiceNow instance succeeded.
+          example: true
+        statusCode:
+          type: integer
+          format: int32
+          nullable: true
+          description: |
+            HTTP status returned by ServiceNow or by the OAuth token endpoint. Null when no HTTP response
+            was received, such as a timeout or a missing credential reference.
+          example: 200
+        errorMessage:
+          type: string
+          nullable: true
+          description: Failure detail. Null when success is true.
+          example: User Not Authenticated
     convertentitlementconnectionrequest:
       type: object
       title: Convert Entitlement Connection Request
@@ -99456,6 +100754,45 @@ components:
           example: slack
         metaData:
           $ref: '#/components/schemas/jitactivationcallermetadata'
+    jitactivationcancelresponse:
+      type: object
+      title: JIT Activation Cancel Response
+      description: |
+        Accepted cancel result. The workflow id, connection id, and status are always returned.
+        activationId is omitted when the workflow has no JIT-P activation id. startTime is null when
+        the workflow start time cannot be read.
+      required:
+        - id
+        - connectionId
+        - status
+      properties:
+        id:
+          type: string
+          description: |
+            Temporal workflow id. The service builds it as JitActivation-{dashlessTenantId}#{connectionId}.
+          example: JitActivation-6d38a587302a41d1a3b1ffae2c25c960#757fb80390245861e51083a56e4c5bd3
+        activationId:
+          type: string
+          format: uuid
+          nullable: true
+          description: JIT-P 1.5 activation id. Omitted when the workflow has none.
+          example: 8a9b0c1d-2e3f-4a5b-6c7d-8e9f0a1b2c3d
+        connectionId:
+          type: string
+          description: Connection id from the request.
+          example: 757fb803-9024-5861-e510-83a56e4c5bd3
+        status:
+          type: string
+          description: Status after the cancel signal is accepted.
+          enum:
+            - CANCELLED
+          example: CANCELLED
+        startTime:
+          type: string
+          format: date-time
+          nullable: true
+          description: Workflow creation time (ISO-8601). Null when it cannot be read.
+          example: '2025-10-11T21:23:15.000Z'
     jitactivationdeactivateresponse:
       type: object
       title: JIT Activation Deactivate Response
@@ -104712,10 +106049,15 @@ components:
           description: ManagedProcess configuration map
           type: object
           additionalProperties:
-            type: string
+            description: Configuration values are stored as strings. Boolean and number values are accepted and converted to their string form. Objects and arrays are not supported.
+            oneOf:
+              - type: string
+              - type: boolean
+              - type: number
           example:
             clusterExternalId: externalId
             ccgVersion: 77.0.0
+            debug: false
         description:
           description: ManagedCluster description
           type: string
