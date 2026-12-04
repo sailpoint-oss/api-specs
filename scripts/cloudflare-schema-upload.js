@@ -223,16 +223,21 @@ async function restoreSchemas(zone, removed) {
   }
 }
 
+// Save the schema's operations that are not yet in Web Assets. Return a message that
+// shows the total, because "0 new" is normal when an earlier version saved them already.
 async function saveNewOperations(zoneId, schemaId) {
-  const operations = await cfListAll(
-    `/zones/${zoneId}/schema_validation/schemas/${schemaId}/operations`,
-    { operation_status: 'new' },
-  );
+  const operationsPath = `/zones/${zoneId}/schema_validation/schemas/${schemaId}/operations`;
+  const operations = await cfListAll(operationsPath, { operation_status: 'new' });
   const body = operations.map(({ method, host, endpoint }) => ({ method, host, endpoint }));
   for (let i = 0; i < body.length; i += OPERATIONS_BATCH_SIZE) {
     await cf('POST', `/zones/${zoneId}/api_gateway/operations`, body.slice(i, i + OPERATIONS_BATCH_SIZE));
   }
-  return body.length;
+  const all = await cf('GET', `${operationsPath}?page=1&per_page=5`);
+  const total = (all.result_info && all.result_info.total_count) ?? 'unknown';
+  if (total === 0) {
+    console.warn('  WARNING: Cloudflare found no operations in this schema. Check the servers and paths.');
+  }
+  return `The schema has ${total} operation(s). Saved ${body.length} that were not yet in Web Assets.`;
 }
 
 // ---------------------------------------------------------------------------
@@ -290,16 +295,30 @@ async function uploadOne(zone, spec, config, options) {
   const saveOps = options.saveOperations || enable;
 
   if (current && !options.force) {
-    if (enable && !current.validation_enabled) {
-      console.log(`  Content did not change. Turn on validation for ${current.schema_id}.`);
-      if (!options.dryRun) {
-        console.log(`  Saved ${await saveNewOperations(zone.zoneId, current.schema_id)} new operation(s).`);
-        await enableValidation(zone.zoneId, current.schema_id);
-      }
-      return 'enabled';
+    const needsEnable = enable && !current.validation_enabled;
+    if (!needsEnable && older.length === 0) {
+      console.log(`  Content did not change (${current.schema_id}). Skip.`);
+      return 'unchanged';
     }
-    console.log(`  Content did not change (${current.schema_id}). Skip.`);
-    return 'unchanged';
+    // An earlier run uploaded this content but did not finish. Do the remaining steps.
+    console.log(`  Content did not change (${current.schema_id}). Finish the earlier run.`);
+    console.log(`  Delete: ${older.map((s) => `${s.name} (${s.schema_id})`).join(', ') || 'none'}`);
+    console.log(`  Turn on validation: ${needsEnable ? 'yes' : 'no'}.`);
+    if (options.dryRun) {
+      return 'dry-run';
+    }
+    if (needsEnable || options.saveOperations) {
+      console.log(`  ${await saveNewOperations(zone.zoneId, current.schema_id)}`);
+    }
+    for (const s of older) {
+      await deleteSchema(zone.zoneId, s.schema_id);
+      console.log(`  Deleted old schema ${s.name} (${s.schema_id}).`);
+    }
+    if (needsEnable) {
+      await enableValidation(zone.zoneId, current.schema_id);
+      console.log('  Turned on validation.');
+    }
+    return 'finished earlier run';
   }
 
   const toReplace = current ? existing : older;
@@ -340,7 +359,7 @@ async function uploadOne(zone, spec, config, options) {
   console.log(`  Uploaded schema ${created.schema_id}.`);
 
   if (saveOps) {
-    console.log(`  Saved ${await saveNewOperations(zone.zoneId, created.schema_id)} new operation(s).`);
+    console.log(`  ${await saveNewOperations(zone.zoneId, created.schema_id)}`);
   }
   if (!deleted) {
     for (const s of toReplace) {
