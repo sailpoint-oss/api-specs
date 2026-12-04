@@ -64,13 +64,16 @@ jobs:
       - name: Prepare specs
         run: node scripts/cloudflare-schema-upload.js prepare --out cloudflare-schemas --zone "$ZONES" --spec "$SPECS"
         env:
+          CLOUDFLARE_IDN_ZONES: ${{ secrets.CLOUDFLARE_IDN_ZONES }}
+          CLOUDFLARE_NERM_ZONES: ${{ secrets.CLOUDFLARE_NERM_ZONES }}
           ZONES: ${{ inputs.zones }}
           SPECS: ${{ inputs.specs }}
 
       - name: Upload to Cloudflare
         env:
           CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
-          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_IDN_ZONES: ${{ secrets.CLOUDFLARE_IDN_ZONES }}
+          CLOUDFLARE_NERM_ZONES: ${{ secrets.CLOUDFLARE_NERM_ZONES }}
           ZONES: ${{ inputs.zones }}
           SPECS: ${{ inputs.specs }}
           SAVE_OPERATIONS: ${{ inputs.save_operations }}

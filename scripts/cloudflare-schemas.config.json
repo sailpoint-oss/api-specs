@@ -1,18 +1,26 @@
 {
-  "sourceDomain": "api.identitynow.com",
-  "zones": [
+  "groups": [
     {
-      "name": "api.cloud.sailpoint.com",
-      "zoneIdEnv": "CLOUDFLARE_ZONE_ID",
-      "apiDomain": "api.cloud.sailpoint.com"
+      "name": "idn",
+      "zonesEnv": "CLOUDFLARE_IDN_ZONES",
+      "sourceDomain": "api.identitynow.com",
+      "specs": [
+        {"name": "sailpoint-api", "file": "dereferenced/deref-sailpoint-api.json", "aliases": ["deref-dev-sailpoint-api.json", "deref-sailpoint-api.json"]},
+        {"name": "sailpoint-v3", "file": "dereferenced/deref-sailpoint-api.v3.json", "aliases": ["deref-dev-sailpoint-api.v3.json", "deref-sailpoint-api.v3.json"]},
+        {"name": "sailpoint-beta", "file": "dereferenced/deref-sailpoint-api.beta.json", "aliases": ["deref-dev-sailpoint-api.beta.json", "deref-sailpoint-api.beta.json"]},
+        {"name": "sailpoint-v2024", "file": "dereferenced/deref-sailpoint-api.v2024.json", "aliases": ["deref-dev-sailpoint-api.v2024.json", "deref-sailpoint-api.v2024.json"]},
+        {"name": "sailpoint-v2025", "file": "dereferenced/deref-sailpoint-api.v2025.json", "aliases": ["deref-dev-sailpoint-api.v2025.json", "deref-sailpoint-api.v2025.json"]},
+        {"name": "sailpoint-v2026", "file": "dereferenced/deref-sailpoint-api.v2026.json", "aliases": ["deref-dev-sailpoint-api.v2026.json", "deref-sailpoint-api.v2026.json"]}
+      ]
+    },
+    {
+      "name": "nerm",
+      "zonesEnv": "CLOUDFLARE_NERM_ZONES",
+      "sourceDomain": "nonemployee.com",
+      "specs": [
+        {"name": "sailpoint-nerm", "file": "dereferenced/deref-sailpoint-api.nerm.json", "aliases": ["deref-dev-sailpoint-api.nerm.json", "deref-sailpoint-api.nerm.json"]},
+        {"name": "sailpoint-nerm-v2025", "file": "dereferenced/deref-sailpoint-api.nerm.v2025.json", "aliases": ["deref-dev-sailpoint-api.nerm.v2025.json", "deref-sailpoint-api.nerm.v2025.json"]}
+      ]
     }
-  ],
-  "specs": [
-    {"name": "sailpoint-api", "file": "dereferenced/deref-sailpoint-api.json", "aliases": ["deref-dev-sailpoint-api.json", "deref-sailpoint-api.json"]},
-    {"name": "sailpoint-v3", "file": "dereferenced/deref-sailpoint-api.v3.json", "aliases": ["deref-dev-sailpoint-api.v3.json", "deref-sailpoint-api.v3.json"]},
-    {"name": "sailpoint-beta", "file": "dereferenced/deref-sailpoint-api.beta.json", "aliases": ["deref-dev-sailpoint-api.beta.json", "deref-sailpoint-api.beta.json"]},
-    {"name": "sailpoint-v2024", "file": "dereferenced/deref-sailpoint-api.v2024.json", "aliases": ["deref-dev-sailpoint-api.v2024.json", "deref-sailpoint-api.v2024.json"]},
-    {"name": "sailpoint-v2025", "file": "dereferenced/deref-sailpoint-api.v2025.json", "aliases": ["deref-dev-sailpoint-api.v2025.json", "deref-sailpoint-api.v2025.json"]},
-    {"name": "sailpoint-v2026", "file": "dereferenced/deref-sailpoint-api.v2026.json", "aliases": ["deref-dev-sailpoint-api.v2026.json", "deref-sailpoint-api.v2026.json"]}
   ]
 }
