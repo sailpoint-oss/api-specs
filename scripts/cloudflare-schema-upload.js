@@ -20,7 +20,7 @@
  *   --dry-run             Show what "upload" will do. Do not change Cloudflare.
  *
  * Environment:
- *   CLOUDFLARE_API_TOKEN  Token with the "Domain API Gateway" (or "Account API Gateway") permission.
+ *   CLOUDFLARE_TOKEN  Token with the "Domain API Gateway" (or "Account API Gateway") permission.
  *   CLOUDFLARE_ZONE_ID    Zone ID, or the variable that a zone names in "zoneIdEnv" in the configuration.
  *
  * Schema names in Cloudflare have the form "<spec name>@<content hash>". The hash lets the
@@ -126,9 +126,9 @@ function prepareSpec(spec, config, zone) {
 // ---------------------------------------------------------------------------
 
 async function cf(method, apiPath, body) {
-  const token = process.env.CLOUDFLARE_API_TOKEN;
+  const token = process.env.CLOUDFLARE_TOKEN;
   if (!token) {
-    throw new Error('CLOUDFLARE_API_TOKEN is not set.');
+    throw new Error('CLOUDFLARE_TOKEN is not set.');
   }
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(`${API_BASE}${apiPath}`, {
