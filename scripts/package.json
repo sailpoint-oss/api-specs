@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "simple-release": "node simple-release-automation.js",
-    "release": "node simple-release-automation.js"
+    "release": "node simple-release-automation.js",
+    "cloudflare:prepare": "node cloudflare-schema-upload.js prepare --out ../cloudflare-schemas",
+    "cloudflare:list": "node cloudflare-schema-upload.js list",
+    "cloudflare:upload": "node cloudflare-schema-upload.js upload"
   },
   "keywords": [
     "api",
