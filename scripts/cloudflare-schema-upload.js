@@ -11,7 +11,7 @@
  *
  * Options:
  *   --config <file>       Configuration file (default: scripts/cloudflare-schemas.config.json)
- *   --zone <a,b>          Only these zones (zone name or zone ID). Default: all zones.
+ *   --zone <a,b>          Only these zones (zone name). Default: all zones.
  *   --spec <a,b>          Only these specs (spec name). Default: all specs.
  *   --out <dir>           Output folder for "prepare" (default: cloudflare-schemas)
  *   --save-operations     After upload, save the schema's new operations in Web Assets.
@@ -21,6 +21,7 @@
  *
  * Environment:
  *   CLOUDFLARE_API_TOKEN  Token with the "Domain API Gateway" (or "Account API Gateway") permission.
+ *   CLOUDFLARE_ZONE_ID    Zone ID, or the variable that a zone names in "zoneIdEnv" in the configuration.
  *
  * Schema names in Cloudflare have the form "<spec name>@<content hash>". The hash lets the
  * script skip specs that did not change. A schema named exactly "<spec name>", or a name in
@@ -451,8 +452,21 @@ function filterList(items, filter, keys, kind) {
 async function main() {
   const { command, options } = parseArgs(process.argv.slice(2));
   const config = JSON.parse(fs.readFileSync(options.config || DEFAULT_CONFIG, 'utf8'));
-  config.zones = filterList(config.zones, options.zone, ['name', 'zoneId'], 'zone');
+  // Each zone names the environment variable that holds its zone ID ("zoneIdEnv"),
+  // so that the ID is not in the repository. A literal "zoneId" also works.
+  for (const zone of config.zones) {
+    if (!zone.zoneId && zone.zoneIdEnv) {
+      zone.zoneId = process.env[zone.zoneIdEnv];
+    }
+  }
+  config.zones = filterList(config.zones, options.zone, ['name'], 'zone');
   config.specs = filterList(config.specs, options.spec, ['name'], 'spec');
+  if (command === 'list' || command === 'upload') {
+    const missing = config.zones.filter((zone) => !zone.zoneId);
+    if (missing.length > 0) {
+      throw new Error(`No zone ID for: ${missing.map((z) => `${z.name} (set ${z.zoneIdEnv || 'zoneId'})`).join(', ')}`);
+    }
+  }
 
   switch (command) {
     case 'prepare': return commandPrepare(config, options);
