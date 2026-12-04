@@ -3,7 +3,7 @@ get:
   description: >-
     Get the tenant configuration that controls who may submit a standalone human account request. The first read for a
     tenant creates the configuration with every option false.
-  operationId: getAccountRequestConfigV2
+  operationId: getAccountRequestConfigV1
   tags:
   - Account Request Config
   parameters:
@@ -55,7 +55,7 @@ patch:
     replace one of `/allowRequestForSelf`, `/requestOnBehalfOfConfig/allowRequestOnBehalfOfAnyoneByAnyone`, or
     `/requestOnBehalfOfConfig/allowRequestOnBehalfOfEmployeeByManager` with a boolean. A request with any other path
     or operation returns 400 and leaves the stored configuration unchanged.
-  operationId: updateAccountRequestConfigV2
+  operationId: updateAccountRequestConfigV1
   tags:
   - Account Request Config
   parameters:
@@ -71,7 +71,7 @@ patch:
     required: true
     description: JSON Patch operations, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).
     content:
-      application/json-patch+json:
+      application/json:
         schema:
           type: array
           items:

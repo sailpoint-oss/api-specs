@@ -625,6 +625,10 @@ tags:
       A governance group is a group of users that can make governance decisions about access. If your organization has the Access Request or Certifications service, you can configure governance groups to review access requests or certifications. A governance group can determine whether specific access is appropriate for a user.
 
       Refer to [Creating and Managing Governance Groups](https://documentation.sailpoint.com/saas/help/common/users/governance_groups.html) for more information about how to build Governance Groups in the visual builder in the SailPoint Identity Security UI.
+  - name: Human Account Requests
+    description: |
+      Use these APIs to submit a standalone human account request and to read its status. These APIs are experimental
+      and require the `X-SailPoint-Experimental` header.
   - name: Human Account Subtypes
     description: |
       Use these APIs to get, create, update, and delete human account subtypes for sources, and to get and update
@@ -1662,8 +1666,8 @@ paths:
     $ref: ./apis/account-deletion-requests/paths/account-requests-v1-deletion.yaml
   /account-requests/v1/account/{accountId}/delete:
     $ref: ./apis/account-deletion-requests/paths/account-requests-v1-account-by-accountid-delete.yaml
-  /accounts/v2/account-request-config:
-    $ref: ./apis/account-request-config/paths/accounts-v2-account-request-config.yaml
+  /accounts/v1/account-request-config:
+    $ref: ./apis/account-request-config/paths/accounts-v1-account-request-config.yaml
   /account-usages/v1/{accountId}/summaries:
     $ref: ./apis/account-usages/paths/account-usages-v1-by-accountid-summaries.yaml
   /accounts/v1:
@@ -2156,6 +2160,10 @@ paths:
     $ref: ./apis/governance-groups/paths/workgroups-v1-by-workgroupid-members-bulk-add.yaml
   /workgroups/v1/{workgroupId}/members/bulk-delete:
     $ref: ./apis/governance-groups/paths/workgroups-v1-by-workgroupid-members-bulk-delete.yaml
+  /accounts/v1/account-requests/human-account-create:
+    $ref: ./apis/human-account-requests/paths/accounts-v1-account-requests-human-account-create.yaml
+  /accounts/v1/account-requests/human-account-create/{accountRequestId}:
+    $ref: ./apis/human-account-requests/paths/accounts-v1-account-requests-human-account-create-by-accountrequestid.yaml
   /accounts/v2/sources/{sourceId}/subtypes:
     $ref: ./apis/human-account-subtypes/paths/accounts-v2-sources-by-sourceid-subtypes.yaml
   /accounts/v2/sources/{sourceId}/subtypes/{subtypeId}:
