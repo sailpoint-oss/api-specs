@@ -17,8 +17,14 @@ properties:
     description: ManagedProcess configuration map
     type: object
     additionalProperties:
-      type: string
-    example: {"clusterExternalId":"externalId", "ccgVersion":"77.0.0"}
+      description: >-
+        Configuration values are stored as strings. Boolean and number values are accepted
+        and converted to their string form. Objects and arrays are not supported.
+      oneOf:
+        - type: string
+        - type: boolean
+        - type: number
+    example: {"clusterExternalId":"externalId", "ccgVersion":"77.0.0", "debug": false}
   description:
     description: ManagedCluster description
     type: string
