@@ -156298,6 +156298,7 @@
       "violationownerassignmentconfig": {
         "type": "object",
         "title": "Violation Owner Assignment Config",
+        "nullable": true,
         "properties": {
           "assignmentRule": {
             "type": "string",
@@ -156324,7 +156325,8 @@
                   "MANAGER",
                   null
                 ],
-                "example": "IDENTITY"
+                "example": "IDENTITY",
+                "nullable": true
               },
               "id": {
                 "type": "string",
@@ -156360,7 +156362,9 @@
                 "type": {
                   "type": "string",
                   "enum": [
-                    "ENTITLEMENT"
+                    "ENTITLEMENT",
+                    "ROLE",
+                    "ACCESS_PROFILE"
                   ],
                   "description": "Type of the propery to which this reference applies to",
                   "example": "ENTITLEMENT"
@@ -156395,6 +156399,7 @@
       "conflictingaccesscriteria": {
         "type": "object",
         "title": "Conflicting Access Criteria",
+        "nullable": true,
         "properties": {
           "leftCriteria": {
             "$ref": "#/components/schemas/accesscriteria"
@@ -156602,8 +156607,7 @@
             "readOnly": true
           },
           "violationOwnerAssignmentConfig": {
-            "$ref": "#/components/schemas/violationownerassignmentconfig",
-            "nullable": true
+            "$ref": "#/components/schemas/violationownerassignmentconfig"
           },
           "scheduled": {
             "type": "boolean",
@@ -156622,14 +156626,7 @@
             "example": "GENERAL"
           },
           "conflictingAccessCriteria": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/conflictingaccesscriteria"
-              },
-              {
-                "nullable": true
-              }
-            ]
+            "$ref": "#/components/schemas/conflictingaccesscriteria"
           }
         }
       },
@@ -156758,7 +156755,8 @@
                   "enum": [
                     "ENTITLEMENT",
                     "ACCESS_PROFILE",
-                    "ROLE"
+                    "ROLE",
+                    "DIMENSION"
                   ],
                   "example": "ENTITLEMENT",
                   "nullable": false

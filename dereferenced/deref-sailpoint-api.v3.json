@@ -46152,6 +46152,7 @@
       "ViolationOwnerAssignmentConfig": {
         "type": "object",
         "title": "Violation Owner Assignment Config",
+        "nullable": true,
         "properties": {
           "assignmentRule": {
             "type": "string",
@@ -46178,7 +46179,8 @@
                   "MANAGER",
                   null
                 ],
-                "example": "IDENTITY"
+                "example": "IDENTITY",
+                "nullable": true
               },
               "id": {
                 "type": "string",
@@ -46311,8 +46313,7 @@
             "readOnly": true
           },
           "violationOwnerAssignmentConfig": {
-            "$ref": "#/components/schemas/ViolationOwnerAssignmentConfig",
-            "nullable": true
+            "$ref": "#/components/schemas/ViolationOwnerAssignmentConfig"
           },
           "scheduled": {
             "type": "boolean",
@@ -46387,6 +46388,7 @@
       "ConflictingAccessCriteria": {
         "type": "object",
         "title": "Conflicting Access Criteria",
+        "nullable": true,
         "properties": {
           "leftCriteria": {
             "$ref": "#/components/schemas/AccessCriteria"
@@ -46405,14 +46407,7 @@
             "type": "object",
             "properties": {
               "conflictingAccessCriteria": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ConflictingAccessCriteria"
-                  },
-                  {
-                    "nullable": true
-                  }
-                ]
+                "$ref": "#/components/schemas/ConflictingAccessCriteria"
               }
             }
           }
@@ -46468,6 +46463,7 @@
       "ConflictingAccessCriteriaRequest": {
         "type": "object",
         "title": "Conflicting Access Criteria Request",
+        "nullable": true,
         "properties": {
           "leftCriteria": {
             "$ref": "#/components/schemas/AccessCriteriaRequest"
@@ -46486,14 +46482,7 @@
             "type": "object",
             "properties": {
               "conflictingAccessCriteria": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ConflictingAccessCriteriaRequest"
-                  },
-                  {
-                    "nullable": true
-                  }
-                ]
+                "$ref": "#/components/schemas/ConflictingAccessCriteriaRequest"
               }
             }
           }
@@ -46607,7 +46596,8 @@
                   "enum": [
                     "ENTITLEMENT",
                     "ACCESS_PROFILE",
-                    "ROLE"
+                    "ROLE",
+                    "DIMENSION"
                   ],
                   "example": "ENTITLEMENT",
                   "nullable": false

@@ -116022,6 +116022,7 @@ components:
     violationownerassignmentconfig:
       type: object
       title: Violation Owner Assignment Config
+      nullable: true
       properties:
         assignmentRule:
           type: string
@@ -116049,6 +116050,7 @@ components:
                 - MANAGER
                 - null
               example: IDENTITY
+              nullable: true
             id:
               type: string
               description: Owner's ID.
@@ -116077,6 +116079,8 @@ components:
                 type: string
                 enum:
                   - ENTITLEMENT
+                  - ROLE
+                  - ACCESS_PROFILE
                 description: Type of the propery to which this reference applies to
                 example: ENTITLEMENT
               id:
@@ -116097,6 +116101,7 @@ components:
     conflictingaccesscriteria:
       type: object
       title: Conflicting Access Criteria
+      nullable: true
       properties:
         leftCriteria:
           $ref: '#/components/schemas/accesscriteria'
@@ -116257,7 +116262,6 @@ components:
           readOnly: true
         violationOwnerAssignmentConfig:
           $ref: '#/components/schemas/violationownerassignmentconfig'
-          nullable: true
         scheduled:
           type: boolean
           description: defines whether a policy has been scheduled or not
@@ -116272,9 +116276,7 @@ components:
             - CONFLICTING_ACCESS_BASED
           example: GENERAL
         conflictingAccessCriteria:
-          allOf:
-            - $ref: '#/components/schemas/conflictingaccesscriteria'
-            - nullable: true
+          $ref: '#/components/schemas/conflictingaccesscriteria'
     sodrecipient:
       type: object
       title: Sod Recipient
@@ -116376,6 +116378,7 @@ components:
                   - ENTITLEMENT
                   - ACCESS_PROFILE
                   - ROLE
+                  - DIMENSION
                 example: ENTITLEMENT
                 nullable: false
               id:

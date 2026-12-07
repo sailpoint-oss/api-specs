@@ -34358,6 +34358,7 @@ components:
     ViolationOwnerAssignmentConfig:
       type: object
       title: Violation Owner Assignment Config
+      nullable: true
       properties:
         assignmentRule:
           type: string
@@ -34385,6 +34386,7 @@ components:
                 - MANAGER
                 - null
               example: IDENTITY
+              nullable: true
             id:
               type: string
               description: Owner's ID.
@@ -34489,7 +34491,6 @@ components:
           readOnly: true
         violationOwnerAssignmentConfig:
           $ref: '#/components/schemas/ViolationOwnerAssignmentConfig'
-          nullable: true
         scheduled:
           type: boolean
           description: defines whether a policy has been scheduled or not
@@ -34543,6 +34544,7 @@ components:
     ConflictingAccessCriteria:
       type: object
       title: Conflicting Access Criteria
+      nullable: true
       properties:
         leftCriteria:
           $ref: '#/components/schemas/AccessCriteria'
@@ -34554,9 +34556,7 @@ components:
         - type: object
           properties:
             conflictingAccessCriteria:
-              allOf:
-                - $ref: '#/components/schemas/ConflictingAccessCriteria'
-                - nullable: true
+              $ref: '#/components/schemas/ConflictingAccessCriteria'
     AccessCriteriaRequest:
       type: object
       title: Access Criteria Request
@@ -34593,6 +34593,7 @@ components:
     ConflictingAccessCriteriaRequest:
       type: object
       title: Conflicting Access Criteria Request
+      nullable: true
       properties:
         leftCriteria:
           $ref: '#/components/schemas/AccessCriteriaRequest'
@@ -34604,9 +34605,7 @@ components:
         - type: object
           properties:
             conflictingAccessCriteria:
-              allOf:
-                - $ref: '#/components/schemas/ConflictingAccessCriteriaRequest'
-                - nullable: true
+              $ref: '#/components/schemas/ConflictingAccessCriteriaRequest'
     SodRecipient:
       type: object
       title: Sod Recipient
@@ -34696,6 +34695,7 @@ components:
                   - ENTITLEMENT
                   - ACCESS_PROFILE
                   - ROLE
+                  - DIMENSION
                 example: ENTITLEMENT
                 nullable: false
               id:

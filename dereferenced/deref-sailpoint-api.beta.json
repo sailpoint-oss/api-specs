@@ -77603,6 +77603,7 @@
       "ViolationOwnerAssignmentConfig": {
         "type": "object",
         "title": "Violation Owner Assignment Config",
+        "nullable": true,
         "properties": {
           "assignmentRule": {
             "type": "string",
@@ -77629,7 +77630,8 @@
                   "MANAGER",
                   null
                 ],
-                "example": "IDENTITY"
+                "example": "IDENTITY",
+                "nullable": true
               },
               "id": {
                 "type": "string",
@@ -77698,6 +77700,7 @@
       "ConflictingAccessCriteria": {
         "type": "object",
         "title": "Conflicting Access Criteria",
+        "nullable": true,
         "properties": {
           "leftCriteria": {
             "$ref": "#/components/schemas/AccessCriteria"
@@ -77824,8 +77827,7 @@
             "readOnly": true
           },
           "violationOwnerAssignmentConfig": {
-            "$ref": "#/components/schemas/ViolationOwnerAssignmentConfig",
-            "nullable": true
+            "$ref": "#/components/schemas/ViolationOwnerAssignmentConfig"
           },
           "scheduled": {
             "type": "boolean",
@@ -77844,14 +77846,7 @@
             "example": "GENERAL"
           },
           "conflictingAccessCriteria": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ConflictingAccessCriteria"
-              },
-              {
-                "nullable": true
-              }
-            ]
+            "$ref": "#/components/schemas/ConflictingAccessCriteria"
           }
         }
       },
@@ -78096,7 +78091,8 @@
                   "enum": [
                     "ENTITLEMENT",
                     "ACCESS_PROFILE",
-                    "ROLE"
+                    "ROLE",
+                    "DIMENSION"
                   ],
                   "example": "ENTITLEMENT",
                   "nullable": false
