@@ -5,6 +5,10 @@ post:
         - idn:nelm:manage
     - applicationAuth:
         - idn:nelm:manage
+  x-sailpoint-userLevels:
+    - ORG_ADMIN
+    - SOURCE_ADMIN
+    - SOURCE_SUBADMIN
   tags:
     - Non-Employee Lifecycle Management
   summary: Create non-employee request
@@ -63,6 +67,10 @@ get:
         - idn:nelm:read
     - applicationAuth:
         - idn:nelm:read
+  x-sailpoint-userLevels:
+    - ORG_ADMIN
+    - SOURCE_ADMIN
+    - SOURCE_SUBADMIN
   tags:
     - Non-Employee Lifecycle Management
   summary: List non-employee requests
@@ -78,7 +86,7 @@ get:
     - $ref: ../parameters/count.yaml
     - in: query
       name: requested-for
-      required: true
+      required: false
       schema:
         type: string
       example: e136567de87e4d029e60b3c3c55db56d
