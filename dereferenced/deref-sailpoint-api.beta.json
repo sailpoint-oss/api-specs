@@ -15408,6 +15408,7 @@
         "summary": "Create non-employee request",
         "description": "This request will create a non-employee request and notify the approver",
         "deprecated": true,
+        "x-deprecated-description": "This API has been deprecated, please refer to [Create Non-Employee Request](https://developer.sailpoint.com/docs/api/v3/create-non-employee-request) for latest API.\n",
         "requestBody": {
           "description": "Non-Employee creation request body",
           "required": true,
@@ -15509,6 +15510,7 @@
         "summary": "List non-employee requests",
         "description": "This gets a list of non-employee requests.",
         "deprecated": true,
+        "x-deprecated-description": "This API has been deprecated, please refer to [List Non-Employee Requests](https://developer.sailpoint.com/docs/api/v3/list-non-employee-requests) for latest API.\n",
         "parameters": [
           {
             "$ref": "#/components/parameters/limit"
@@ -15522,7 +15524,7 @@
           {
             "in": "query",
             "name": "requested-for",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             },
@@ -62193,7 +62195,6 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "UUID",
             "description": "Identity id.",
             "example": "2c91808570313110017040b06f344ec9"
           }

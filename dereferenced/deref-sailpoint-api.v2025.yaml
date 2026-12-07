@@ -15167,6 +15167,10 @@ paths:
             - idn:nelm:manage
         - applicationAuth:
             - idn:nelm:manage
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+        - SOURCE_ADMIN
+        - SOURCE_SUBADMIN
       tags:
         - Non-Employee Lifecycle Management
       summary: Create non-employee request
@@ -15225,6 +15229,10 @@ paths:
             - idn:nelm:read
         - applicationAuth:
             - idn:nelm:read
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
+        - SOURCE_ADMIN
+        - SOURCE_SUBADMIN
       tags:
         - Non-Employee Lifecycle Management
       summary: List non-employee requests
@@ -15240,7 +15248,7 @@ paths:
         - $ref: '#/components/parameters/count'
         - in: query
           name: requested-for
-          required: true
+          required: false
           schema:
             type: string
           example: e136567de87e4d029e60b3c3c55db56d
@@ -64733,7 +64741,6 @@ components:
       properties:
         id:
           type: string
-          format: UUID
           description: Identity id.
           example: 2c91808570313110017040b06f344ec9
       required:
