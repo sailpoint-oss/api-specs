@@ -20,8 +20,11 @@
  *   --dry-run             Show what "upload" will do. Do not change Cloudflare.
  *
  * Environment:
- *   CLOUDFLARE_TOKEN  Token with the "Domain API Gateway" (or "Account API Gateway") permission.
- *   CLOUDFLARE_ZONE_ID    Zone ID, or the variable that a zone names in "zoneIdEnv" in the configuration.
+ *   CLOUDFLARE_TOKEN      Token with the "Domain API Gateway" (or "Account API Gateway") permission.
+ *   CLOUDFLARE_IDN_ZONES  IDN zones, as "domain:zoneId" pairs separated by commas.
+ *   CLOUDFLARE_NERM_ZONES NERM zones, in the same format.
+ *   Example: CLOUDFLARE_IDN_ZONES=api.cloud.sailpoint.com:0123456789abcdef0123456789abcdef
+ *   Each group in the configuration names its variable in "zonesEnv".
  *
  * Schema names in Cloudflare have the form "<spec name>@<content hash>". The hash lets the
  * script skip specs that did not change. A schema named exactly "<spec name>", or a name in
@@ -111,11 +114,11 @@ function replaceServerDomain(node, sourceDomain, targetDomain) {
   }
 }
 
-function prepareSpec(spec, config, zone) {
+function prepareSpec(spec, zone) {
   const filePath = path.resolve(REPO_ROOT, spec.file);
   const raw = fs.readFileSync(filePath, 'utf8');
   const doc = stripDocs(JSON.parse(raw), null, false);
-  replaceServerDomain(doc, config.sourceDomain, zone.apiDomain);
+  replaceServerDomain(doc, zone.sourceDomain, zone.apiDomain);
   const source = JSON.stringify(doc);
   const hash = crypto.createHash('sha256').update(source).digest('hex').slice(0, 12);
   return { source, hash, originalSize: Buffer.byteLength(raw), size: Buffer.byteLength(source) };
@@ -260,8 +263,8 @@ function commandPrepare(config, options) {
   fs.mkdirSync(outDir, { recursive: true });
   const rows = [];
   for (const zone of config.zones) {
-    for (const spec of config.specs) {
-      const prepared = prepareSpec(spec, config, zone);
+    for (const spec of zone.specs) {
+      const prepared = prepareSpec(spec, zone);
       const outFile = path.join(outDir, `${zone.name}`, `${spec.name}.json`);
       fs.mkdirSync(path.dirname(outFile), { recursive: true });
       fs.writeFileSync(outFile, prepared.source);
@@ -282,8 +285,8 @@ async function commandList(config) {
   }
 }
 
-async function uploadOne(zone, spec, config, options) {
-  const prepared = prepareSpec(spec, config, zone);
+async function uploadOne(zone, spec, options) {
+  const prepared = prepareSpec(spec, zone);
   const name = `${spec.name}@${prepared.hash}`;
   const label = `[${zone.name}] ${spec.name}`;
   console.log(`\n${label}: ${formatSize(prepared.originalSize)} -> ${formatSize(prepared.size)} (${name})`);
@@ -378,9 +381,9 @@ async function uploadOne(zone, spec, config, options) {
 async function commandUpload(config, options) {
   const results = [];
   for (const zone of config.zones) {
-    for (const spec of config.specs) {
+    for (const spec of zone.specs) {
       try {
-        results.push({ zone: zone.name, spec: spec.name, result: await uploadOne(zone, spec, config, options) });
+        results.push({ zone: zone.name, spec: spec.name, result: await uploadOne(zone, spec, options) });
       } catch (error) {
         console.error(`  ERROR: ${error.message}`);
         results.push({ zone: zone.name, spec: spec.name, result: `failed: ${error.message}` });
@@ -449,24 +452,60 @@ function filterList(items, filter, keys, kind) {
   return items.filter((item) => keys.some((k) => wanted.includes(item[k])));
 }
 
+// Each group (for example, IDN or NERM) names an environment variable ("zonesEnv") that
+// holds its zones as a comma-separated list of "domain:zoneId" pairs:
+//   CLOUDFLARE_IDN_ZONES=api.cloud.sailpoint.com:<zone id>,api.example.com:<zone id>
+// The domain is the zone's API domain. It replaces the group's "sourceDomain" in "servers".
+// The zone IDs stay out of the repository.
+function resolveZones(groups) {
+  const zones = [];
+  for (const group of groups) {
+    const value = (process.env[group.zonesEnv] || '').trim();
+    if (!value) {
+      console.warn(`No zones for ${group.name}. Set ${group.zonesEnv} to "domain:zoneId,domain:zoneId".`);
+      process.exitCode = 1;
+      continue;
+    }
+    for (const entry of value.split(',').map((s) => s.trim()).filter(Boolean)) {
+      const [domain, zoneId, ...extra] = entry.split(':').map((s) => s.trim());
+      if (!domain || !zoneId || extra.length > 0 || !/^[0-9a-f]{32}$/i.test(zoneId)) {
+        // Do not print the entry. It can contain a zone ID.
+        throw new Error(`${group.zonesEnv} has an entry that is not "domain:zoneId" (32 hex characters).`);
+      }
+      if (process.env.GITHUB_ACTIONS === 'true') {
+        // GitHub hides the whole secret in logs, but not the parts of it. Hide each zone ID.
+        console.log(`::add-mask::${zoneId}`);
+      }
+      zones.push({
+        name: domain,
+        group: group.name,
+        zoneId,
+        sourceDomain: group.sourceDomain,
+        apiDomain: domain,
+        specs: group.specs,
+      });
+    }
+  }
+  const names = zones.map((z) => z.name);
+  const duplicate = names.find((n, i) => names.indexOf(n) !== i);
+  if (duplicate) {
+    throw new Error(`The zone ${duplicate} is listed more than once.`);
+  }
+  return zones;
+}
+
 async function main() {
   const { command, options } = parseArgs(process.argv.slice(2));
   const config = JSON.parse(fs.readFileSync(options.config || DEFAULT_CONFIG, 'utf8'));
-  // Each zone names the environment variable that holds its zone ID ("zoneIdEnv"),
-  // so that the ID is not in the repository. A literal "zoneId" also works.
-  for (const zone of config.zones) {
-    if (!zone.zoneId && zone.zoneIdEnv) {
-      zone.zoneId = process.env[zone.zoneIdEnv];
-    }
-  }
+  config.zones = resolveZones(config.groups);
   config.zones = filterList(config.zones, options.zone, ['name'], 'zone');
-  config.specs = filterList(config.specs, options.spec, ['name'], 'spec');
-  if (command === 'list' || command === 'upload') {
-    const missing = config.zones.filter((zone) => !zone.zoneId);
-    if (missing.length > 0) {
-      throw new Error(`No zone ID for: ${missing.map((z) => `${z.name} (set ${z.zoneIdEnv || 'zoneId'})`).join(', ')}`);
-    }
+  // Each zone has its own specs. With --spec, keep only the zones that have a selected spec.
+  const allSpecs = config.zones.flatMap((zone) => zone.specs);
+  const selected = new Set(filterList(allSpecs, options.spec, ['name'], 'spec'));
+  for (const zone of config.zones) {
+    zone.specs = zone.specs.filter((spec) => selected.has(spec));
   }
+  config.zones = config.zones.filter((zone) => zone.specs.length > 0);
 
   switch (command) {
     case 'prepare': return commandPrepare(config, options);
