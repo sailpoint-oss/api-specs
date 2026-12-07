@@ -5,9 +5,10 @@ properties:
     format: uuid
     description: Unique identifier for the subtype.
     example: 38453251-6be2-5f8f-df93-5ce19e295838
+  # ISC source IDs are 32-character unhyphenated hex strings (matching source.id below),
+  # so sourceId omits format: uuid. Adding format: uuid breaks strict RFC 4122 UUID validators.
   sourceId:
     type: string
-    format: uuid
     description: The ID of the source.
     example: 6d0458373bec4b4b80460992b76016da
     readOnly: true
@@ -35,6 +36,8 @@ properties:
     example: 2025-07-28T16:13:42.750850Z
   type:
     type: string
+    x-sailpoint-lint-ignore:
+      schema-property-names-must-not-be-type: Existing wire contract returns this field as type for the subtype entity type (MACHINE or null). Renaming it would break existing API consumers.
     description: Type of the subtype. Either MACHINE OR null.
     example: MACHINE
   source:
@@ -43,6 +46,8 @@ properties:
     properties:
       type:
         type: string
+        x-sailpoint-lint-ignore:
+          schema-property-names-must-not-be-type: Existing wire contract returns the standard SailPoint reference discriminator field as type (SOURCE). Renaming it would break existing API consumers.
         enum:
           - SOURCE
         description: Type of the reference object.
