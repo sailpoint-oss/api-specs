@@ -91,7 +91,6 @@ properties:
     readOnly: true
   violationOwnerAssignmentConfig:
     $ref: './ViolationOwnerAssignmentConfig.yaml'
-    nullable: true
   scheduled:
     type: boolean
     description: defines whether a policy has been scheduled or not
@@ -106,6 +105,4 @@ properties:
       - CONFLICTING_ACCESS_BASED
     example: GENERAL
   conflictingAccessCriteria:
-    allOf:
-      - $ref: './ConflictingAccessCriteria.yaml'
-      - nullable: true
+    $ref: './ConflictingAccessCriteria.yaml'
