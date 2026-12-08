@@ -62,3 +62,9 @@ properties:
     items:
       $ref: ./requestedfordtoref.yaml
     nullable: true
+oneOf:
+  - required:
+      - requestedFor
+      - requestedItems
+  - required:
+      - requestedForWithRequestedItems

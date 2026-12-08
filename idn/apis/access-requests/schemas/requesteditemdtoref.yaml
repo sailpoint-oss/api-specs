@@ -58,6 +58,7 @@ properties:
     example: '2020-06-12T21:22:23.000Z'
   removeDate:
     type: string
+    nullable: true
     description: >
       The date and time the role or access profile or entitlement is no longer assigned to the specified identity. Also
       known as the expiration date.
@@ -72,6 +73,12 @@ properties:
       You can change the expiration date in requests for yourself or others you are authorized to request for.
 
       * For machine identity MODIFY_ACCESS, each requested item must include `startDate` and/or `removeDate`.
+
+      * Omitting `removeDate` and sending `null` have the same effect:
+
+        * GRANT_ACCESS and MODIFY_ACCESS: if the identity already has the access with an expiration date, the expiration date is removed. If the access has no expiration date and nothing else changes, the request is canceled as a duplicate.
+        * GRANT_ACCESS: if the item requires an end date, the expiration date is set from the item's maximum access duration, or from the fallback access duration in the access request configuration. If neither is configured, the item fails.
+        * REVOKE_ACCESS: the access is removed immediately instead of on a scheduled date.
     format: date-time
     example: '2020-07-11T21:23:15.000Z'
   accountSelection:

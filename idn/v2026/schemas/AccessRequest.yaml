@@ -41,4 +41,6 @@ properties:
       $ref: './access-requests/RequestedForDtoRef.yaml'
     nullable: true
 
-required : ["requestedFor", "requestedItems"]
+oneOf:
+  - required: ["requestedFor", "requestedItems"]
+  - required: ["requestedForWithRequestedItems"]
