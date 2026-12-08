@@ -45550,9 +45550,12 @@ components:
           items:
             $ref: '#/components/schemas/RequestedForDtoRef'
           nullable: true
-      required:
-        - requestedFor
-        - requestedItems
+      oneOf:
+        - required:
+            - requestedFor
+            - requestedItems
+        - required:
+            - requestedForWithRequestedItems
     AccessRequestItem:
       type: object
       title: Access Request Item
@@ -45597,11 +45600,17 @@ components:
           example: '2020-06-12T21:22:23.000Z'
         removeDate:
           type: string
+          nullable: true
           description: |
             The date and time the role or access profile or entitlement is no longer assigned to the specified identity. Also known as the expiration date.
             * Specify a date-time in the future.
             * The current SLA for the deprovisioning is 24 hours.
             * This date-time can be used to change the duration of an existing access item assignment for the specified identity. A GRANT_ACCESS request can extend duration or even remove an expiration date, and either a  GRANT_ACCESS or REVOKE_ACCESS request can reduce duration or add an expiration date where one has not previously been present. You can change the expiration date in requests for yourself or others you are authorized to request for.
+            * Omitting `removeDate` and sending `null` have the same effect:
+              * GRANT_ACCESS and MODIFY_ACCESS: if the identity already has the access with an expiration date, the expiration date is removed. If the access has no expiration date and nothing else changes, the request is canceled as a duplicate.
+              * GRANT_ACCESS: if the item requires an end date, the expiration date is set from the item's maximum access duration, or from the fallback access duration in the access request configuration. If neither is configured, the item fails.
+              * MODIFY_ACCESS for machine identities: each item must set `startDate` or `removeDate`; otherwise the request fails with a 400 error.
+              * REVOKE_ACCESS: the access is removed immediately instead of on a scheduled date.
           format: date-time
           example: '2020-07-11T21:23:15.000Z'
         assignmentId:
@@ -48968,11 +48977,17 @@ components:
           example: '2020-06-12T21:22:23.000Z'
         removeDate:
           type: string
+          nullable: true
           description: |
             The date and time the role or access profile or entitlement is no longer assigned to the specified identity. Also known as the expiration date.
             * Specify a date-time in the future.
             * The current SLA for the deprovisioning is 24 hours.
             * This date-time can be used to change the duration of an existing access item assignment for the specified identity. A GRANT_ACCESS request can extend duration or even remove an expiration date, and either a  GRANT_ACCESS or REVOKE_ACCESS request can reduce duration or add an expiration date where one has not previously been present. You can change the expiration date in requests for yourself or others you are authorized to request for.
+            * Omitting `removeDate` and sending `null` have the same effect:
+              * GRANT_ACCESS and MODIFY_ACCESS: if the identity already has the access with an expiration date, the expiration date is removed. If the access has no expiration date and nothing else changes, the request is canceled as a duplicate.
+              * GRANT_ACCESS: if the item requires an end date, the expiration date is set from the item's maximum access duration, or from the fallback access duration in the access request configuration. If neither is configured, the item fails.
+              * MODIFY_ACCESS for machine identities: each item must set `startDate` or `removeDate`; otherwise the request fails with a 400 error.
+              * REVOKE_ACCESS: the access is removed immediately instead of on a scheduled date.
           format: date-time
           example: '2020-07-11T21:23:15.000Z'
         accountSelection:
