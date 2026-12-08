@@ -723,7 +723,7 @@ tags:
   - name: JIT Activations
     description: |
       Use this API to start and manage Just-In-Time (JIT) Privileged activation workflows for entitlement connections,
-      to read and submit activation frictions, and to search activation history.
+      to read effective activation durations, to read and submit activation frictions, and to search activation history.
 
       OAuth scopes: **idn:jit-activation-workflow:*** (activate, extend, deactivate, manage) for workflow APIs.
       Cancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.
@@ -39063,6 +39063,74 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/jitactivationdeactivateresponse'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+  /jit-activations/v1/effective-duration/connection/{connectionId}:
+    get:
+      operationId: getJitActivationEffectiveDurationForConnectionV1
+      tags:
+        - JIT Activations
+      summary: Get effective activation durations
+      description: |
+        Returns the effective activation and extension duration limits for a JIT entitlement connection.
+        Use these values to show the allowed durations before you start or extend an activation.
+
+        Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies
+        are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant
+        global JIT duration settings are returned.
+
+        You can only read durations for connections you are allowed to activate.
+
+        Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.
+
+        Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not
+        authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT
+        activation policy configuration has not been stored.
+      security:
+        - userAuth:
+            - idn:jit-activation-workflow:activate
+            - idn:jit-activation-workflow:manage
+      x-sailpoint-userLevels:
+        - USER
+      parameters:
+        - in: path
+          name: connectionId
+          required: true
+          x-sailpoint-resource-operation-id: listEntitlementConnectionsV1
+          schema:
+            type: string
+          description: Identifier of the JIT entitlement connection.
+          example: 8c190e6787aa4ed9a90bd9d5344523fb
+        - name: X-SailPoint-Experimental
+          in: header
+          description: Use this header to enable this experimental API.
+          example: 'true'
+          schema:
+            type: string
+            default: true
+          required: true
+      responses:
+        '200':
+          description: Effective activation and extension duration values for the connection.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jitactivationeffectivedurationresponse'
+              example:
+                maxActivationPeriodMins: 1440
+                maxActivationPeriodExtensionMins: 720
+                defaultMaxActivationPeriodMins: 480
+                defaultMaxActivationPeriodExtensionMins: 240
         '400':
           $ref: '#/components/responses/400'
         '401':
@@ -100824,6 +100892,50 @@ components:
           format: date-time
           description: Time associated with this deactivation request (ISO-8601).
           example: '2025-10-11T21:23:15.000Z'
+    jitactivationeffectivedurationresponse:
+      type: object
+      title: JIT Activation Effective Duration Response
+      description: |
+        Effective activation and extension duration limits for a JIT entitlement connection.
+        Durations are in minutes and are between 30 and 2880.
+      required:
+        - maxActivationPeriodMins
+        - maxActivationPeriodExtensionMins
+        - defaultMaxActivationPeriodMins
+        - defaultMaxActivationPeriodExtensionMins
+      properties:
+        maxActivationPeriodMins:
+          type: integer
+          format: int32
+          minimum: 30
+          maximum: 2880
+          description: Maximum activation duration in minutes allowed for the connection.
+          example: 1440
+        maxActivationPeriodExtensionMins:
+          type: integer
+          format: int32
+          minimum: 30
+          maximum: 2880
+          description: Maximum extension duration in minutes allowed for the connection.
+          example: 720
+        defaultMaxActivationPeriodMins:
+          type: integer
+          format: int32
+          minimum: 30
+          maximum: 2880
+          description: |
+            Default activation duration in minutes for the connection.
+            This value does not exceed `maxActivationPeriodMins`.
+          example: 480
+        defaultMaxActivationPeriodExtensionMins:
+          type: integer
+          format: int32
+          minimum: 30
+          maximum: 2880
+          description: |
+            Default extension duration in minutes for the connection.
+            This value does not exceed `maxActivationPeriodExtensionMins`.
+          example: 240
     jitactivationextendrequest:
       type: object
       title: JIT Activation Extend Request

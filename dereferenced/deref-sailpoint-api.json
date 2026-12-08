@@ -273,7 +273,7 @@
     },
     {
       "name": "JIT Activations",
-      "description": "Use this API to start and manage Just-In-Time (JIT) Privileged activation workflows for entitlement connections,\nto read and submit activation frictions, and to search activation history.\n\nOAuth scopes: **idn:jit-activation-workflow:*** (activate, extend, deactivate, manage) for workflow APIs.\nCancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.\n**idn:jit-activation-history:read** (admin history view) and **idn:jit-activation-history-self:read** (self history view).\n"
+      "description": "Use this API to start and manage Just-In-Time (JIT) Privileged activation workflows for entitlement connections,\nto read effective activation durations, to read and submit activation frictions, and to search activation history.\n\nOAuth scopes: **idn:jit-activation-workflow:*** (activate, extend, deactivate, manage) for workflow APIs.\nCancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.\n**idn:jit-activation-history:read** (admin history view) and **idn:jit-activation-history-self:read** (self history view).\n"
     },
     {
       "name": "Launchers",
@@ -52999,6 +52999,87 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/jitactivationdeactivateresponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    },
+    "/jit-activations/v1/effective-duration/connection/{connectionId}": {
+      "get": {
+        "operationId": "getJitActivationEffectiveDurationForConnectionV1",
+        "tags": [
+          "JIT Activations"
+        ],
+        "summary": "Get effective activation durations",
+        "description": "Returns the effective activation and extension duration limits for a JIT entitlement connection.\nUse these values to show the allowed durations before you start or extend an activation.\n\nLimits are resolved for the identity and entitlement of the connection. Matching JIT duration policies\nare evaluated and the most restrictive values are returned. When no duration policy matches, the tenant\nglobal JIT duration settings are returned.\n\nYou can only read durations for connections you are allowed to activate.\n\nReturns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.\n\nReturns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not\nauthorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT\nactivation policy configuration has not been stored.\n",
+        "security": [
+          {
+            "userAuth": [
+              "idn:jit-activation-workflow:activate",
+              "idn:jit-activation-workflow:manage"
+            ]
+          }
+        ],
+        "x-sailpoint-userLevels": [
+          "USER"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "connectionId",
+            "required": true,
+            "x-sailpoint-resource-operation-id": "listEntitlementConnectionsV1",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier of the JIT entitlement connection.",
+            "example": "8c190e6787aa4ed9a90bd9d5344523fb"
+          },
+          {
+            "name": "X-SailPoint-Experimental",
+            "in": "header",
+            "description": "Use this header to enable this experimental API.",
+            "example": "true",
+            "schema": {
+              "type": "string",
+              "default": true
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Effective activation and extension duration values for the connection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/jitactivationeffectivedurationresponse"
+                },
+                "example": {
+                  "maxActivationPeriodMins": 1440,
+                  "maxActivationPeriodExtensionMins": 720,
+                  "defaultMaxActivationPeriodMins": 480,
+                  "defaultMaxActivationPeriodExtensionMins": 240
                 }
               }
             }
@@ -136660,6 +136741,51 @@
             "format": "date-time",
             "description": "Time associated with this deactivation request (ISO-8601).",
             "example": "2025-10-11T21:23:15.000Z"
+          }
+        }
+      },
+      "jitactivationeffectivedurationresponse": {
+        "type": "object",
+        "title": "JIT Activation Effective Duration Response",
+        "description": "Effective activation and extension duration limits for a JIT entitlement connection.\nDurations are in minutes and are between 30 and 2880.\n",
+        "required": [
+          "maxActivationPeriodMins",
+          "maxActivationPeriodExtensionMins",
+          "defaultMaxActivationPeriodMins",
+          "defaultMaxActivationPeriodExtensionMins"
+        ],
+        "properties": {
+          "maxActivationPeriodMins": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 30,
+            "maximum": 2880,
+            "description": "Maximum activation duration in minutes allowed for the connection.",
+            "example": 1440
+          },
+          "maxActivationPeriodExtensionMins": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 30,
+            "maximum": 2880,
+            "description": "Maximum extension duration in minutes allowed for the connection.",
+            "example": 720
+          },
+          "defaultMaxActivationPeriodMins": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 30,
+            "maximum": 2880,
+            "description": "Default activation duration in minutes for the connection.\nThis value does not exceed `maxActivationPeriodMins`.\n",
+            "example": 480
+          },
+          "defaultMaxActivationPeriodExtensionMins": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 30,
+            "maximum": 2880,
+            "description": "Default extension duration in minutes for the connection.\nThis value does not exceed `maxActivationPeriodExtensionMins`.\n",
+            "example": 240
           }
         }
       },
