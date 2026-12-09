@@ -42903,10 +42903,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -42933,7 +42933,19 @@ paths:
         - Machine Accounts
       summary: Update machine account details
       description: |
-        Use this API to update machine accounts details. 
+        Use this API to update machine accounts details.
+
+        On `MACHINE_DATASET` accounts, some `attributes` keys are set by SailPoint and can't be changed with this API. A
+        request that adds or changes one returns `400` / `ILLEGAL_UPDATE_ATTEMPT`, and the error names the key, for example
+        `attributes.status`. Setting a key to `null` also counts as a change. Sending back the current value is allowed.
+        Other account types are not affected.
+
+        Protected keys are `status`, `origin`, `accountSubtype`, `entroSource`, `entroId`, `permissions`, `flags`,
+        `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags`.
+
+        `entroId`, `permissions`, `flags`, `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags` can't be
+        removed once set. Other protected keys can be removed, and SailPoint sets them again on the next aggregation.
+        `permissionLevel` and custom keys can always be changed.
       security:
         - userAuth:
             - idn:mis-account:manage
@@ -42955,10 +42967,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -43991,10 +44003,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -44026,6 +44038,18 @@ paths:
         A caller who owns the machine account can update it. Other callers need the **idn:mis-account:update** right.
 
         When this capability is not enabled for the tenant, this API returns `403`.
+
+        On `MACHINE_DATASET` accounts, some `attributes` keys are set by SailPoint and can't be changed with this API. A
+        request that adds or changes one returns `400` / `ILLEGAL_UPDATE_ATTEMPT`, and the error names the key, for example
+        `attributes.status`. Setting a key to `null` also counts as a change. Sending back the current value is allowed.
+        Other account types are not affected.
+
+        Protected keys are `status`, `origin`, `accountSubtype`, `entroSource`, `entroId`, `permissions`, `flags`,
+        `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags`.
+
+        `entroId`, `permissions`, `flags`, `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags` can't be
+        removed once set. Other protected keys can be removed, and SailPoint sets them again on the next aggregation.
+        `permissionLevel` and custom keys can always be changed.
       security:
         - userAuth:
             - idn:mis-account:manage
@@ -44047,10 +44071,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -44453,10 +44477,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -44484,6 +44508,19 @@ paths:
       summary: Update machine identity details
       description: |
         Use this API to update machine identity details.
+
+        Some `attributes` keys are set by SailPoint and can't be changed with this API. A request that adds or changes one
+        returns `400` / `ILLEGAL_UPDATE_ATTEMPT`, and the error names the key, for example `attributes.status`. Setting a
+        key to `null` also counts as a change. Sending back the current value is allowed.
+
+        Protected keys are `status`, `agentType`, `origin`, and `riskModified`. Devices also protect `hostname`, `osType`,
+        `osVersion`, `sentinelVersion`, `detectionModuleVersion`, and `email`. AI Agents also protect `entroId`, `insights`,
+        `connectedServices`, `entroAgentType`, and `classification`. The Device and AI Agent keys also apply when the
+        request changes the subtype to or from Device or AI Agent.
+
+        AI Agent keys can't be removed once set. Other protected keys can be removed, and SailPoint sets them again on the
+        next aggregation. Manually created machine identities are not affected. `lastSeen` and custom keys can always be
+        changed.
       security:
         - userAuth:
             - idn:mis-identity:manage
@@ -44503,10 +44540,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -44576,10 +44613,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '204':
@@ -45244,10 +45281,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -45286,6 +45323,19 @@ paths:
 
         `entroId`, `insights`, `sessionCount`, and `suspiciousSessionCount` are read-only. A patch that targets them is rejected
         with `400`; aggregation is the only writer. `entroRiskBand`, `agentSource`, and `integrationType` are not response fields.
+
+        Some `attributes` keys are set by SailPoint and can't be changed with this API. A request that adds or changes one
+        returns `400` / `ILLEGAL_UPDATE_ATTEMPT`, and the error names the key, for example `attributes.status`. Setting a
+        key to `null` also counts as a change. Sending back the current value is allowed.
+
+        Protected keys are `status`, `agentType`, `origin`, and `riskModified`. Devices also protect `hostname`, `osType`,
+        `osVersion`, `sentinelVersion`, `detectionModuleVersion`, and `email`. AI Agents also protect `entroId`, `insights`,
+        `connectedServices`, `entroAgentType`, and `classification`. The Device and AI Agent keys also apply when the
+        request changes the subtype to or from Device or AI Agent.
+
+        AI Agent keys can't be removed once set. Other protected keys can be removed, and SailPoint sets them again on the
+        next aggregation. Manually created machine identities are not affected. `lastSeen` and custom keys can always be
+        changed.
       security:
         - userAuth:
             - idn:mis-identity:manage
@@ -45305,10 +45355,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -45390,10 +45440,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '204':
