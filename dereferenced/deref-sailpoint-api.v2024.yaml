@@ -62114,9 +62114,13 @@ components:
             - IDENTITIES_DETAILS
             - IDENTITIES
             - IDENTITY_PROFILE_IDENTITY_ERROR
+            - IDENTITIES_WITHOUT_MANAGERS
             - ORPHAN_IDENTITIES
+            - OVERPERMISSIONED_IDENTITIES_REPORT
             - SEARCH_EXPORT
             - UNCORRELATED_ACCOUNTS
+            - UNCORRELATED_ACCOUNTS_REPORT
+            - WORK_ITEMS
           description: Use this property to define what report should be processed in the RDE service.
           example: IDENTITIES_DETAILS
         taskDefName:
@@ -62286,20 +62290,41 @@ components:
     ReportDetails:
       type: object
       description: Details about report to be processed.
+      required:
+        - reportType
       properties:
         reportType:
           type: string
+          x-sailpoint-lint-ignore:
+            schema-enum-values-must-be-upper-snake-case: Existing clients send RDE task definition names such as "Accounts Report". API Shield rejects any reportType that is not listed here, so these values cannot be renamed to UPPER_SNAKE_CASE.
           enum:
             - ACCOUNTS
             - IDENTITIES_DETAILS
             - IDENTITIES
             - IDENTITY_PROFILE_IDENTITY_ERROR
+            - IDENTITIES_WITHOUT_MANAGERS
             - ORPHAN_IDENTITIES
+            - OVERPERMISSIONED_IDENTITIES_REPORT
             - SEARCH_EXPORT
             - UNCORRELATED_ACCOUNTS
-          description: Use this property to define what report should be processed in the RDE service.
+            - UNCORRELATED_ACCOUNTS_REPORT
+            - WORK_ITEMS
+            - Accounts Report
+            - Identities Details Report
+            - Identities Report
+            - Identity Profile Identity Error Report
+            - Search Export
+            - Work Items Report
+            - identities-without-managers
+            - orphan-identities-report
+            - overpermissioned-identities
+            - uncorrelated-accounts
+            - uncorrelated-accounts-report
+          description: Use this property to define what report should be processed in the RDE service. The enum includes every ReportType constant and the task definition name that constant maps to. RDE accepts either form. API Shield rejects any value that is not listed here.
           example: ACCOUNTS
         arguments:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Omitted arguments are an empty map. The service initializes a missing arguments object to an empty map, and a default on this anyOf fails SDK generation (Rule 316).
           anyOf:
             - $ref: '#/components/schemas/accounts-export-report-arguments'
             - $ref: '#/components/schemas/identities-details-report-arguments'
@@ -62317,6 +62342,8 @@ components:
       description: Details about job or task type, state and lifecycle.
       properties:
         type:
+          x-sailpoint-lint-ignore:
+            schema-property-names-must-not-be-type: type is the existing wire name for the job or task kind. Renaming it would break existing clients (Rule 410).
           type: string
           enum:
             - QUARTZ
@@ -62336,9 +62363,13 @@ components:
             - IDENTITIES_DETAILS
             - IDENTITIES
             - IDENTITY_PROFILE_IDENTITY_ERROR
+            - IDENTITIES_WITHOUT_MANAGERS
             - ORPHAN_IDENTITIES
+            - OVERPERMISSIONED_IDENTITIES_REPORT
             - SEARCH_EXPORT
             - UNCORRELATED_ACCOUNTS
+            - UNCORRELATED_ACCOUNTS_REPORT
+            - WORK_ITEMS
           description: Use this property to define what report should be processed in the RDE service.
           example: IDENTITIES_DETAILS
         description:
@@ -62390,6 +62421,8 @@ components:
             type: object
             properties:
               type:
+                x-sailpoint-lint-ignore:
+                  schema-property-names-must-not-be-type: type is the existing wire name for the message kind. Renaming it would break existing clients (Rule 410).
                 type: string
                 description: Type of the message.
                 enum:
