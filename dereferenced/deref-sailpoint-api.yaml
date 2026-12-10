@@ -44986,7 +44986,8 @@ paths:
         - Machine Identities
       summary: Get daily non-human entity counts
       description: |
-        This API returns daily counts of machine identities, machine accounts, capabilities, and credentials for the tenant.
+        This API returns daily counts of machine identities, machine accounts, capabilities, credentials, and browser profiles
+        for the tenant.
         The window ends on the day before the current UTC date and covers the number of days set by `days`. The response
         contains one entry per day. Days with no recorded counts have an empty `metrics` array.
       security:
@@ -45016,18 +45017,25 @@ paths:
         - in: query
           name: entityType
           required: false
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: There is no default entity type. When entityType is omitted, counts for every entity type are returned.
           description: Return counts for this entity type only. Other values return `400`.
           schema:
+            x-sailpoint-lint-ignore:
+              schema-enum-values-must-be-upper-snake-case: These are the stored entity type values. Clients send these exact lowercase values, so they cannot be converted to UPPER_SNAKE_CASE.
             type: string
             enum:
               - machine_identity
               - machine_account
               - capability
               - credential
+              - browser_profile
           example: machine_identity
         - in: query
           name: subType
           required: false
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: There is no default subtype. When subType is omitted, counts for every subtype are returned.
           description: Return counts for this subtype only. The value must exactly match a recorded subtype.
           schema:
             type: string
@@ -45035,10 +45043,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -104175,6 +104183,8 @@ components:
       description: Counts for one entity type and subtype on a single day.
       properties:
         entityType:
+          x-sailpoint-lint-ignore:
+            schema-enum-values-must-be-upper-snake-case: These are the stored entity type values that the service returns, so they cannot be converted to UPPER_SNAKE_CASE.
           type: string
           description: Entity type the counts apply to.
           enum:
@@ -104182,6 +104192,7 @@ components:
             - machine_account
             - capability
             - credential
+            - browser_profile
           example: machine_identity
         subType:
           type: string
