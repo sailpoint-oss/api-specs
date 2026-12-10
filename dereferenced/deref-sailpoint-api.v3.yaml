@@ -20946,6 +20946,9 @@ components:
       title: Access Request
       properties:
         requestedFor:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Existing optional request property. It is sent only with the flat requestedFor / requestedItems shape, so a default would conflict with requestedForWithRequestedItems (Rule 316).
+            schema-array-names-should-be-plural: requestedFor is the existing wire name. Renaming it would be a breaking change (Rule 120).
           description: A list of Identity IDs for whom the Access is requested. If it's a Revoke request, there can only be one Identity ID.
           type: array
           items:
@@ -20954,22 +20957,28 @@ components:
         requestType:
           $ref: '#/components/schemas/AccessRequestType'
         requestedItems:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Existing optional request property. It is sent only with the flat requestedFor / requestedItems shape, so a default would conflict with requestedForWithRequestedItems (Rule 316).
           type: array
           items:
             $ref: '#/components/schemas/AccessRequestItem'
           minItems: 1
         clientMetadata:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Slack integration sends clientMetadata as null when it is unset. A default would make generated SDKs send this object on every request (Rule 316).
           type: object
+          nullable: true
           additionalProperties:
             type: string
-            example:
-              requestedAppId: 2c91808f7892918f0178b78da4a305a1
-              requestedAppName: test-app
+            example: test-app
           example:
             requestedAppId: 2c91808f7892918f0178b78da4a305a1
             requestedAppName: test-app
           description: Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on associated APIs such as /account-activities.
         requestedForWithRequestedItems:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Existing optional request property. It is sent only when requestedFor and requestedItems are omitted, so a default would conflict with the flat shape (Rule 316).
+            schema-arrays-must-not-be-nullable: Existing public API contract. Clients send null when they use the flat requestedFor / requestedItems shape, and an empty array is not equivalent (Rule 124).
           description: |
             Additional submit data structure with requestedFor containing requestedItems allowing distinction for each request item and Identity.
             * Can only be used when 'requestedFor' and 'requestedItems' are not separately provided
@@ -21019,6 +21028,7 @@ components:
           x-sailpoint-lint-ignore:
             schema-optional-properties-must-have-default: Existing optional request property. Adding a default would change generated SDK request payloads (Rule 316).
           type: object
+          nullable: true
           additionalProperties:
             type: string
             example: test-app
@@ -21030,6 +21040,7 @@ components:
           x-sailpoint-lint-ignore:
             schema-optional-properties-must-have-default: Existing optional request property. Adding a default would change generated SDK request payloads (Rule 316).
           type: string
+          nullable: true
           description: |
             The date and time the role or access profile or entitlement is/will be provisioned to the specified identity. Also known as the sunrise date.
             * Specify a date-time in the future.
