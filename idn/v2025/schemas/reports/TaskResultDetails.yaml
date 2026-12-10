@@ -3,6 +3,9 @@ description: >-
     Details about job or task type, state and lifecycle.
 properties:
   type:
+    x-sailpoint-lint-ignore:
+      schema-property-names-must-not-be-type: >-
+        type is the existing wire name for the job or task kind. Renaming it would break existing clients (Rule 410).
     type: string
     enum:
       - QUARTZ
@@ -25,9 +28,13 @@ properties:
       - IDENTITIES_DETAILS
       - IDENTITIES
       - IDENTITY_PROFILE_IDENTITY_ERROR
+      - IDENTITIES_WITHOUT_MANAGERS
       - ORPHAN_IDENTITIES
+      - OVERPERMISSIONED_IDENTITIES_REPORT
       - SEARCH_EXPORT
       - UNCORRELATED_ACCOUNTS
+      - UNCORRELATED_ACCOUNTS_REPORT
+      - WORK_ITEMS
     description: >-
       Use this property to define what report should be processed in the RDE service.
     example: IDENTITIES_DETAILS
@@ -89,6 +96,9 @@ properties:
       type: object
       properties:
         type:
+          x-sailpoint-lint-ignore:
+            schema-property-names-must-not-be-type: >-
+              type is the existing wire name for the message kind. Renaming it would break existing clients (Rule 410).
           type: string
           description: >-
             Type of the message.
