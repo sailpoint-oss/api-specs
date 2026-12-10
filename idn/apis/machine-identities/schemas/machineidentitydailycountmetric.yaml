@@ -3,6 +3,8 @@ title: Machine Identity Daily Count Metric
 description: Counts for one entity type and subtype on a single day.
 properties:
   entityType:
+    x-sailpoint-lint-ignore:
+      schema-enum-values-must-be-upper-snake-case: These are the stored entity type values that the service returns, so they cannot be converted to UPPER_SNAKE_CASE.
     type: string
     description: Entity type the counts apply to.
     enum:
@@ -10,6 +12,7 @@ properties:
       - machine_account
       - capability
       - credential
+      - browser_profile
     example: machine_identity
   subType:
     type: string
