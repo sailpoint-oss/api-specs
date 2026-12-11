@@ -1,4 +1,6 @@
 post:
+  x-sailpoint-lint-ignore:
+    path-create-operations-must-return-201: Pre-existing endpoint returns 200 rather than 201; changing the status code would be a breaking API change.
   operationId: createConnectorCustomizerVersionV1
   security:
   - userAuth:
@@ -8,7 +10,10 @@ post:
   tags:
   - Connector Customizers
   summary: Creates a connector customizer version
-  description: Creates a new version for the customizer.
+  description: |-
+    Creates a new version for the customizer.
+
+    **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
   parameters:
   - in: path
     name: id

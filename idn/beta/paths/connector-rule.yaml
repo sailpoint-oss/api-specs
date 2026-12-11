@@ -1,4 +1,6 @@
 get:
+  x-sailpoint-lint-ignore:
+    path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
   tags:
     - Connector Rule Management
   summary: Connector-rule by id
@@ -42,6 +44,9 @@ get:
     - userAuth: [idn:rule-management-connector:read, idn:rule-management-connector:manage]
 
 put:
+  x-sailpoint-lint-ignore:
+    path-operation-check: Pre-existing operation definition; this PR only adds rate-limit documentation.
+    path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
   tags:
     - Connector Rule Management
   summary: Update a connector rule
@@ -50,6 +55,9 @@ put:
     Note that the fields 'id', 'name', and 'type' are immutable.
 
     A token with ORG_ADMIN authority is required to call this API.
+
+
+    **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
 
   operationId: updateConnectorRule
   parameters:
@@ -93,6 +101,8 @@ put:
     - userAuth: [idn:rule-management-connector:manage]
 
 delete:
+  x-sailpoint-lint-ignore:
+    path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
   tags:
     - Connector Rule Management
   summary: Delete a connector-rule
@@ -100,6 +110,9 @@ delete:
     Deletes the connector rule specified by the given ID.
 
     A token with ORG_ADMIN authority is required to call this API.
+
+
+    **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
   operationId: deleteConnectorRule
   parameters:

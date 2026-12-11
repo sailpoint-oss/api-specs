@@ -14,6 +14,8 @@ get:
     required: false
     style: form
     schema:
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: Optional query parameter has no default value when omitted.
       type: string
       example: ExampleTransformName123
   - name: filters
@@ -82,6 +84,8 @@ get:
   x-sailpoint-userLevels:
   - ORG_ADMIN
 post:
+  x-sailpoint-lint-ignore:
+    path-201-responses-must-define-location-header: Pre-existing endpoint returns the created resource in the response body without a Location header.
   tags:
   - Transforms
   summary: Create transform
@@ -89,6 +93,9 @@ post:
     Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a
     custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly
     created Transforms can be used in the Identity Profile mappings within the UI.
+
+
+    **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
   operationId: createTransformV1
   requestBody:
     required: true

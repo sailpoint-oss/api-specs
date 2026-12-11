@@ -1,4 +1,7 @@
 get:
+  x-sailpoint-lint-ignore:
+    path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
+    path-list-endpoints-must-support-pagination: Pre-existing list endpoint does not support offset/limit pagination.
   operationId: listUploadedConfigurationsV1
   security:
   - userAuth:
@@ -62,6 +65,9 @@ get:
     '500':
       $ref: ../../shared/responses/500.yaml
 post:
+  x-sailpoint-lint-ignore:
+    path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
+    path-create-operations-must-return-201: Pre-existing endpoint returns 200 rather than 201; changing the status code would be a breaking API change.
   operationId: createUploadedConfigurationV1
   security:
   - userAuth:
@@ -82,6 +88,9 @@ post:
     Refer to [SaaS
     Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects)
     for more information about supported objects.
+
+
+    **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
   requestBody:
     description: >
       The body will consist of "data" which should contain the json file and name wish should be the name you want to

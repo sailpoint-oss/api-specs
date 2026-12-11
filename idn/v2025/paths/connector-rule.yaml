@@ -46,6 +46,9 @@ put:
   summary: Update connector rule
   description: >-
     Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+
+
+    **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
   operationId: putConnectorRule
   parameters:
   - name: id
@@ -92,7 +95,10 @@ delete:
   tags:
   - Connector Rule Management
   summary: Delete connector rule
-  description: Delete the connector rule for the given ID.
+  description: |-
+    Delete the connector rule for the given ID.
+
+    **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
   operationId: deleteConnectorRule
   parameters:
   - name: id

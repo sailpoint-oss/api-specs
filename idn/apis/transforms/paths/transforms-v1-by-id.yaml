@@ -44,6 +44,8 @@ get:
   x-sailpoint-userLevels:
   - ORG_ADMIN
 put:
+  x-sailpoint-lint-ignore:
+    path-operation-check: Pre-existing operation definition; this PR only adds rate-limit documentation.
   tags:
   - Transforms
   summary: Update a transform
@@ -51,6 +53,9 @@ put:
     Replaces the transform specified by the given ID with the transform provided in the request body. Only the
     "attributes" field is mutable. Attempting to change other properties (ex. "name" and "type") will result in an
     error.
+
+
+    **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
   operationId: updateTransformV1
   parameters:
   - name: id

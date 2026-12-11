@@ -34,11 +34,16 @@ get:
   - $ref: '../parameters/offset.yaml'
   - $ref: '../parameters/count.yaml'
 post:
+  x-sailpoint-lint-ignore:
+    path-201-responses-must-define-location-header: Pre-existing endpoint returns the created resource in the response body without a Location header.
   tags:
   - Connector Rule Management
   operationId: createConnectorRule
   summary: Create connector rule
-  description: Create a connector rule from the available types.
+  description: |-
+    Create a connector rule from the available types.
+
+    **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
   requestBody:
     required: true
     description: Connector rule to create.

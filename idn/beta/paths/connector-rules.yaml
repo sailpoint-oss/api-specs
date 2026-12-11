@@ -1,4 +1,7 @@
 get:
+  x-sailpoint-lint-ignore:
+    path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
+    path-list-endpoints-must-support-pagination: Pre-existing list endpoint does not support offset/limit pagination.
   tags:
     - Connector Rule Management
   operationId: getConnectorRuleList
@@ -30,6 +33,9 @@ get:
   security:
     - userAuth: [idn:rule-management-connector:read, idn:rule-management-connector:manage]
 post:
+  x-sailpoint-lint-ignore:
+    path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
+    path-201-responses-must-define-location-header: Pre-existing endpoint returns the created resource in the response body without a Location header.
   tags:
     - Connector Rule Management
   operationId: createConnectorRule
@@ -38,6 +44,9 @@ post:
     Creates a new connector rule.
 
     A token with ORG_ADMIN authority is required to call this API.
+
+
+    **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
   requestBody:
     required: true

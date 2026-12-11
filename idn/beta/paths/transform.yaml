@@ -1,4 +1,6 @@
 get:
+  x-sailpoint-lint-ignore:
+    path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
   tags:
     - Transforms
   summary: Transform by id
@@ -44,12 +46,17 @@ get:
         - idn:transform:read
         - idn:transform:manage
 put:
+  x-sailpoint-lint-ignore:
+    path-operation-check: Pre-existing operation definition; this PR only adds rate-limit documentation.
+    path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
   tags:
     - Transforms
   summary: Update a transform
   description: |-
     Replaces the transform specified by the given ID with the transform provided in the request body. Only the "attributes" field is mutable. Attempting to change other properties (ex. "name" and "type") will result in an error.
     A token with transform write authority is required to call this API.
+
+    **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
   operationId: updateTransform
   parameters:
     - name: id
@@ -107,6 +114,8 @@ put:
     - applicationAuth:
         - idn:transform:manage
 delete:
+  x-sailpoint-lint-ignore:
+    path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
   tags:
     - Transforms
   summary: Delete a transform

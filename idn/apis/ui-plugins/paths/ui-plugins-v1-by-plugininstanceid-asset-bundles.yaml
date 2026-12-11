@@ -97,6 +97,9 @@ post:
 
     Creates a new immutable bundle record; previous active bundles are
     tombstoned via `cleanupAfter`. Emits the `UI_PLUGIN_ASSET_BUNDLE_CREATED` audit event.
+
+
+    **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
   security:
     - userAuth:
         - idn:plugins-ui:update
