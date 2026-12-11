@@ -17659,6 +17659,10 @@
     },
     "/configuration-hub/v1/backups/uploads": {
       "get": {
+        "x-sailpoint-lint-ignore": {
+          "path-must-have-user-levels-defined": "Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.",
+          "path-list-endpoints-must-support-pagination": "Pre-existing list endpoint does not support offset/limit pagination."
+        },
         "operationId": "listUploadedConfigurationsV1",
         "security": [
           {
@@ -17739,6 +17743,10 @@
         }
       },
       "post": {
+        "x-sailpoint-lint-ignore": {
+          "path-must-have-user-levels-defined": "Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.",
+          "path-create-operations-must-return-201": "Pre-existing endpoint returns 200 rather than 201; changing the status code would be a breaking API change."
+        },
         "operationId": "createUploadedConfigurationV1",
         "security": [
           {
@@ -17751,7 +17759,7 @@
           "Configuration Hub"
         ],
         "summary": "Upload a configuration",
-        "description": "This API uploads a JSON configuration file into a tenant.\n\nConfiguration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.\n\nRefer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.",
+        "description": "This API uploads a JSON configuration file into a tenant.\n\nConfiguration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.\n\nRefer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.\n\n**This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**",
         "requestBody": {
           "description": "The body will consist of \"data\" which should contain the json file and name wish should be the name you want to assign to the uploaded file\"\n\n__Example__\n\n    data: \"uploaded.json\",\n    name: \"A_NEW_UPLOADED_BACKUP\"\n\n__Sample Upload File__\n\n    {\n      \"version\": 1,\n      \"tenant\": \"a-sample-tenant\",\n      \"objects\":\n      [\n        {\n          \"version\": 1,\n          \"self\":\n            {\n              \"id\": \"0a59c7196d2917f8aa6d29686e6600fb\",\n              \"type\": \"SOURCE\",\n              \"name\": \"Extended Form\"\n            },\n          \"object\":\n            {\n              \"id\": \"0a59c7196d2917f8aa6d29686e6600fb\",\n              \"name\": \"Extended Form\",\n              \"type\": \"DelimitedFile\",\n              \"connectorClass\": \"sailpoint.connector.DelimitedFileConnector\",\n              \"connectorScriptName\": \"delimited-file-angularsc\",\n              \"description\": \"Migrated app - Extended Form (original ID: 0a59c7196d2917f8aa6d29686e6600fb)\",\n              \"deleteThreshold\": 10,\n              \"provisionAsCsv\": false,\n              \"owner\":\n                {\n                  \"type\": \"IDENTITY\",\n                  \"id\": \"0a59c7196d2917f8816d29685fed00c3\",\n                  \"name\": \"slpt.services\"\n                },\n              \"connectorAttributes\":\n                {\n                  \"beforemoveAccount\": \"Do Nothing\",\n                  \"beforemoverAccount\": \"Do Nothing\",\n                  \"busApp\": \"false\",\n                  \"file\": \"Empty\",\n                  \"filetransport\": \"local\",\n                  \"filterEmptyRecords\": \"true\",\n                  \"group.filetransport\": \"local\",\n                  \"group.filterEmptyRecords\": \"true\",\n                  \"group.partitionMode\": \"auto\",\n                  \"hasHeader\": \"true\",\n                  \"indexColumn\": \"ID\",\n                  \"isCaseInsensitiveMerge\": \"false\",\n                  \"isSortedByIndexColumn\": \"false\",\n                  \"loaProcess\": \"Do Nothing\",\n                  \"ltdProcess\": \"Do Nothing\",\n                  \"mergeRows\": \"false\",\n                  \"moverProcess\": \"Do Nothing\",\n                  \"moverRevocation\": \"Do Nothing\",\n                  \"nativeChangeDetectionAttributeScope\": \"entitlements\",\n                  \"nativeChangeDetectionEnabled\": \"false\",\n                  \"nativeChangeProcess\": \"Do Nothing\",\n                  \"parseType\": \"delimited\",\n                  \"partitionMode\": \"auto\",\n                  \"policyType\": \"Do Nothing\",\n                  \"rehireProcess\": \"Do Nothing\",\n                  \"reverseleaverProcess\": \"Do Nothing\",\n                  \"rtwloaProcess\": \"Do Nothing\",\n                  \"rtwltdProcess\": \"Do Nothing\",\n                  \"stopIfLineHasWrongColumnLength\": \"false\",\n                  \"templateApplication\": \"DelimitedFile Template\",\n                  \"terminationProcess\": \"Do Nothing\"\n                },\n              \"schemas\":\n                [],\n              \"provisioningPolicies\":\n                [],\n              \"features\":\n                [\n                  \"DIRECT_PERMISSIONS\",\n                  \"NO_RANDOM_ACCESS\",\n                  \"DISCOVER_SCHEMA\"\n                ]\n            }\n        }\n      ]\n  }\n",
           "required": true,
@@ -18219,6 +18227,10 @@
     },
     "/configuration-hub/v1/deploys": {
       "get": {
+        "x-sailpoint-lint-ignore": {
+          "path-must-have-user-levels-defined": "Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.",
+          "path-list-endpoints-must-support-pagination": "Pre-existing list endpoint does not support offset/limit pagination."
+        },
         "operationId": "listDeploysV1",
         "security": [
           {
@@ -18303,6 +18315,10 @@
         }
       },
       "post": {
+        "x-sailpoint-lint-ignore": {
+          "path-must-have-user-levels-defined": "Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.",
+          "path-create-operations-must-return-201": "Pre-existing endpoint returns 200 rather than 201; changing the status code would be a breaking API change."
+        },
         "operationId": "createDeployV1",
         "security": [
           {
@@ -18315,7 +18331,7 @@
           "Configuration Hub"
         ],
         "summary": "Create a deploy",
-        "description": "This API performs a deploy based on an existing daft.",
+        "description": "This API performs a deploy based on an existing daft.\n\n**This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**",
         "requestBody": {
           "description": "The deploy request body.",
           "required": true,
@@ -18748,6 +18764,9 @@
     },
     "/connector-customizers/v1/{id}/versions": {
       "post": {
+        "x-sailpoint-lint-ignore": {
+          "path-create-operations-must-return-201": "Pre-existing endpoint returns 200 rather than 201; changing the status code would be a breaking API change."
+        },
         "operationId": "createConnectorCustomizerVersionV1",
         "security": [
           {
@@ -18763,7 +18782,7 @@
           "Connector Customizers"
         ],
         "summary": "Creates a connector customizer version",
-        "description": "Creates a new version for the customizer.",
+        "description": "Creates a new version for the customizer.\n\n**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**",
         "parameters": [
           {
             "in": "path",
@@ -18871,12 +18890,15 @@
         ]
       },
       "post": {
+        "x-sailpoint-lint-ignore": {
+          "path-201-responses-must-define-location-header": "Pre-existing endpoint returns the created resource in the response body without a Location header."
+        },
         "tags": [
           "Connector Rule Management"
         ],
         "operationId": "createConnectorRuleV1",
         "summary": "Create connector rule",
-        "description": "Create a connector rule from the available types.",
+        "description": "Create a connector rule from the available types.\n\n**This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**",
         "requestBody": {
           "required": true,
           "description": "Connector rule to create.",
@@ -18997,7 +19019,7 @@
           "Connector Rule Management"
         ],
         "summary": "Update connector rule",
-        "description": "Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`",
+        "description": "Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`\n\n**This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**",
         "operationId": "putConnectorRuleV1",
         "parameters": [
           {
@@ -19070,7 +19092,7 @@
           "Connector Rule Management"
         ],
         "summary": "Delete connector rule",
-        "description": "Delete the connector rule for the given ID.",
+        "description": "Delete the connector rule for the given ID.\n\n**This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**",
         "operationId": "deleteConnectorRuleV1",
         "parameters": [
           {
@@ -90970,7 +90992,7 @@
             "example": "2c9180835d191a86015d28455b4a2329"
           }
         ],
-        "description": "This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.",
+        "description": "This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.\n\n**This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**",
         "requestBody": {
           "required": true,
           "content": {
@@ -96635,6 +96657,9 @@
             "required": false,
             "style": "form",
             "schema": {
+              "x-sailpoint-lint-ignore": {
+                "schema-optional-properties-must-have-default": "Optional query parameter has no default value when omitted."
+              },
               "type": "string",
               "example": "ExampleTransformName123"
             }
@@ -96726,11 +96751,14 @@
         ]
       },
       "post": {
+        "x-sailpoint-lint-ignore": {
+          "path-201-responses-must-define-location-header": "Pre-existing endpoint returns the created resource in the response body without a Location header."
+        },
         "tags": [
           "Transforms"
         ],
         "summary": "Create transform",
-        "description": "Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.",
+        "description": "Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.\n\n**This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**",
         "operationId": "createTransformV1",
         "requestBody": {
           "required": true,
@@ -96870,11 +96898,14 @@
         ]
       },
       "put": {
+        "x-sailpoint-lint-ignore": {
+          "path-operation-check": "Pre-existing operation definition; this PR only adds rate-limit documentation."
+        },
         "tags": [
           "Transforms"
         ],
         "summary": "Update a transform",
-        "description": "Replaces the transform specified by the given ID with the transform provided in the request body. Only the \"attributes\" field is mutable. Attempting to change other properties (ex. \"name\" and \"type\") will result in an error.",
+        "description": "Replaces the transform specified by the given ID with the transform provided in the request body. Only the \"attributes\" field is mutable. Attempting to change other properties (ex. \"name\" and \"type\") will result in an error.\n\n**This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**",
         "operationId": "updateTransformV1",
         "parameters": [
           {
@@ -99040,7 +99071,7 @@
           "UI Plugins"
         ],
         "summary": "Create a plugin asset bundle",
-        "description": "Accepts `multipart/form-data` with one or more parts named **`file`**. The bundle-relative path for each object is taken from the part's multipart **filename** (`originalname`). Paths are normalized (no `..`, no absolute paths) and stored under `{pluginInstanceId}/{assetBundleId}/...` in S3. Folder structure is preserved, not flattened.\n\nRequirements:\n- Bundle must include root `index.html`\n- Configurable limits on file count, per-file bytes, and total bundle bytes\n- Product license `idn:ui-plugins-author` required (404 if missing)\n- Caller tenant id is present (400 `User context is invalid` otherwise).\n  The plugin instance must belong to that tenant (404 otherwise).\n\n\nCreates a new immutable bundle record; previous active bundles are tombstoned via `cleanupAfter`. Emits the `UI_PLUGIN_ASSET_BUNDLE_CREATED` audit event.",
+        "description": "Accepts `multipart/form-data` with one or more parts named **`file`**. The bundle-relative path for each object is taken from the part's multipart **filename** (`originalname`). Paths are normalized (no `..`, no absolute paths) and stored under `{pluginInstanceId}/{assetBundleId}/...` in S3. Folder structure is preserved, not flattened.\n\nRequirements:\n- Bundle must include root `index.html`\n- Configurable limits on file count, per-file bytes, and total bundle bytes\n- Product license `idn:ui-plugins-author` required (404 if missing)\n- Caller tenant id is present (400 `User context is invalid` otherwise).\n  The plugin instance must belong to that tenant (404 otherwise).\n\n\nCreates a new immutable bundle record; previous active bundles are tombstoned via `cleanupAfter`. Emits the `UI_PLUGIN_ASSET_BUNDLE_CREATED` audit event.\n\n**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**",
         "security": [
           {
             "userAuth": [

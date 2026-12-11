@@ -6763,6 +6763,9 @@ paths:
           $ref: '#/components/responses/500'
   /configuration-hub/backups/uploads:
     get:
+      x-sailpoint-lint-ignore:
+        path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
+        path-list-endpoints-must-support-pagination: Pre-existing list endpoint does not support offset/limit pagination.
       operationId: listUploadedConfigurations
       security:
         - userAuth:
@@ -6823,6 +6826,9 @@ paths:
         '500':
           $ref: '#/components/responses/500'
     post:
+      x-sailpoint-lint-ignore:
+        path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels requirement; this PR only adds rate-limit documentation.
+        path-create-operations-must-return-201: Pre-existing endpoint returns 200 rather than 201; changing the status code would be a breaking API change.
       operationId: createUploadedConfiguration
       security:
         - userAuth:
@@ -6836,6 +6842,8 @@ paths:
         Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.
 
         Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
+
+        **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
       requestBody:
         description: |
           The body will consist of "data" which should contain the json file and name wish should be the name you want to assign to the uploaded file"
@@ -18250,7 +18258,10 @@ paths:
             type: string
           description: The Source id.
           example: 2c9180835d191a86015d28455b4a2329
-      description: This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
+      description: |-
+        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
+
+        **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
       requestBody:
         required: true
         content:
@@ -18741,6 +18752,8 @@ paths:
           required: false
           style: form
           schema:
+            x-sailpoint-lint-ignore:
+              schema-optional-properties-must-have-default: Optional query parameter has no default value when omitted.
             type: string
             example: ExampleTransformName123
         - name: filters
@@ -18805,10 +18818,15 @@ paths:
       x-sailpoint-userLevels:
         - ORG_ADMIN
     post:
+      x-sailpoint-lint-ignore:
+        path-201-responses-must-define-location-header: Pre-existing endpoint returns the created resource in the response body without a Location header.
       tags:
         - Transforms
       summary: Create transform
-      description: Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.
+      description: |-
+        Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.
+
+        **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
       operationId: createTransform
       requestBody:
         required: true
@@ -18896,10 +18914,15 @@ paths:
       x-sailpoint-userLevels:
         - ORG_ADMIN
     put:
+      x-sailpoint-lint-ignore:
+        path-operation-check: Pre-existing operation definition; this PR only adds rate-limit documentation.
       tags:
         - Transforms
       summary: Update a transform
-      description: Replaces the transform specified by the given ID with the transform provided in the request body. Only the "attributes" field is mutable. Attempting to change other properties (ex. "name" and "type") will result in an error.
+      description: |-
+        Replaces the transform specified by the given ID with the transform provided in the request body. Only the "attributes" field is mutable. Attempting to change other properties (ex. "name" and "type") will result in an error.
+
+        **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
       operationId: updateTransform
       parameters:
         - name: id
