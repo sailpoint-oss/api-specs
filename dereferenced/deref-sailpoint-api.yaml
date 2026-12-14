@@ -26907,6 +26907,7 @@ paths:
         The campaign object contained in the template has special formatting applied to its name and description fields in order to determine the generated campaign's name/description. Placeholders in those fields are formatted with the current date and time upon generation.
         Placeholders consist of a percent sign followed by a letter indicating what should be inserted; for example, "%Y" will insert the current year; a campaign template named "Campaign for %y" would generate a campaign called "Campaign for 2020" (assuming the year at generation time is 2020).
         Valid placeholders are the date/time conversion suffix characters supported by [java.util.Formatter](https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html).
+        Generation is rejected with a 400 Bad Request when a template has both search-based generation parameters and a campaign filter reference. Remove either one from the template before generating.
         Required roles are ORG_ADMIN or CERT_ADMIN.
       security:
         - userAuth:
@@ -27454,6 +27455,8 @@ paths:
 
           When the campaign is in the *ACTIVE* status, you can patch these fields:
           * deadline
+
+          The deadline may be replaced with another valid date. Removing it, or setting it to null or empty, is rejected.
         content:
           application/json-patch+json:
             schema:
@@ -91761,7 +91764,11 @@ components:
         - IDENTITY_PROFILE
         - APP
         - ACCESS
-      description: Type of the criteria in the filter.
+        - ENTITLEMENT_METADATA
+        - ACCESS_PROFILE_METADATA
+        - ROLE_METADATA
+        - ACCESS_METADATA
+      description: Type of the criteria in the filter. For the Access Model Metadata types (`ENTITLEMENT_METADATA`, `ACCESS_PROFILE_METADATA`, `ROLE_METADATA`, `ACCESS_METADATA`), `criteriaProperty` is the attribute display name and `criteriaValue` is the value display name.
       example: IDENTITY_ATTRIBUTE
     Operation:
       type: string
@@ -92178,7 +92185,7 @@ components:
         deadlineDuration:
           type: string
           format: duration
-          description: The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was "P2W" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days). If it is passed as empty then deadline is not set, but this need to be set before campaign activation api by using PATCH operation
+          description: The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was "P2W" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days). When this value is not set, generating a campaign from the template uses a deadline of 14 days after the generation date.
           example: P2W
         campaignName:
           description: The campaign name.
@@ -92294,7 +92301,7 @@ components:
         deadlineDuration:
           type: string
           format: duration
-          description: The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was "P2W" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days).
+          description: The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was "P2W" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days). When this value is not set, generating a campaign from the template uses a deadline of 14 days after the generation date.
           example: P2W
         campaignName:
           description: The campaign name. Special formatting applies; see the `/campaign-templates/{id}/generate` endpoint documentation for details.
@@ -93012,7 +93019,7 @@ components:
           $ref: '#/components/schemas/CampaignReportFormat'
         name:
           type: string
-          description: The name of the report. The final name will include a timestamp and the appropriate extension based on the format value
+          description: 'The name of the report, at most 400 characters. The name is converted into a single file name component: any character other than an ASCII letter, a digit, a space or one of `.`, `_`, `-`, `(` and `)` becomes `_`. Leading characters that are not letters or digits are removed, and a name with no letter or digit left is rejected. The final name will include a timestamp and the appropriate extension based on the format value.'
           example: My Campaign Report
     CampaignReportDownloadResponse:
       type: object
