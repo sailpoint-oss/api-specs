@@ -16,6 +16,9 @@ post:
 
     Valid placeholders are the date/time conversion suffix characters supported by [java.util.Formatter](https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html).
 
+    Generation is rejected with a 400 Bad Request when a template has both search-based generation
+    parameters and a campaign filter reference. Remove either one from the template before generating.
+
     Required roles are ORG_ADMIN or CERT_ADMIN.
   security:
     - userAuth: [ idn:campaign:manage ]
