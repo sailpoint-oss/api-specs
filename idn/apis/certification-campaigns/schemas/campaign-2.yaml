@@ -67,6 +67,14 @@ allOf:
               Describes this search campaign. Intended for storing the query used, and possibly the number of identities
               selected/available.
             example: Search Campaign description
+          reviewerId:
+            type: string
+            nullable: true
+            deprecated: true
+            description: >-
+              The ID of the reviewer identity. Deprecated: use `reviewer` instead. Returned for campaigns and templates
+              that were created with this legacy field, otherwise null.
+            example: 2c91808568c529c60168cca6f90c1313
           reviewer:
             type: object
             nullable: true

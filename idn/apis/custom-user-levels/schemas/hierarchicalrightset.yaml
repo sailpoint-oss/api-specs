@@ -16,8 +16,9 @@ properties:
     nullable: true
   category:
     type: string
-    description: The category of the RightSet.
+    description: The category of the RightSet. Null when the RightSet has no category.
     example: identity
+    nullable: true
   nestedConfig:
     $ref: ./nestedconfig.yaml
     description: Nested configuration for the HierarchicalRightSet.
@@ -28,6 +29,11 @@ properties:
       childrenIds:
         - idn:ui-identity-details-example
         - idn:ui-identity-access-example
+  totalChildrenCount:
+    type: integer
+    format: int32
+    description: The total number of descendant RightSets of this RightSet.
+    example: 2
   children:
     type: array
     items:

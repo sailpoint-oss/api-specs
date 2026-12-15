@@ -7,6 +7,18 @@ properties:
   type:
     $ref: ./commonaccesstype.yaml
     description: Common access type (ROLE or ACCESS_PROFILE)
+  commonAccessType:
+    type: string
+    description: How this access item was identified as common access.
+    enum:
+      - USER_LABELED
+      - ROLE_DISCOVERY
+      - EXISTING_NON_OUTLIER
+      - EXISTING_OUTLIER
+      - FUNCTIONAL_OUTLIER
+      - UNSET
+    nullable: true
+    example: UNSET
   name:
     type: string
     description: Common access name

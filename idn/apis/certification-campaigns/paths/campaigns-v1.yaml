@@ -127,10 +127,30 @@ post:
           Machine Account:
             $ref: ../examples/createcampaignmachineaccount.yaml
   responses:
+    '200':
+      description: >-
+        The campaign was created and its representation is returned by the API. This status is returned when the
+        campaign is created by the new certification service (the default for supported campaign types).
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/campaign-2.yaml
+          examples:
+            Manager:
+              $ref: ../examples/fullcampaignmanager.yaml
+            Search:
+              $ref: ../examples/fullcampaignsearch.yaml
+            Source Owner:
+              $ref: ../examples/fullcampaignsourceowner.yaml
+            Role Composition:
+              $ref: ../examples/fullcampaignrolecomposition.yaml
+            Machine Account Owner:
+              $ref: ../examples/fullcampaignmachineaccount.yaml
     '202':
       description: >-
         This response indicates that the requested campaign has been successfully accepted into the system, and its
-        representation is returned by the API.
+        representation is returned by the API. This status is returned when the campaign is created by the legacy
+        campaign service (for example, when the campaign uses a legacy campaign filter).
       content:
         application/json:
           schema:

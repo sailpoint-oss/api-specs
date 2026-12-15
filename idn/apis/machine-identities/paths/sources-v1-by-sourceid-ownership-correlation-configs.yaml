@@ -1,4 +1,7 @@
 get:
+  x-sailpoint-lint-ignore:
+    path-operation-check: >-
+      The response is a wrapper object ({configs}) that holds the list. Renaming the existing operationId would be a breaking SDK change.
   operationId: listOwnershipCorrelationConfigsV1
   tags:
     - Machine Identities
@@ -57,9 +60,15 @@ get:
       content:
         application/json:
           schema:
-            type: array
-            items:
-              $ref: ../schemas/correlationconfig.yaml
+            type: object
+            required:
+              - configs
+            properties:
+              configs:
+                type: array
+                description: The correlation configs of the source resource.
+                items:
+                  $ref: ../schemas/correlationconfig.yaml
     '400':
       $ref: ../../shared/responses/400.yaml
     '401':

@@ -51,7 +51,9 @@ get:
     required: true
   responses:
     '200':
-      description: Succeeded. Returns list of objects. Each object contains a feature and metadata about that feature.
+      description: >-
+        Succeeded. Returns list of objects. Each object contains a feature and metadata about that feature. If the
+        outlier ID does not exist, the list is empty.
       headers:
         X-Total-Count:
           description: The total result count.
@@ -73,8 +75,6 @@ get:
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
-    '404':
-      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

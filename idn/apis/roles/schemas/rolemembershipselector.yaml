@@ -5,7 +5,12 @@ description: >-
   are members of a given list of Identities.
 properties:
   type:
-    $ref: ./rolemembershipselectortype.yaml
+    description: >-
+      Type of the Role's membership selector. It can be null in responses from the v2 (Search Lite) APIs when the
+      role has no membership selector.
+    nullable: true
+    allOf:
+    - $ref: ./rolemembershipselectortype.yaml
   criteria:
     $ref: ./rolecriterialevel1.yaml
     nullable: true

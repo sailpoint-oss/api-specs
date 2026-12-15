@@ -36,6 +36,7 @@ properties:
     example: false
     default: false
   description:
+    nullable: true
     type: string
     description: A description of the account
     example: A description of the account
@@ -64,6 +65,7 @@ properties:
     example: false
     default: false
   uuid:
+    nullable: true
     type: string
     description: The unique ID of the account as determined by the account schema
     example: "slpt.support"
@@ -85,7 +87,9 @@ properties:
       type: "IDENTITY"
       name: "Adam Kennedy"
   sourceOwner:
-    $ref: '../../../shared/schemas/basereferencedto.yaml'
+    nullable: true
+    anyOf:
+      - $ref: '../../../shared/schemas/basereferencedto.yaml'
     description: The owner of the source this account belongs to
     example:
       id: "4c5c8534e99445de98eef6c75e25eb01"
@@ -93,8 +97,10 @@ properties:
       name: "SailPoint Support"
   features:
     type: string
-    description: A string list containing the owning source's features
+    description: >-
+      A comma-separated list of the features of the owning source. It is null when the source has no features.
     example: 'ENABLE'
+    nullable: true
   created:
     description: Creation date of the Object
     type: string

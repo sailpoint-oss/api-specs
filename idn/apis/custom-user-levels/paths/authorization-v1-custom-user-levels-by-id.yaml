@@ -46,7 +46,7 @@ get:
             status: ACTIVE
             created: '2023-01-01T12:00:00Z'
             modified: '2023-01-02T12:00:00Z'
-            associatedIdentitiesCount: 10
+            identityCount: 10
             id: beb02a57-010f-4c29-a6d2-fae9628bda73
             name: Identity And Detail Management
             description: This is a description of the custom user level.
@@ -92,7 +92,7 @@ get:
     '403':
       $ref: ../../shared/responses/403.yaml
     '404':
-      $ref: ../../shared/responses/404.yaml
+      $ref: ../responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':
@@ -135,7 +135,7 @@ delete:
     '403':
       $ref: ../../shared/responses/403.yaml
     '404':
-      $ref: ../../shared/responses/404.yaml
+      $ref: ../responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':
@@ -177,7 +177,9 @@ patch:
     content:
       application/json-patch+json:
         schema:
-          $ref: ../../shared/schemas/jsonpatch.yaml
+          type: array
+          items:
+            $ref: ../../shared/schemas/jsonpatchoperation.yaml
         examples:
           identity:
             summary: Identity custom user level patch
@@ -213,7 +215,7 @@ patch:
             status: ACTIVE
             created: '2023-01-01T12:00:00Z'
             modified: '2023-01-02T12:00:00Z'
-            associatedIdentitiesCount: 10
+            identityCount: 10
             id: beb02a57-010f-4c29-a6d2-fae9628bda73
             name: Identity And Detail Management
             description: This is a description of the custom user level.
@@ -271,7 +273,7 @@ patch:
     '403':
       $ref: ../../shared/responses/403.yaml
     '404':
-      $ref: ../../shared/responses/404.yaml
+      $ref: ../responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

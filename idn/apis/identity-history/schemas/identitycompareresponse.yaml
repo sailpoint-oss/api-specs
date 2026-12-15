@@ -1,21 +1,33 @@
 type: object
 title: Identity Compare Response
 properties:
-  accessItemDiff:
+  accessItemsDiff:
     type: object
     description: >-
-      Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on
-      completion of the violation check.
+      A map with the number of added and removed access items between the two snapshots, for each access item type
+      (for example app, role, accessProfile, entitlement, account).
+    example:
+      role:
+        accessAdded: 2
+        accessRemoved: 3
+      entitlement:
+        accessAdded: 4
+        accessRemoved: 0
+      accessProfile:
+        accessAdded: 0
+        accessRemoved: 1
     additionalProperties:
       type: object
-example:
-  accessItemDiff:
-    role:
-      accessAdded: 2
-      accessRemoved: 3
-    entitlement:
-      accessAdded: 4
-      accessRemoved: 0
-    accessProfile:
-      accessAdded: 0
-      accessRemoved: 1
+      properties:
+        accessAdded:
+          type: integer
+          format: int32
+          description: Number of access items of this type that were added.
+          example: 2
+          nullable: true
+        accessRemoved:
+          type: integer
+          format: int32
+          description: Number of access items of this type that were removed.
+          example: 3
+          nullable: true

@@ -3,9 +3,10 @@ title: Machine Subtype Approval Config Dto
 properties:
   approvers:
     type: string
+    nullable: true
     example: manager, workgroup:1419fc28-a8ed-4a07-9f5c-0cb5dfad6311
     description: >-
-      Comma separated string of approvers.
+      Comma separated string of approvers. Null when no approvers are set.
 
 
       Following are the options for approver types: manager, sourceOwner, accountOwner, workgroup:[workgroupId]

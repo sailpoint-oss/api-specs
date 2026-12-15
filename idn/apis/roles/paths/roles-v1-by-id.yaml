@@ -31,6 +31,8 @@ get:
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':
@@ -209,6 +211,8 @@ patch:
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':
@@ -246,7 +250,23 @@ delete:
     '204':
       $ref: ../../shared/responses/204.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      description: >-
+        Client Error - Returned if the request is invalid. This API returns 400 (not 404) with detail code
+        "400.1.404 Referenced object not found" when no role has the given ID.
+      content:
+        application/json:
+          schema:
+            $ref: ../../shared/schemas/errorresponsedto.yaml
+          examples:
+            400.1.404 Referenced object not found:
+              description: Response when no role has the given ID
+              value:
+                detailCode: 400.1.404 Referenced object not found
+                trackingId: 77aa89ac6f0e422dbc588866abc22be9
+                messages:
+                - locale: en-US
+                  localeOrigin: DEFAULT
+                  text: Referenced role "2c91808a7813090a017814121e121518" was not found.
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':

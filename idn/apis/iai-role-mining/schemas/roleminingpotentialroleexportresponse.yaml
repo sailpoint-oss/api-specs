@@ -4,15 +4,20 @@ allOf:
     properties:
       exportId:
         type: string
-        format: uuid
         description: ID used to reference this export
-        example: 0c6cdb76-1227-4aaf-af21-192dbdfbfa04
+        example: 0dffde95ac7f4b488881646ac2272bae
+      progress:
+        type: integer
+        format: int32
+        description: The progress of this export, in percent.
+        example: 100
       status:
         $ref: ./roleminingpotentialroleexportstate.yaml
         description: The status of this export
         example: QUEUED
 example:
-  exportId: 0c6cdb76-1227-4aaf-af21-192dbdfbfa04
+  exportId: 0dffde95ac7f4b488881646ac2272bae
+  progress: 0
   status: QUEUED
   minEntitlementPopularity: 0
   includeCommonAccess: true

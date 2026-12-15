@@ -45,6 +45,7 @@ properties:
     default: false
     description: Indicates if the entitlement is cloud governed
   description:
+    nullable: true
     type: string
     description: Information about the entitlement
     example: Gives read/write access to the company database
@@ -61,7 +62,9 @@ properties:
   source:
     $ref: './SourceReferenceDTO.yaml'
   owner:
-    $ref: './OwnerReferenceDTO.yaml'
+    nullable: true
+    anyOf:
+      - $ref: './OwnerReferenceDTO.yaml'
   directPermissions:
     type: array
     items:
@@ -75,6 +78,7 @@ properties:
       - f7b1b8a3-5fed-4fd4-ad29-82014e137e19
       - 29cb6c06-1da8-43ea-8be4-b3125f248f2a
   manuallyUpdatedFields:
+    nullable: true
     description: >-
       Object contains entitlement manually updated fields.
       Field value is true if is was updated manually via entitlement import csv or patch endpoint.
@@ -84,7 +88,8 @@ properties:
     example:
       displayName: true
       description: true
-    $ref: './ManuallyUpdatedFieldsDTO.yaml'
+    anyOf:
+      - $ref: './ManuallyUpdatedFieldsDTO.yaml'
   containsDataAccess:
     type: boolean
     description: True if the entitlement has DAS data

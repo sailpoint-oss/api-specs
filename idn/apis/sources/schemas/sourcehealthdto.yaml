@@ -7,6 +7,11 @@ properties:
     readOnly: true
     description: the id of the Source
     example: 2c91808568c529c60168cca6f90c1324
+  externalId:
+    type: string
+    nullable: true
+    description: External (legacy numeric) ID of the source. This is null for a source that has no external ID yet.
+    example: '34340'
   type:
     type: string
     description: >-
@@ -58,3 +63,9 @@ properties:
       - SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT
     description: connection test result
     example: SOURCE_STATE_UNCHECKED_SOURCE
+  since:
+    type: string
+    format: date-time
+    nullable: true
+    description: Date-time when the source got its current health status.
+    example: '2025-03-28T05:08:35.109Z'

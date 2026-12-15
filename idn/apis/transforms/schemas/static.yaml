@@ -14,3 +14,9 @@ properties:
       url: https://developer.sailpoint.com/docs/extensibility/transforms/operations/static
   requiresPeriodicRefresh:
     $ref: ./requiresperiodicrefresh.yaml
+additionalProperties:
+  description: >-
+    Named variables for the Velocity template in `value`. Each key is a variable name (used as `$name` in `value`), and
+    each value is a nested transform that computes the variable.
+  allOf:
+    - $ref: ./nestedtransform.yaml

@@ -26,13 +26,13 @@ post:
           $ref: ../schemas/bulkaddtaggedobject.yaml
   responses:
     '200':
-      description: Request succeeded.
+      description: Request succeeded. The response holds one tagged object, with all of its tags, for each object reference in the request.
       content:
         application/json:
           schema:
             type: array
             items:
-              $ref: ../schemas/bulktaggedobjectresponse.yaml
+              $ref: ../schemas/taggedobject.yaml
     '400':
       $ref: ../../shared/responses/400.yaml
     '401':

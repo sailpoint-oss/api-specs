@@ -10,18 +10,17 @@ properties:
     description: query the identities to be updated
     type: object
     example:
-      query":
-        indices:
-        - roles
-        queryType: TEXT
-        textQuery:
-          terms:
-          - test123
-          fields:
-          - id
-          matchAny: false
-          contains: true
-        includeNested: false
+      indices:
+      - roles
+      queryType: TEXT
+      textQuery:
+        terms:
+        - test123
+        fields:
+        - id
+        matchAny: false
+        contains: true
+      includeNested: false
   operation:
     description: The operation to be performed
     type: string
@@ -47,16 +46,17 @@ properties:
       - attribute
       - values
       properties:
-        attributeKey:
+        attribute:
           type: string
           description: the key of metadata attribute
           example: iscFederalClassifications
-        attributeValue:
+        values:
           type: array
           description: the values of attribute to be updated
           items:
             type: string
             example: topSecret
+          nullable: true
           example:
           - topSecret
 required:

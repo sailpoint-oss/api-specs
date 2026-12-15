@@ -14,7 +14,9 @@ properties:
       - CALENDAR
     example: DAILY
   months:
-    $ref: "./Selector.yaml"
+    nullable: true
+    anyOf:
+      - $ref: "./Selector.yaml"
     description: >-
       Specifies which months of a schedule are active. Only valid for ANNUALLY schedule types.
       Examples:
@@ -92,11 +94,13 @@ properties:
         ]
       }
   expiration:
+    nullable: true
     type: string
     format: date-time
     description: Specifies the time after which this schedule will no longer occur.
     example: '2025-09-15T16:00:00.000Z'
   timeZoneId:
+    nullable: true
     type: string
     description: The time zone to use when running the schedule. For instance, if the schedule is scheduled to run at 1AM, and this field is set to "CST", the schedule will run at 1AM CST.
     example: America/Chicago

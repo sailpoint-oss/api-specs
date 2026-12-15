@@ -1,6 +1,7 @@
 type: object
 properties:
   id:
+    nullable: true
     type: string
     description: The id for the entitlement
     example: 2c918085718230600171993742c63558
@@ -9,6 +10,7 @@ properties:
     description: The name of the entitlement
     example: 'CN=entitlement.bbb7c650'
   description:
+    nullable: true
     type: string
     description: Information about the entitlement
     example: Gives read/write access to the company database
@@ -22,7 +24,9 @@ properties:
       Indicates if the entitlement is a privileged entitlement.
       Retained for backward compatibility.
   owner:
-    $ref: './IdentityReference.yaml'
+    nullable: true
+    anyOf:
+      - $ref: './IdentityReference.yaml'
   attributeName:
     type: string
     description: The name of the attribute on the source
@@ -32,6 +36,7 @@ properties:
     description: The value of the attribute on the source
     example: 'CN=entitlement.bbb7c650'
   sourceSchemaObjectType:
+    nullable: true
     type: string
     description: The schema object type on the source used to represent the entitlement and its attributes
     example: 'groups'
@@ -70,14 +75,18 @@ properties:
   account:
     $ref: './AccountReference.yaml'
   dataAccess:
-    $ref: './DataAccess.yaml'
+    nullable: true
+    anyOf:
+      - $ref: './DataAccess.yaml'
   containsDataAccess:
     type: boolean
     default: false
     description: Will be true if the dataAccess property is populated.
     example: true
   activityInsights:
-    $ref: './ActivityInsights.yaml'
+    nullable: true
+    anyOf:
+      - $ref: './ActivityInsights.yaml'
   provisioningType:
     type: string
     enum:

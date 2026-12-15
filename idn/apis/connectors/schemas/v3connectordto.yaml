@@ -51,3 +51,15 @@ properties:
       - RELEASED
     description: The connector status
     example: RELEASED
+  licenses:
+    type: array
+    nullable: true
+    description: >-
+      License information for the connector. Each item maps a license key to the product flag name that the source
+      needs (for example `integrations`).
+    items:
+      type: object
+      additionalProperties:
+        type: string
+    example:
+      - integrations: SAAM_QC

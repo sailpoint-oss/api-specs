@@ -79,7 +79,26 @@ get:
     '403':
       $ref: ../../shared/responses/403.yaml
     '404':
-      $ref: ../../shared/responses/404.yaml
+      description: >-
+        Not Found - Returned if the request URL refers to a resource that does not exist, for example a
+        contributingFeatureName that is not one of the supported values.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              errorName:
+                type: string
+                description: The name of the error.
+                example: NotFoundException
+              errorMessage:
+                type: string
+                description: A description of the error.
+                example: RESTEASY003870 Unable to extract parameter from http request
+              trackingId:
+                type: string
+                description: Unique tracking id for the error.
+                example: e7eab60924f64aa284175b9fa3309599
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

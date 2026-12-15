@@ -6,4 +6,6 @@ properties:
   accessProfileDecisions:
     $ref: './DecisionStatistics.yaml'
   roleDecisions:
-    $ref: './DecisionStatistics.yaml'
+    nullable: true
+    anyOf:
+      - $ref: './DecisionStatistics.yaml'

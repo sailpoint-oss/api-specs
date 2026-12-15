@@ -52,6 +52,14 @@ properties:
                   - DOES_NOT_CONTAIN
                   - STARTS_WITH
                   - ENDS_WITH
+                example: EQUALS
+                description: The operator to apply to the property and values.
+              property:
+                type: string
+                description: >-
+                  The entitlement property to evaluate: `displayName`, `description`, `value`, or an entitlement
+                  attribute in the form `attributes.<name>`.
+                example: displayName
                 oneOf:
                   - enum:
                       - displayName

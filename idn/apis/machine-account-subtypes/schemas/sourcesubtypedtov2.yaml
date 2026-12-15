@@ -29,8 +29,11 @@ properties:
     x-sailpoint-lint-ignore:
       schema-property-names-must-not-be-type: The service returns this field as type. It is the subtype entity type and defaults to MACHINE.
     type: string
+    nullable: true
     default: MACHINE
-    description: Entity type of the subtype. Defaults to `MACHINE` when omitted.
+    description: >-
+      Entity type of the subtype. Defaults to `MACHINE` when omitted on create. Responses can return null for subtypes
+      that have no entity type.
     example: MACHINE
   targetType:
     $ref: ./subtypetargettype.yaml

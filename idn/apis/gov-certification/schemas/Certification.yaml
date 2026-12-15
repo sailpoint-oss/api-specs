@@ -17,16 +17,19 @@ properties:
   reviewProgress:
     $ref: './CertificationReviewProgress.yaml'
   dueDate:
+    nullable: true
     type: string
     format: date-time
     description: The due date of the certification.
     example: '2018-10-19T13:49:37.385Z'
   dateSigned:
+    nullable: true
     type: string
     format: date-time
     description: The date the reviewer signed off on the certification. Omitted until the certification is signed off.
     example: '2018-10-19T13:49:37.385Z'
   dateFinished:
+    nullable: true
     type: string
     format: date-time
     description: The date the certification was finished.

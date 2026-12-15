@@ -88,10 +88,10 @@ properties:
         example: IDENTITY
         nullable: true
   lifecycleState:
+    description: Lifecycle state name and whether that state was set manually.
+    nullable: true
     allOf:
       - $ref: ./lifecyclestatedto.yaml
-      - nullable: true
-        description: Lifecycle state name and whether that state was set manually.
   created:
     type: string
     format: date-time
@@ -118,3 +118,183 @@ properties:
     nullable: true
   privilegeLevel:
     $ref: ./identityv2privilegelevel.yaml
+  firstName:
+    type: string
+    description: First name of the identity.
+    example: John
+    nullable: true
+  lastName:
+    type: string
+    description: Last name of the identity.
+    example: Mathews
+    nullable: true
+  displayName:
+    type: string
+    description: Display name of the identity.
+    example: John Mathews
+    nullable: true
+  email:
+    type: string
+    description: Primary email address of the identity.
+    example: john.mathews@example.com
+    nullable: true
+  phone:
+    type: string
+    description: Phone number of the identity.
+    example: +1 440-527-3672
+    nullable: true
+  status:
+    type: string
+    description: Status of the identity in SailPoint.
+    example: UNREGISTERED
+    nullable: true
+  employeeNumber:
+    type: string
+    description: Employee number of the identity.
+    example: 1a2a3d4e
+    nullable: true
+  accessCount:
+    type: integer
+    format: int32
+    description: Number of access items assigned to the identity.
+    example: 5
+    nullable: true
+  entitlementCount:
+    type: integer
+    format: int32
+    description: Number of entitlements assigned to the identity.
+    example: 10
+    nullable: true
+  tagsCount:
+    type: integer
+    format: int32
+    description: Number of tags on the identity.
+    example: 1
+    nullable: true
+  roleCount:
+    type: integer
+    format: int32
+    description: Number of roles assigned to the identity.
+    example: 1
+    nullable: true
+  accountCount:
+    type: integer
+    format: int32
+    description: Number of accounts of the identity.
+    example: 3
+    nullable: true
+  accessProfileCount:
+    type: integer
+    format: int32
+    description: Number of access profiles assigned to the identity.
+    example: 1
+    nullable: true
+  identityProfile:
+    type: object
+    nullable: true
+    description: Identity profile of the identity.
+    properties:
+      id:
+        type: string
+        description: ID of the identity profile.
+        example: 3bc8ad26b8664945866b31339d1ff7d2
+      name:
+        type: string
+        description: Name of the identity profile.
+        example: HR Employees
+  source:
+    type: object
+    nullable: true
+    description: Authoritative source of the identity.
+    properties:
+      id:
+        type: string
+        description: ID of the source.
+        example: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+      name:
+        type: string
+        description: Display name of the source.
+        example: ODS-HR-Employees
+  owns:
+    type: object
+    nullable: true
+    additionalProperties: true
+    description: >-
+      Objects that the identity owns, grouped by object type (for example sources, entitlements, accessProfiles,
+      roles, apps, governanceGroups). Each group is a list of references.
+    example:
+      sources:
+        - id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+          name: ODS-HR-Employees
+  attributes:
+    type: object
+    nullable: true
+    additionalProperties: true
+    description: Map of the identity attributes of the identity.
+    example:
+      uid: john.mathews
+      firstname: John
+      lastname: Mathews
+      email: john.mathews@example.com
+      cloudStatus: UNREGISTERED
+      identityState: ACTIVE
+  tags:
+    type: array
+    nullable: true
+    description: Tags on the identity.
+    items:
+      type: string
+    example:
+      - TAG_1
+  pod:
+    type: string
+    nullable: true
+    description: Name of the pod of the tenant.
+    example: stg01-useast1
+  org:
+    type: string
+    nullable: true
+    description: Name of the tenant.
+    example: acme
+  visibleSegments:
+    type: array
+    nullable: true
+    description: IDs of the segments that the identity is in.
+    items:
+      type: string
+    example:
+      - All Employees
+  access:
+    type: array
+    nullable: true
+    description: Access items (roles, access profiles, entitlements) assigned to the identity.
+    items:
+      type: object
+      additionalProperties: true
+    example:
+      - id: 2c918087682f9a86016839c050861ab1
+        name: CN=Information Access,OU=test,OU=test-service,DC=TestAD,DC=local
+        type: ENTITLEMENT
+  accounts:
+    type: array
+    nullable: true
+    description: Accounts of the identity.
+    items:
+      type: object
+      additionalProperties: true
+    example:
+      - id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+        name: john.mathews
+        source:
+          id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+          name: ODS-HR-Employees
+  apps:
+    type: array
+    nullable: true
+    description: Applications that the identity has access to.
+    items:
+      type: object
+      additionalProperties: true
+    example:
+      - id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+        name: Workday

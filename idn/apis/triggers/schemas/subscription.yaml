@@ -27,7 +27,7 @@ properties:
   triggerName:
     type: string
     description: Trigger name of trigger subscribed to.
-    example: Access Requested
+    example: Access Request Decision
   type:
     $ref: ./subscriptiontype.yaml
   responseDeadline:
@@ -41,6 +41,16 @@ properties:
   eventBridgeConfig:
     description: Config required if EVENTBRIDGE subscription type is used.
     $ref: ./eventbridgeconfig.yaml
+  workflowConfig:
+    type: object
+    description: Config of a WORKFLOW subscription. It is only present if the WORKFLOW subscription type is used.
+    required:
+      - workflowId
+    properties:
+      workflowId:
+        type: string
+        description: ID of the workflow that the trigger invokes.
+        example: 0e6a1e3a-6b8d-4f4b-9b7c-2c4e8a3f1d2a
   enabled:
     type: boolean
     description: |-

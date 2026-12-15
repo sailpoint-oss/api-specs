@@ -77,7 +77,9 @@ get:
       $ref: ../../shared/responses/429.yaml
     '500':
       $ref: ../../shared/responses/500.yaml
-  security: []
+  security:
+  - userAuth:
+    - sp:scheduled-search:manage
 delete:
   tags:
   - Scheduled Search

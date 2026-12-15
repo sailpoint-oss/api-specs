@@ -10,7 +10,9 @@ get:
     - idn:sources:read
   x-sailpoint-userLevels:
   - ORG_ADMIN
-  description: This API returns the existing native change detection configuration for a source specified by the given ID.
+  description: >-
+    This API returns the existing native change detection configuration for a source specified by the given ID. If the
+    source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
   parameters:
   - in: path
     name: sourceId
@@ -33,8 +35,6 @@ get:
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
-    '404':
-      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':
@@ -82,8 +82,6 @@ put:
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
-    '404':
-      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':
@@ -93,7 +91,9 @@ delete:
   tags:
   - Sources
   summary: Delete native change detection configuration
-  description: Deletes the native change detection configuration for the source specified by the given ID.
+  description: >-
+    Deletes the native change detection configuration for the source specified by the given ID. If the source does
+    not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
   security:
   - userAuth:
     - idn:sources:manage
@@ -119,8 +119,6 @@ delete:
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
-    '404':
-      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

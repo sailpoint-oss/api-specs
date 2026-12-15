@@ -35,15 +35,14 @@ properties:
     items:
       $ref: ./businessapplicationsignature.yaml
   owner:
-    type: object
     nullable: true
-    description: Primary owner of the Business Application.
-    allOf:
+    description: Primary owner of the Business Application. `null` when the Business Application has no owner.
+    anyOf:
       - $ref: ../../shared/schemas/basereferencedto.yaml
-      - example:
-          type: IDENTITY
-          id: 2c91808568c529c60168cca6f90c1313
-          name: William Wilson
+    example:
+      type: IDENTITY
+      id: 2c91808568c529c60168cca6f90c1313
+      name: William Wilson
   additionalOwners:
     type: array
     nullable: true
@@ -64,18 +63,17 @@ properties:
       - $ref: ./businessapplicationorigin.yaml
     readOnly: true
   source:
-    type: object
     nullable: true
     readOnly: true
     description: >-
       Discovery source of the Business Application. `null` for out-of-the-box or
       administrator-defined Business Applications that were not discovered from a source.
-    allOf:
+    anyOf:
       - $ref: ../../shared/schemas/basereferencedto.yaml
-      - example:
-          type: SOURCE
-          id: 6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa
-          name: Active Directory
+    example:
+      type: SOURCE
+      id: 6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa
+      name: Active Directory
   created:
     type: string
     format: date-time

@@ -73,8 +73,18 @@ post:
         schema:
           $ref: ../schemas/taggedobject.yaml
   responses:
+    '200':
+      description: The object already had tags. The tags in the request were added to them.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/taggedobject.yaml
     '201':
-      description: Created.
+      description: Created. The object had no tags before.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/taggedobject.yaml
     '400':
       $ref: ../../shared/responses/400.yaml
     '401':

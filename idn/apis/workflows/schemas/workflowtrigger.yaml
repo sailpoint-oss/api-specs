@@ -1,5 +1,7 @@
 type: object
-description: The trigger that starts the workflow
+nullable: true
+description: >-
+  The trigger that starts the workflow. It is null in list responses for a workflow that has no trigger.
 required:
   - type
   - attributes
@@ -10,9 +12,11 @@ properties:
       - EVENT
       - EXTERNAL
       - SCHEDULED
+      - AccessRequestTrigger
       - ''
     example: EVENT
-    description: The trigger type
+    description: >-
+      The trigger type. `AccessRequestTrigger` is used by workflows that are attached to access requests.
   displayName:
     type: string
     nullable: true

@@ -40,11 +40,13 @@ get:
           schema:
             $ref: ../schemas/roleminingpotentialrole.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      $ref: ../responses/400.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':
@@ -77,14 +79,6 @@ patch:
   - ROLE_ADMIN
   - ROLE_SUBADMIN
   parameters:
-  - in: path
-    name: sessionId
-    schema:
-      type: string
-    required: true
-    x-sailpoint-resource-operation-id: getRoleMiningSessionsV1
-    description: The role mining session id
-    example: 8c190e67-87aa-4ed9-a90b-d9d5344523fb
   - in: path
     name: potentialRoleId
     schema:
@@ -133,13 +127,13 @@ patch:
           schema:
             type: object
     '400':
-      $ref: ../../shared/responses/400.yaml
+      $ref: ../responses/400.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
     '404':
-      $ref: ../../shared/responses/404.yaml
+      $ref: ../responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

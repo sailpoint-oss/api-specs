@@ -19,8 +19,9 @@ get:
     required: true
     schema:
       type: string
-    description: The Id of the bulk update task.
-    example: c24359c389374d0fb8585698a2189e3d
+      format: uuid
+    description: The Id of the bulk update task. It must be a UUID, otherwise the API returns 400.
+    example: 2d82ac17-eb0d-4ba6-9918-dcad6ee0294d
   responses:
     '202':
       description: return if bulk update status could be found.

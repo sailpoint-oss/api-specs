@@ -22,9 +22,11 @@ patch:
     description: The JSON Patch document containing the changes to apply to the scheduled action.
     required: true
     content:
-      application/json-patch+json:
+      application/json:
         schema:
-          $ref: ../../shared/schemas/jsonpatch.yaml
+          type: array
+          items:
+            $ref: ../../shared/schemas/jsonpatchoperation.yaml
         example:
         - op: replace
           path: /content/name

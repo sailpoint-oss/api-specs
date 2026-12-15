@@ -18,26 +18,27 @@ post:
       application/json:
         schema:
           $ref: ../schemas/rolemetadatabulkupdatebyqueryrequest.yaml
-        example:
+        examples:
           example of a success update:
-            query:
-              indices:
-              - roles
-              queryType: TEXT
-              textQuery:
-                terms:
-                - test123
-                fields:
-                - id
-                matchAny: false
-                contains: true
-              includeNested: false
-            operation: REPLACE
-            replaceScope: ALL
-            values:
-            - attribute: iscFederalClassifications
+            value:
+              query:
+                indices:
+                - roles
+                queryType: TEXT
+                textQuery:
+                  terms:
+                  - test123
+                  fields:
+                  - id
+                  matchAny: false
+                  contains: true
+                includeNested: false
+              operation: REPLACE
+              replaceScope: ALL
               values:
-              - secret
+              - attribute: iscFederalClassifications
+                values:
+                - secret
   responses:
     '202':
       description: Returned if bulk update request created

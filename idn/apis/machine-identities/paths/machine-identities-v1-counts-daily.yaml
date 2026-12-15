@@ -37,7 +37,9 @@ get:
     required: false
     x-sailpoint-lint-ignore:
       schema-optional-properties-must-have-default: There is no default entity type. When entityType is omitted, counts for every entity type are returned.
-    description: Return counts for this entity type only. Other values return `400`.
+    description: >-
+      Return counts for this entity type only. `credential_secret` is accepted only when Entro credential counts are
+      enabled for the tenant. Other values return `400`.
     schema:
       x-sailpoint-lint-ignore:
         schema-enum-values-must-be-upper-snake-case: These are the stored entity type values. Clients send these exact lowercase values, so they cannot be converted to UPPER_SNAKE_CASE.
@@ -47,7 +49,7 @@ get:
       - machine_account
       - capability
       - credential
-      - browser_profile
+      - credential_secret
     example: machine_identity
   - in: query
     name: subType

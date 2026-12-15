@@ -4,8 +4,14 @@ properties:
   targetReference:
     $ref: './TargetReference.yaml'
   entitlement:
-    $ref: './Entitlement.yaml'
+    nullable: true
+    anyOf:
+      - $ref: './Entitlement.yaml'
   accessProfile:
-    $ref: './AccessProfile.yaml'
+    nullable: true
+    anyOf:
+      - $ref: './AccessProfile.yaml'
   role:
-    $ref: './Role.yaml'
+    nullable: true
+    anyOf:
+      - $ref: './Role.yaml'

@@ -13,6 +13,17 @@ get:
   parameters:
   - $ref: ../../shared/parameters/limit.yaml
   - $ref: ../../shared/parameters/offset.yaml
+  - in: query
+    name: includeExecCount
+    required: false
+    schema:
+      type: boolean
+      default: true
+    description: >-
+      Whether to return the daily execution counters of each workflow (`dailyExecutionCount`,
+      `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false`
+      returns them.
+    example: false
   responses:
     '200':
       description: List of workflows
@@ -184,7 +195,9 @@ post:
               trigger:
                 type: SCHEDULED
                 attributes:
-                  cronString: 0 * */3 */5 *
+                  frequency: cronSchedule
+                  cronString: 0 9 * * 1
+                  timeZone: America/Chicago
           External Trigger:
             description: Workflow initiated by an external trigger
             value:
@@ -223,7 +236,16 @@ post:
           schema:
             $ref: ../schemas/workflow.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      description: >-
+        Client Error - Returned if the request body is invalid. Workflow validation errors (for example a duplicate
+        name or an invalid trigger or step) use the workflow validation error body; other errors use the standard
+        error body.
+      content:
+        application/json:
+          schema:
+            anyOf:
+              - $ref: ../../shared/schemas/errorresponsedto.yaml
+              - $ref: ../schemas/workflowvalidationerror.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':

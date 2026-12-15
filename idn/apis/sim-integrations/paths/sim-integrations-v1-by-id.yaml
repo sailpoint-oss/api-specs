@@ -155,7 +155,10 @@ patch:
     content:
       application/json-patch+json:
         schema:
-          $ref: ../../shared/schemas/jsonpatch.yaml
+          type: array
+          description: The JSON Patch operations, as defined by [RFC 6902 - JSON Patch](https://tools.ietf.org/html/rfc6902).
+          items:
+            $ref: ../../shared/schemas/jsonpatchoperation.yaml
   parameters:
   - name: id
     description: SIM integration id

@@ -46,6 +46,16 @@ properties:
         type: string
         description: Owner's name.
         example: Support
+  creatorRef:
+    description: Reference to the identity that created the SOD policy. Can be `null`, for example for older policies.
+    nullable: true
+    readOnly: true
+    allOf:
+      - $ref: ../../shared/schemas/basereferencedto.yaml
+      - example:
+          type: IDENTITY
+          id: 2c9180a46faadee4016fb4e018c20639
+          name: Support
   secondaryOwnerRefs:
     type: array
     description: Additional owners of the SOD policy.(Max 10). Applicable only to Conflicting Access Based policies.
@@ -167,3 +177,18 @@ properties:
     example: GENERAL
   conflictingAccessCriteria:
     $ref: ./conflictingaccesscriteria.yaml
+  preventSetting:
+    type: string
+    description: >-
+      Preventive setting of the policy. It controls what happens to an access request that would cause a violation
+      of this policy, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. `null` when no preventive setting is
+      configured for the policy.
+    example: ALLOW_WITH_JUSTIFICATION
+    nullable: true
+  approvalGuidance:
+    type: string
+    description: >-
+      Guidance text that is shown to approvers of an access request that would cause a violation of this policy.
+      `null` when no guidance is configured.
+    example: Approve only when the requester has a documented business need for both access items.
+    nullable: true

@@ -24,7 +24,9 @@ properties:
     readOnly: true
     example: 2c918086676d3e0601677611dbde220f
   remediatorRef:
-    $ref: 'CampaignRemediatorRef.yaml'
+    nullable: true
+    anyOf:
+      - $ref: 'CampaignRemediatorRef.yaml'
   mandatoryCommentRequirement:
     $ref: './CampaignMandatoryCommentRequirement.yaml'
   emailNotificationEnabled:
@@ -54,6 +56,7 @@ properties:
   reviewer:
     $ref: 'Reviewer.yaml'
   deadlineDuration:
+    nullable: true
     type: string
     format: duration
     description: >-
@@ -72,7 +75,9 @@ properties:
     description: The campaign description.
     example: Everyone needs to be reviewed by their manager
   filterRef:
-    $ref: 'CampaignFilterRef.yaml'
+    nullable: true
+    anyOf:
+      - $ref: 'CampaignFilterRef.yaml'
   searchBasedParams:
     $ref: 'CampaignSearchBasedParams.yaml'
   sourceIds:
@@ -82,7 +87,9 @@ properties:
       type: string
     example: [ "0fbe863c063c4c88a35fd7f17e8a3df5" ]
   schedule:
-    $ref: "./Schedule.yaml"
+    nullable: true
+    anyOf:
+      - $ref: "./Schedule.yaml"
   scheduleStatus:
     type: string
     enum:
@@ -94,6 +101,7 @@ properties:
     description: Used to determine current status of campaign template schedule
     example: SCHEDULED
   scheduleError:
+    nullable: true
     type: string
     description: Details about scheduling error
     readOnly: true

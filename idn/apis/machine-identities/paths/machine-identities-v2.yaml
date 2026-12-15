@@ -34,7 +34,7 @@ get:
         **id**: *eq, in, sw*
 
 
-        **displayName**: *eq, in, sw*
+        **name**: *eq, in, sw*
 
 
         **nativeIdentity**: *eq, in, sw*
@@ -221,7 +221,7 @@ post:
         schema:
           $ref: ../schemas/machineidentityv2.yaml
   responses:
-    '201':
+    '200':
       description: Machine identity created (same schema family as v2 GET/PATCH).
       content:
         application/json:

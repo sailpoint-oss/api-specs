@@ -36,7 +36,21 @@ get:
       type: boolean
       default: true
     example: true
-  - $ref: ../../shared/parameters/limit.yaml
+  - in: query
+    name: limit
+    description: >-
+      Max number of results to return. This endpoint returns at most 50 results per request.
+
+      See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters)
+      for more information.
+    required: false
+    example: 50
+    schema:
+      type: integer
+      format: int32
+      minimum: 0
+      maximum: 50
+      default: 50
   - $ref: ../../shared/parameters/offset.yaml
   - $ref: ../../shared/parameters/count.yaml
   - in: query
@@ -53,10 +67,22 @@ get:
       Filtering is supported for the following fields and operators:
 
 
-      **id**: *eq, in, sw*
+      **id**: *eq, ne, in*
 
 
-      **name**: *eq, in, sw*
+      **name**: *eq, ne, in, sw, co*
+
+
+      **description**: *eq, ne, in, sw, co*
+
+
+      **membership**: *eq, ne, in*
+
+
+      **created**: *gt, ge, lt, le*
+
+
+      **modified**: *gt, ge, lt, le*
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.

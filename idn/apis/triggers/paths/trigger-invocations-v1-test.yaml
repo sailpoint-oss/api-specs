@@ -15,30 +15,29 @@ post:
         examples:
           Test Trigger with Mock Input:
             value:
-              triggerId: idn:access-requested
+              triggerId: idn:access-request-post-approval
               input:
                 identityId: 201327fda1c44704ac01181e963d463c
               contentJson:
                 workflowId: 1234
           Send Test to only One Subscriber:
             value:
-              triggerId: idn:access-requested
+              triggerId: idn:access-request-post-approval
               contentJson:
                 workflowId: 1234
               subscriptionIds:
               - 0f11f2a4-7c94-4bf3-a2bd-742580fe3bde
   responses:
     '200':
-      description: Test trigger invocations that have been started for specified subscription(s).
+      description: >-
+        Test trigger invocations that have been started for specified subscription(s). The list is empty when no
+        subscription in the tenant matches the trigger (and the optional subscription IDs).
       content:
         application/json:
           schema:
             type: array
             items:
               $ref: ../schemas/invocation.yaml
-    '204':
-      $ref: ../../shared/responses/204.yaml
-      description: Trigger invocation is skipped, because tenant has not subscribed to the specified trigger.
     '400':
       $ref: ../../shared/responses/400.yaml
     '401':

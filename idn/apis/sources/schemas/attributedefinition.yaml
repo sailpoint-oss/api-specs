@@ -35,7 +35,8 @@ properties:
         example: group
   description:
     type: string
-    description: A human-readable description of the attribute.
+    nullable: true
+    description: A human-readable description of the attribute. This is null when the attribute has no description.
     example: SAM Account Name
   isMulti:
     type: boolean
@@ -52,5 +53,10 @@ properties:
     description: |
       Flag indicating whether or not the attribute represents a group.
       This can only be `true` if `isEntitlement` is also `true` **and** there is a schema defined for the attribute..
+    example: false
+    default: false
+  isManaged:
+    type: boolean
+    description: Flag indicating whether or not the attribute is a managed attribute (its values are kept as entitlements).
     example: false
     default: false

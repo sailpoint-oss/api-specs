@@ -86,6 +86,16 @@ properties:
     description: Account data for each individual source action triggered by the original requests.
     items:
       $ref: ./accountrequest.yaml
+  requestType:
+    type: string
+    nullable: true
+    description: Type of the request that started the account activity.
+    example: REVOKE_ACCESS
+  _external:
+    type: integer
+    format: int64
+    description: Internal metadata field. This field is for SailPoint internal use only and is subject to change without notice. Do not rely on it in your integrations.
+    example: 1788372067877283840
   sources:
     type: string
     description: Sources involved in the account activity.

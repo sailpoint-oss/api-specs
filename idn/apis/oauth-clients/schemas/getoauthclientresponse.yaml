@@ -17,7 +17,8 @@ properties:
     example: http://localhost:12345
   name:
     type: string
-    description: A human-readable name for the API Client
+    nullable: true
+    description: A human-readable name for the API Client. Null for API Clients that were created without a name.
     example: Demo API Client
   description:
     type: string
@@ -44,6 +45,9 @@ properties:
       - http://localhost:12345
   grantTypes:
     type: array
+    nullable: true
+    x-sailpoint-lint-ignore:
+      schema-arrays-must-not-be-nullable: The API returns null for grantTypes for API Clients that were created without grant types. An empty array is not what the API returns.
     items:
       $ref: ./granttype.yaml
     description: A list of OAuth 2.0 grant types this API Client can be used with
@@ -52,8 +56,13 @@ properties:
       - CLIENT_CREDENTIALS
       - REFRESH_TOKEN
   accessType:
-    $ref: ./accesstype.yaml
-    description: The access type (online or offline) of this API Client
+    type: string
+    nullable: true
+    enum:
+      - ONLINE
+      - OFFLINE
+      - null
+    description: The access type (online or offline) of this API Client. Null for API Clients that were created without an access type.
     example: OFFLINE
   type:
     $ref: ./clienttype.yaml
@@ -91,8 +100,12 @@ properties:
     type: string
     nullable: true
   metadata:
-    type: string
+    type: object
     nullable: true
+    additionalProperties: true
+    description: Additional metadata of the API Client, as key-value pairs. Null when the API Client has no metadata.
+    example:
+      clusterId: 76c8c576b729480d8b4c638224b6d20d
   lastUsed:
     type: string
     nullable: true
@@ -102,6 +115,22 @@ properties:
       timestamp does not get updated on every API Client usage, but only once a day. This property can be useful for
       identifying which API Clients are no longer actively used and can be removed.
     example: '2017-07-11T18:45:37.098Z'
+  consentRequired:
+    type: boolean
+    default: false
+    description: An indicator of whether users must give consent before the API Client can act for them in the authorization_code flow
+    example: false
+  consentNotification:
+    nullable: true
+    description: >-
+      Consent notification settings of the API Client. The API returns null when no consent notification is
+      configured.
+    example: null
+  integrationId:
+    type: string
+    nullable: true
+    description: ID of the vendor integration that the API Client belongs to. Null when the API Client does not belong to a vendor integration.
+    example: null
   scope:
     type: array
     nullable: true

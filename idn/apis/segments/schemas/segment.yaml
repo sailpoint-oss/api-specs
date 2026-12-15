@@ -26,9 +26,9 @@ properties:
   owner:
     $ref: ./ownerreferencesegments.yaml
   visibilityCriteria:
+    nullable: true
     allOf:
       - $ref: ./visibilitycriteria.yaml
-      - nullable: true
   active:
     type: boolean
     description: This boolean indicates whether the segment is currently active. Inactive segments have no effect.

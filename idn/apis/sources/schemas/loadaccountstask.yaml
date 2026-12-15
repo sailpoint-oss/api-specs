@@ -4,8 +4,8 @@ properties:
   success:
     type: boolean
     description: The status of the result
-    default: 'true'
-    example: 'true'
+    default: true
+    example: true
   task:
     type: object
     properties:
@@ -30,22 +30,24 @@ properties:
         type: string
         example: John Doe
       created:
-        type: string
-        description: The Task creation date
-        format: date-time
-        example: '2020-09-07T42:14:00.364Z'
+        type: integer
+        format: int64
+        description: The task creation date, in milliseconds since the Unix epoch.
+        example: 1599516840364
       launched:
-        type: string
+        type: integer
+        format: int64
         nullable: true
-        format: date-time
-        description: The task start date
-        example: '2020-09-07T42:14:00.521Z'
+        description: The task start date, in milliseconds since the Unix epoch. This is null when the task has not started.
+        example: 1599516840521
       completed:
-        type: string
+        type: integer
+        format: int64
         nullable: true
-        format: date-time
-        description: The task completion date
-        example: '2020-09-07T42:14:01.137Z'
+        description: >-
+          The task completion date, in milliseconds since the Unix epoch. This is null when the task has not
+          completed.
+        example: 1599516841137
       completionStatus:
         type: string
         nullable: true
@@ -118,8 +120,12 @@ properties:
             description: The indicator if the aggregation process was enabled/disabled for the aggregation job
             type: string
             example: enabled
-        additionalProperties:
-          type: object
+        additionalProperties: true
+        example:
+          appId: c31386cb18bb403cbb6df4c86294ff82
+          optimizedAggregation: enabled
+          eventId: -1
+          isExecutedByOrgAdmin: 'true'
       returns:
         type: array
         description: Return values from the task

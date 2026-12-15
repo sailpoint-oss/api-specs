@@ -6,7 +6,8 @@ required:
   - rootLevel
 properties:
   clientId:
-    description: Log configuration's client ID
+    description: Log configuration's client ID. Null when the log configuration applies to all clients of the cluster.
+    nullable: true
     type: string
     example: 3a38a51992e8445ab51a549c0a70ee66
   expiration:

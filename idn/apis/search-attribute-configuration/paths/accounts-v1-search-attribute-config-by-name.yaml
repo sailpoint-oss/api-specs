@@ -118,13 +118,28 @@ patch:
           schema:
             $ref: ../schemas/searchattributeconfig.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      description: >-
+        Client Error - The patch request is not valid, for example because it tries to change the `name` or
+        `displayName` fields. The body is a plain JSON string with the error message, not an error object.
+      content:
+        application/json:
+          schema:
+            type: string
+            example: >-
+              One or more validation errors occurred. [You can't remove or add to the 'name' or 'displayName' fields.]
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
     '404':
-      $ref: ../../shared/responses/404.yaml
+      description: >-
+        Not Found - No search attribute with the given name exists. The body is a plain JSON string with the error
+        message, not an error object.
+      content:
+        application/json:
+          schema:
+            type: string
+            example: 'Could not find ObjectAttribute with name: newMailAttribute'
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

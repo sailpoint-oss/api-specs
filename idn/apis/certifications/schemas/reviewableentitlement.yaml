@@ -2,6 +2,7 @@ type: object
 nullable: true
 properties:
   id:
+    nullable: true
     type: string
     description: The id for the entitlement
     example: 2c918085718230600171993742c63558
@@ -30,6 +31,7 @@ properties:
     description: The value of the attribute on the source
     example: CN=entitlement.bbb7c650
   sourceSchemaObjectType:
+    nullable: true
     type: string
     description: The schema object type on the source used to represent the entitlement and its attributes
     example: groups
@@ -38,10 +40,12 @@ properties:
     description: The name of the source for which this entitlement belongs
     example: ODS-AD-Source
   sourceType:
+    nullable: true
     type: string
     description: The type of the source for which the entitlement belongs
     example: Active Directory - Direct
   sourceId:
+    nullable: true
     type: string
     description: The ID of the source for which the entitlement belongs
     example: 78ca6be511cb41fbb86dba2fcca7780c

@@ -49,13 +49,53 @@ allOf:
         name: Adam Kennedy
     accessType:
       type: string
-      example: direct
-      description: The connection type of the source this account is from
-    subtype:
-      type: string
       nullable: true
-      example:
-      description: The sub-type
+      description: The connection type of the source this account is from.
+      example: direct
+    owners:
+      type: object
+      nullable: true
+      description: >-
+        The owners of the machine account: a primary owner plus secondary owners, which are either up to ten
+        identities or one governance group.
+      properties:
+        primary:
+          description: The identity selected as the primary owner.
+          allOf:
+          - $ref: ../../shared/schemas/basereferencedto.yaml
+          example:
+            id: 2c918084660f45d6016617daa9210584
+            type: IDENTITY
+            name: Adam Kennedy
+        secondary:
+          type: array
+          maxItems: 10
+          description: >-
+            The secondary owners. Entries are either up to ten identities (type `IDENTITY`) or one governance group
+            (type `GOVERNANCE_GROUP`), not both.
+          items:
+            $ref: ../../shared/schemas/basereferencedto.yaml
+          example:
+          - id: 2c9180858082150f0180893dbaf44202
+            type: IDENTITY
+            name: Jane Doe
+    subtype:
+      type: object
+      nullable: true
+      description: The machine account subtype assigned to this machine account.
+      properties:
+        id:
+          type: string
+          description: ID of the subtype.
+          example: 43bdd144-4b17-4fce-a744-17c7fd3e717b
+        technicalName:
+          type: string
+          description: The technical name of the subtype.
+          example: serviceAccount
+        displayName:
+          type: string
+          description: The display name of the subtype.
+          example: Service Account
     environment:
       type: string
       nullable: true
@@ -172,3 +212,60 @@ allOf:
         When the machine account was last used, from Entro. Null when not enriched.
         Read-only; written only by aggregation.
       example: '2026-03-10T21:38:25Z'
+    resource:
+      type: object
+      nullable: true
+      description: The source resource the machine account is derived from. Null when the account has no source resource.
+      properties:
+        id:
+          type: string
+          description: The source resource identifier.
+          example: 8886e5e3-63d0-462f-a195-d98da885b8dc
+        type:
+          type: string
+          description: The type of the source resource.
+          example: aws:iam-role
+        name:
+          type: string
+          nullable: true
+          description: The display name of the source resource.
+          example: nightly-batch-role
+        features:
+          type: array
+          nullable: true
+          description: The features supported by the source resource.
+          items:
+            type: string
+          example:
+          - PROVISIONING
+          - AUTHENTICATION
+    datasetId:
+      type: string
+      nullable: true
+      description: ID of the dataset the machine account was aggregated from. Null for accounts that were not aggregated from a dataset.
+      example: aws-iam-roles
+    type:
+      type: string
+      nullable: true
+      description: The classification of the machine account.
+      enum:
+      - MACHINE
+      - MACHINE_DATASET
+      - CANDIDATE
+      - CANDIDATE_BY_SOURCE
+      - DISCOVERED
+      - AGENT
+      example: MACHINE
+    accountType:
+      type: string
+      nullable: true
+      deprecated: true
+      description: Deprecated. Use `type`, which always has the same value.
+      enum:
+      - MACHINE
+      - MACHINE_DATASET
+      - CANDIDATE
+      - CANDIDATE_BY_SOURCE
+      - DISCOVERED
+      - AGENT
+      example: MACHINE

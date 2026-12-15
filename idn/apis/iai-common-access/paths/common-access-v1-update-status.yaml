@@ -12,14 +12,16 @@ post:
     content:
       application/json:
         schema:
-          type: array
-          items:
-            $ref: ../schemas/commonaccessidstatus.yaml
+          $ref: ../schemas/commonaccessidstatus.yaml
   responses:
-    '202':
-      $ref: ../../shared/responses/202.yaml
+    '204':
+      $ref: ../../shared/responses/204.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      description: Client Error - Returned if the request body is missing or invalid, or if one of the IDs does not exist.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/iaierrorresponsedto.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':

@@ -69,6 +69,17 @@ properties:
     example: P2W
   campaign:
     $ref: ./campaign-2.yaml
+  migrationStatus:
+    type: string
+    description: >-
+      Migration status of a legacy campaign template. Only returned for legacy templates that have not been migrated to
+      the new certification service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED. Read-only.
+    enum:
+      - MIGRATION_FAILED
+      - MIGRATED
+      - TO_BE_MIGRATED
+    readOnly: true
+    example: TO_BE_MIGRATED
 required:
   - name
   - description

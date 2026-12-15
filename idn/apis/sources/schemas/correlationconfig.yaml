@@ -46,7 +46,8 @@ properties:
           example: false
         matchMode:
           type: string
-          description: The match mode of the attribute assignment.
+          nullable: true
+          description: The match mode of the attribute assignment. This is null when no match mode is set.
           enum:
             - ANYWHERE
             - START
@@ -54,5 +55,13 @@ properties:
           example: ANYWHERE
         filterString:
           type: string
-          description: The filter string of the attribute assignment.
+          nullable: true
+          description: The filter string of the attribute assignment. This is null for a simple (not complex) assignment.
           example: first_name == "John"
+        sequence:
+          type: integer
+          format: int32
+          nullable: true
+          readOnly: true
+          description: Position of the attribute assignment in the list, starting at 1.
+          example: 1

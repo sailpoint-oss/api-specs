@@ -36,10 +36,13 @@ get:
       items:
         type: string
     required: false
-    description: An optional list of event types to return.  If null or empty, all events are returned
+    description: >-
+      An optional list of event types to return. If null or empty, all events are returned. Valid values:
+      AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified,
+      AttributesChanged, AccountStatusChanged, IdentityStatusChanged.
     example:
-    - AccessAddedEvent
-    - AccessRemovedEvent
+    - AccessItemAssociated
+    - AccessItemRemoved
   - in: query
     name: accessItemTypes
     schema:

@@ -182,11 +182,17 @@ allOf:
         format: int32
         description: Number of access profiles assigned to the identity.
         example: 1
+      sourceCount:
+        type: integer
+        format: int32
+        description: Number of sources the identity has accounts on.
+        example: 3
+      accessModelMetadata:
+        $ref: ./accessmodelmetadata.yaml
       owns:
-        type: array
-        description: Access items the identity owns.
-        items:
-          $ref: ./owns.yaml
+        description: Access items the identity owns, grouped by type.
+        allOf:
+          - $ref: ./owns.yaml
       ownsCount:
         type: integer
         format: int32

@@ -114,8 +114,13 @@ get:
 
 
       Sorting is supported for the following fields: **id, name, created, modified, sourceId, identityId,
-      nativeIdentity, uuid, manuallyCorrelated, entitlements, origin, identity.name, identity.identityState,
-      identity.correlated, source.displayableName, source.authoritative, source.connectionType**
+      nativeIdentity, manuallyCorrelated, hasEntitlements, entitlements, origin, identity.name, identity.identityState,
+      identity.correlated, source.name, source.displayableName, source.authoritative, source.connectionType,
+      sourceOwner.name**
+
+
+      With `detailLevel=SLIM`, sorting by **identity.name, identity.correlated, identity.identityState,
+      source.displayableName, source.authoritative, source.connectionType, sourceOwner.name** is not supported.
   responses:
     '200':
       description: List of account objects.

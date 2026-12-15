@@ -19,13 +19,13 @@ post:
         schema:
           $ref: ../schemas/bulkapproveaccessrequest.yaml
         example:
-          accessRequestIds:
+          approvalIds:
           - 2c91808568c529c60168cca6f90c1313
           - 2c91808568c529c60168cca6f90c1314
           comment: I approve these request items
   responses:
     '202':
-      $ref: ../../shared/responses/202.yaml
+      description: Accepted. The request is processed asynchronously. The response has no body.
     '400':
       $ref: ../../shared/responses/400.yaml
     '401':

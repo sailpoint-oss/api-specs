@@ -36,16 +36,19 @@ post:
     example: ef38f94347e94562b5bb8424a56397d8
   responses:
     '202':
-      description: Accepted status after refresh has launched
-      $ref: ../../shared/responses/202.yaml
+      description: Accepted - the processing of the identities of the profile has started. The response has no body.
     '400':
-      $ref: ../../shared/responses/400.yaml
+      description: >-
+        Client Error - Returned if the request is invalid. An unknown identity profile ID also gives 400, with
+        detailCode "400.1.404 Referenced object not found".
+      content:
+        application/json:
+          schema:
+            $ref: ../../shared/schemas/errorresponsedto.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
-    '404':
-      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

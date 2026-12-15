@@ -7,8 +7,11 @@ properties:
     example: true
     default: false
   enabledDate:
-    description: The time when Role Change Propagation Process was last enabled on the tenant
+    description: >-
+      The time when Role Change Propagation Process was last enabled on the tenant. It is null when the process has
+      never been enabled.
     type: string
+    nullable: true
     example: '2026-01-27T08:07:20Z'
     format: date-time
   createdDate:

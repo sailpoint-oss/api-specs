@@ -7,14 +7,19 @@ properties:
     example: 2c9180835d2e5168015d32f890ca1581
   secret:
     type: string
-    description: Secret of the OAuth client (This field is only returned on the intial create call.)
+    format: password
+    description: >-
+      **Secret.** Secret of the OAuth client. This field is only returned on the initial create call. Store it in a
+      safe place.
     example: 5c32dd9b21adb51c77794d46e71de117a1d0ddb36a7ff941fa28014ab7de2cf3
   businessName:
     type: string
+    nullable: true
     description: The name of the business the API Client should belong to
     example: Acme-Solar
   homepageUrl:
     type: string
+    nullable: true
     description: The homepage URL associated with the owner of the API Client
     example: http://localhost:12345
   name:
@@ -23,6 +28,7 @@ properties:
     example: Demo API Client
   description:
     type: string
+    nullable: true
     description: A description of the API Client
     example: An API client used for the authorization_code, refresh_token, and client_credentials flows
   accessTokenValiditySeconds:
@@ -37,6 +43,9 @@ properties:
     format: int32
   redirectUris:
     type: array
+    nullable: true
+    x-sailpoint-lint-ignore:
+      schema-arrays-must-not-be-nullable: The API returns null for redirectUris when the request has no redirect URIs. An empty array is not what the API returns.
     items:
       type: string
     description: A list of the approved redirect URIs used with the authorization_code flow
@@ -87,6 +96,38 @@ properties:
     format: date-time
     description: The date and time, down to the millisecond, when the API Client was last updated
     example: '2018-06-25T20:22:28.104Z'
+  lastUsed:
+    type: string
+    nullable: true
+    format: date-time
+    description: >-
+      The date and time, down to the millisecond, when this API Client was last used to generate an access token. This
+      timestamp does not get updated on every API Client usage, but only once a day. This property can be useful for
+      identifying which API Clients are no longer actively used and can be removed.
+    example: '2017-07-11T18:45:37.098Z'
+  metadata:
+    type: object
+    nullable: true
+    additionalProperties: true
+    description: Additional metadata of the API Client, as key-value pairs. Null when the API Client has no metadata.
+    example:
+      clusterId: 76c8c576b729480d8b4c638224b6d20d
+  consentRequired:
+    type: boolean
+    default: false
+    description: An indicator of whether users must give consent before the API Client can act for them in the authorization_code flow
+    example: false
+  consentNotification:
+    nullable: true
+    description: >-
+      Consent notification settings of the API Client. The API returns null when no consent notification is
+      configured.
+    example: null
+  integrationId:
+    type: string
+    nullable: true
+    description: ID of the vendor integration that the API Client belongs to. Null when the API Client does not belong to a vendor integration.
+    example: null
   scope:
     type: array
     nullable: true

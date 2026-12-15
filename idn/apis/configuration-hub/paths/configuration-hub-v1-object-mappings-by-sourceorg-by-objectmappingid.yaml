@@ -11,6 +11,9 @@ delete:
     Source org should be "default" when deleting an object mapping that is not associated to any particular org.
     The request will need the following security scope:
     - sp:config-object-mapping:manage
+
+    If no object mapping with the given ID exists, the API returns 400 with detail code
+    "400.1.409 Reference conflict" (not 404). The API returns 404 when no connection to the source org exists.
   parameters:
   - in: path
     name: sourceOrg

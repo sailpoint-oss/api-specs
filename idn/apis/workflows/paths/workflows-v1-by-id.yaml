@@ -72,11 +72,22 @@ put:
           schema:
             $ref: ../schemas/workflow.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      description: >-
+        Client Error - Returned if the request body is invalid. Workflow validation errors (for example a duplicate
+        name or an invalid trigger or step) use the workflow validation error body; other errors use the standard
+        error body.
+      content:
+        application/json:
+          schema:
+            anyOf:
+              - $ref: ../../shared/schemas/errorresponsedto.yaml
+              - $ref: ../schemas/workflowvalidationerror.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':
@@ -159,11 +170,22 @@ patch:
           schema:
             $ref: ../schemas/workflow.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      description: >-
+        Client Error - Returned if the request body is invalid. Workflow validation errors (for example a duplicate
+        name or an invalid trigger or step) use the workflow validation error body; other errors use the standard
+        error body.
+      content:
+        application/json:
+          schema:
+            anyOf:
+              - $ref: ../../shared/schemas/errorresponsedto.yaml
+              - $ref: ../schemas/workflowvalidationerror.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':
@@ -197,6 +219,8 @@ delete:
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

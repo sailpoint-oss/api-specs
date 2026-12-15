@@ -85,7 +85,8 @@ properties:
       - null
     example: NORMAL
   type:
-    description: Type of the ManagedClient (VA, CCG)
+    description: Type of the ManagedClient (VA, CCG). Null when the client was created without a type.
+    nullable: true
     type: string
     example: VA
   clusterType:
@@ -142,3 +143,49 @@ properties:
       - PROVISIONED
       - DRAFT
     example: PROVISIONED
+  healthIndicators:
+    description: >-
+      Health indicators reported by the Managed Client, grouped by category (for example `container`, `memory` or
+      `cpu`). Null when the client has reported no health indicators.
+    readOnly: true
+    nullable: true
+    type: object
+    additionalProperties:
+      $ref: ./healthindicatorcategory.yaml
+    example:
+      cpu:
+        errors: []
+        warnings:
+          - uuid: '5'
+            detailedMessage: CPU utilization is high
+            timestamp: '2025-03-25T14:46:58.605Z'
+  consolidatedHealthIndicatorsStatus:
+    description: The consolidated status of all health indicators of the Managed Client. Null when there are no health indicators.
+    readOnly: true
+    nullable: true
+    type: string
+    enum:
+      - NORMAL
+      - UNDEFINED
+      - NOT_CONFIGURED
+      - NO_CLIENTS
+      - CONFIGURING
+      - WARNING
+      - ERROR
+      - FAILED
+      - BUSY
+      - null
+    example: NORMAL
+  cpos:
+    description: Indicates whether the Managed Client runs CPOS (the containerized platform).
+    readOnly: true
+    type: boolean
+    default: false
+    example: false
+  deployedProcesses:
+    description: The processes deployed on the Managed Client. Null when the client has reported none.
+    readOnly: true
+    nullable: true
+    type: array
+    items:
+      $ref: ./deployedprocess.yaml

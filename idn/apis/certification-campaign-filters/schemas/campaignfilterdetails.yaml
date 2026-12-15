@@ -8,7 +8,9 @@ properties:
     example: 5ec18cef39020d6fd7a60ad3970aba61
   name:
     type: string
-    description: Campaign filter name.
+    description: >-
+      Campaign filter name. Required when you create or update a filter. Legacy filters that have not been migrated yet
+      (see `migrationStatus`) can be returned without a name.
     example: Identity Attribute Campaign Filter
   description:
     type: string
@@ -24,11 +26,23 @@ properties:
     description: >-
       Mode/type of filter, either the INCLUSION or EXCLUSION type. The INCLUSION type includes the data in generated
       campaigns  as per specified in the criteria, whereas the EXCLUSION type excludes the data in generated campaigns
-      as per specified in criteria.
+      as per specified in criteria. Required when you create or update a filter. Legacy filters that have not been
+      migrated yet (see `migrationStatus`) can be returned without a mode.
     enum:
       - INCLUSION
       - EXCLUSION
     example: INCLUSION
+  migrationStatus:
+    type: string
+    description: >-
+      Migration status of a legacy campaign filter. Only returned for legacy filters that have not been migrated to the
+      new certification service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED. Read-only.
+    enum:
+      - MIGRATION_FAILED
+      - MIGRATED
+      - TO_BE_MIGRATED
+    readOnly: true
+    example: TO_BE_MIGRATED
   criteriaList:
     type: array
     description: List of criteria.
@@ -105,7 +119,5 @@ properties:
     example: false
 required:
   - id
-  - name
   - owner
-  - mode
   - isSystemFilter

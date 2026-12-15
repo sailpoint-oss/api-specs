@@ -53,11 +53,19 @@ post:
             searchExportReport:
               $ref: ../examples/search-export-report-task-result.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      description: Client Error - Returned when `reportType` is missing. The response has no body.
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
+    '404':
+      description: >-
+        Not Found - Returned when `reportType` is not a known report type, because no task definition with that
+        name exists.
+      content:
+        application/json:
+          schema:
+            $ref: ../../shared/schemas/errorresponsedto.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

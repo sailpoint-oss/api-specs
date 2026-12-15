@@ -4,7 +4,8 @@ allOf:
     properties:
       status:
         type: string
-        description: Status of a SOD policy violation report.
+        description: >-
+          Status of the report. NOT_GENERATED means that the report has not been run yet for this campaign.
         enum:
           - SUCCESS
           - WARNING
@@ -12,4 +13,5 @@ allOf:
           - TERMINATED
           - TEMP_ERROR
           - PENDING
+          - NOT_GENERATED
         example: PENDING

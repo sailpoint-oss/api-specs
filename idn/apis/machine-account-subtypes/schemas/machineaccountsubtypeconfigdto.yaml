@@ -29,28 +29,43 @@ properties:
         description: Specifies if approval is required for machine account creation requests for this subtype.
       formId:
         type: string
+        nullable: true
         example: 4f1bb61b-a0ab-4c0a-b9fb-20f44407b75a
-        description: Id of the form linked to subtype.
+        description: Id of the form linked to subtype. Null when no form is linked.
       entitlementId:
         type: string
+        nullable: true
         example: 858d2151-ff19-464b-ae0d-6938b3af2baf
-        description: Id of the system created entitlement entitlement upon enabling account creation for this subtype.
+        description: >-
+          Id of the system created entitlement upon enabling account creation for this subtype. Null until account
+          creation is enabled.
       passwordSetting:
         type: string
+        nullable: true
         enum:
           - DO_NOT_SET_PASSWORD
           - SET_TO_EXISTING_ATTRIBUTE
           - SET_TO_NEW_ATTRIBUTE
+          - null
         example: SET_TO_EXISTING_ATTRIBUTE
         description: This is required before enabling the account creation to true. Default value will be null.
       passwordAttribute:
         type: string
+        nullable: true
         example: accountName
         description: >-
           Name of the account attribute from the source's schema or new custom attribute to use when password settings
-          is enabled.
+          is enabled. Null when no password attribute is set.
       approvalConfig:
         $ref: ./machinesubtypeapprovalconfig.yaml
+      policy:
+        type: object
+        nullable: true
+        readOnly: true
+        description: >-
+          Not used by this API and always null. Read and change the machine account create provisioning policy of the
+          subtype with the subtype provisioning policy API (`/source-subtypes/v2/{id}/provisioning-policy`).
+        example: null
   machineAccountDelete:
     type: object
     description: >-

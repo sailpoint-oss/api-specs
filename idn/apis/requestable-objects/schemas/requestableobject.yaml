@@ -28,16 +28,19 @@ properties:
   type:
     $ref: ./requestableobjecttype.yaml
   requestStatus:
-    allOf:
-    - $ref: ./requestableobjectrequeststatus.yaml
-    - nullable: true
+    nullable: true
+    description: >-
+      Status of the object for the identity given in *identity-id*. Null when no *identity-id* is given and the results
+      come from the search service (the `term` query parameter).
+    anyOf:
+      - $ref: ./requestableobjectrequeststatus.yaml
   identityRequestId:
     type: string
     description: If *requestStatus* is *PENDING*, indicates the id of the associated account activity.
     nullable: true
     example:
   ownerRef:
-    $ref: ../../shared/schemas/identityreferencewithnameandemail.yaml
+    $ref: ./requestableobjectowner.yaml
   requestCommentsRequired:
     type: boolean
     description: Whether the requester must provide comments when requesting the object.

@@ -221,7 +221,15 @@ patch:
           value: MDK Multi-Host Integration 222 description
   responses:
     '200':
-      description: OK. Returned if the request was successfully accepted into the system.
+      description: >-
+        OK. Returned if the request was successfully accepted into the system. When the Multi-Host Integration has no
+        sources, or when the update of the integration fails, the body is the updated Multi-Host Integration (on
+        failure with status `OPERATION_FAILED`). When the integration has sources, the sources are updated
+        asynchronously and the body is empty.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/multihostintegrations.yaml
     '400':
       $ref: ../../shared/responses/400.yaml
     '401':

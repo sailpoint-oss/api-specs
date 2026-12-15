@@ -6,13 +6,15 @@ properties:
     x-sailpoint-lint-ignore:
       schema-enum-values-must-be-upper-snake-case: These are the stored entity type values that the service returns, so they cannot be converted to UPPER_SNAKE_CASE.
     type: string
-    description: Entity type the counts apply to.
+    description: >-
+      Entity type the counts apply to. `credential_secret` metrics come from Entro and are returned only when Entro
+      credential counts are enabled for the tenant.
     enum:
       - machine_identity
       - machine_account
       - capability
       - credential
-      - browser_profile
+      - credential_secret
     example: machine_identity
   subType:
     type: string
@@ -26,10 +28,16 @@ properties:
   createdCount:
     type: integer
     format: int64
-    description: Number of entities of this type and subtype created on the day.
+    nullable: true
+    description: >-
+      Number of entities of this type and subtype created on the day. Null when the source does not report creations,
+      for example for `credential_secret`.
     example: 3
   createdCount30d:
     type: integer
     format: int64
-    description: Number of entities of this type and subtype created in the 30 days ending on the day.
+    nullable: true
+    description: >-
+      Number of entities of this type and subtype created in the 30 days ending on the day. Null when the source does
+      not report creations, for example for `credential_secret`.
     example: 37

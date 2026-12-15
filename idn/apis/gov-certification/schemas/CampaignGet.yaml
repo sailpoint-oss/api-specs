@@ -78,13 +78,19 @@ properties:
       $ref: 'Alert.yaml'
     default: [ ]
   filterRef:
-    $ref: 'CampaignFilterRef.yaml'
+    nullable: true
+    anyOf:
+      - $ref: 'CampaignFilterRef.yaml'
   inlineFilter:
-    $ref: 'CampaignFilterInline.yaml'
+    nullable: true
+    anyOf:
+      - $ref: 'CampaignFilterInline.yaml'
   searchBasedParams:
     $ref: 'CampaignSearchBasedParams.yaml'
   remediatorRef:
-    $ref: 'CampaignRemediatorRef.yaml'
+    nullable: true
+    anyOf:
+      - $ref: 'CampaignRemediatorRef.yaml'
   ownerId:
     type: string
     description: The campaign owner is the Identity that created the campaign.

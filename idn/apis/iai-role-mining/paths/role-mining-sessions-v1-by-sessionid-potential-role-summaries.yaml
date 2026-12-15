@@ -38,37 +38,20 @@ get:
       Filtering is supported for the following fields and operators:
 
 
-      **createdById**: *eq, sw, co*
-
-
-      **createdByName**: *eq, sw, co*
-
-
-      **description**: *sw, co*
-
-
-      **endDate**: *le, lt*
-
-
       **freshness**: *eq, ge, gt, le, lt*
-
-
-      **name**: *eq, sw, co*
 
 
       **quality**: *eq, ge, gt, le, lt*
 
 
-      **startDate**: *ge, gt*
+      **scopingMethod**: *eq*
 
 
-      **saved**: *eq*
+      **sessionState**: *eq*
 
 
-      **type**: *eq*
-    example: >-
-      (createdByName co "int")and (createdById sw "2c9180907")and (type eq "COMMON")and ((name co "entt")or (saved eq
-      true))
+      **identityAttribute**: *co*
+    example: (quality ge 50) and (freshness ge 70)
     required: false
     style: form
     explode: true
@@ -95,7 +78,7 @@ get:
             items:
               $ref: ../schemas/roleminingpotentialrolesummary.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      $ref: ../responses/400.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':

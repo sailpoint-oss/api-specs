@@ -56,20 +56,31 @@ post:
         schema:
           $ref: ../schemas/roleminingpotentialroleprovisionrequest.yaml
   responses:
-    '202':
-      description: Accepted. Returns a potential role summary including the status of the provison request
+    '201':
+      description: Created. Returns a potential role summary including the status of the provison request
       content:
         application/json:
           schema:
             $ref: ../schemas/roleminingpotentialrolesummary.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      $ref: ../responses/400.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
     '404':
-      $ref: ../../shared/responses/404.yaml
+      $ref: ../responses/404.yaml
+    '409':
+      description: Conflict - Returned if the role name conflicts with an existing role or access profile.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              errorMessage:
+                type: string
+                description: The reason for the conflict.
+                example: 'Role name: Finance Role resulted in conflict with existing role/access profile'
     '500':
       $ref: ../../shared/responses/500.yaml
   security:

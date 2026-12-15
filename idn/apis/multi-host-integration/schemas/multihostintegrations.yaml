@@ -96,12 +96,11 @@ properties:
         description: Rule's human-readable display name.
         example: Example Rule
   managerCorrelationMapping:
+    description: >-
+      Filter object used during manager correlation to match incoming manager values to an existing manager's
+      account/identity. Null when no manager correlation is configured.
     allOf:
       - $ref: ./managercorrelationmapping.yaml
-      - nullable: true
-        description: |
-          Filter object used during manager correlation to match incoming manager values to an existing manager's
-          account/identity.
   managerCorrelationRule:
     description: Reference to the ManagerCorrelationRule. Only use this rule when a simple filter isn't sufficient.
     type: object
@@ -159,6 +158,15 @@ properties:
           type: string
           description: Schema's human-readable display name.
           example: MySchema
+        configuration:
+          type: object
+          readOnly: true
+          additionalProperties: true
+          description: >-
+            Extra configuration of the schema, for example the group member attribute of a group schema. This is an
+            empty object when the schema has no extra configuration.
+          example:
+            groupMemberAttribute: member
     description: List of references to schema objects.
     example:
       - type: CONNECTOR_SCHEMA
@@ -213,15 +221,16 @@ properties:
     example: sailpoint.connector.OpenConnectorAdapter
   connectorAttributes:
     type: object
-    additionalProperties:
-      type: string
-    description: Connector specific configuration. This configuration will differ for Multi-Host Integration type.
+    additionalProperties: true
+    description: >-
+      Connector specific configuration. This configuration will differ for Multi-Host Integration type. On create, the
+      service copies the attributes of the connector template into this map, so values can be strings, numbers,
+      booleans, arrays, objects or null (for example `maxAllowedSources` is the string "250").
     properties:
       maxAllowedSources:
-        type: integer
-        format: int32
-        description: Maximum sources allowed count of a Multi-Host Integration
-        example: 250
+        type: string
+        description: Maximum sources allowed count of a Multi-Host Integration, as a string from the connector template.
+        example: '250'
       lastSourceUploadCount:
         type: integer
         format: int32
@@ -248,24 +257,32 @@ properties:
         description: Multi-Host integration status.
         example: ready
       showAccountSchema:
-        description: Show account schema
-        type: boolean
-        example: true
-        default: true
+        description: Show account schema. The connector template sets this as the string "true" or "false".
+        type: string
+        enum:
+          - 'true'
+          - 'false'
+        example: 'true'
+        default: 'true'
       showEntitlementSchema:
-        description: Show entitlement schema
-        type: boolean
-        example: true
-        default: true
+        description: Show entitlement schema. The connector template sets this as the string "true" or "false".
+        type: string
+        enum:
+          - 'true'
+          - 'false'
+        example: 'true'
+        default: 'true'
       multiHostAttributes:
         type: object
         description: Attributes of Multi-Host Integration
         properties:
           password:
             description: Password.
+            nullable: true
             type: string
             example: Password
           connector_files:
+            nullable: true
             type: string
             description: Connector file.
             example: mssql-jdbc-8.4.1.jre8.jar
@@ -274,9 +291,38 @@ properties:
             description: Authentication type.
             example: SQLAuthentication
           user:
+            nullable: true
             type: string
             description: Username.
             example: My Username
+      multiValuedAttributes:
+        type: array
+        nullable: true
+        description: Names of the connector attributes that are multi-valued.
+        items:
+          type: string
+        example:
+          - additionalConnProperties
+      sourceListAttributes:
+        type: array
+        nullable: true
+        description: Names of the connector attributes that each source in the Multi-Host Integration can set.
+        items:
+          type: string
+        example:
+          - url
+          - authType
+      deleteThresholdPercentage:
+        type: integer
+        format: int32
+        nullable: true
+        description: Percentage threshold from the connector template that specifies when to skip the delete phase.
+        example: 10
+      beforeProvisioningRule:
+        type: string
+        nullable: true
+        description: Name of the before provisioning rule from the connector template. Null when there is none.
+        example: null
     example:
       multiHostAttributes:
         password: Password
@@ -285,10 +331,10 @@ properties:
         authType: SQLAuthentication
       connectorFileUploadHistory:
         connectorFileNameUploadedDate: '2024-08-29T10:20:38.896479Z'
-      maxAllowedSources: 30
+      maxAllowedSources: '250'
       lastSourceUploadCount: 50
-      showEntitlementSchema: true
-      showAccountSchema: true
+      showEntitlementSchema: 'true'
+      showAccountSchema: 'true'
       multihost_status: ready
   deleteThreshold:
     type: integer
@@ -323,12 +369,28 @@ properties:
         example: My Management Workgroup
   healthy:
     type: boolean
+    nullable: true
     description: When this is true, it indicates that the source is healthy.
     default: false
     example: true
   status:
     type: string
     enum:
+      - READY
+      - PROCESSING
+      - FILE_UPLOAD_IN_PROCESS
+      - SOURCE_CREATION_IN_PROCESS
+      - AGGREGATION_GROUPING_IN_PROCESS
+      - AGGREGATION_SCHEDULE_IN_PROCESS
+      - DELETE_IN_PROGRESS
+      - DELETE_FAILED
+      - ACCOUNT_CORRELATION_UPDATE_IN_PROCESS
+      - ACCOUNT_PROVISIONING_POLICY_UPDATE_IN_PROCESS
+      - ACCOUNT_SCHEMA_UPDATE_IN_PROCESS
+      - OPERATION_FAILED
+      - DELETE_SOURCES_IN_PROGRESS
+      - CLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS
+      - DECLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS
       - SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT
       - SOURCE_STATE_ERROR_CLUSTER
       - SOURCE_STATE_ERROR_SOURCE
@@ -340,8 +402,10 @@ properties:
       - SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES
       - SOURCE_STATE_UNCHECKED_SOURCE
       - SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS
-    description: Status identifier that gives specific information about why a source is or isn't healthy.
-    example: SOURCE_STATE_HEALTHY
+    description: >-
+      Status of the Multi-Host Integration. The service sets the Multi-Host status (for example `READY`, `PROCESSING`
+      or `DELETE_IN_PROGRESS`); the `SOURCE_STATE_*` values are source health status identifiers.
+    example: READY
   since:
     type: string
     format: date-time
@@ -417,6 +481,24 @@ properties:
         default: false
         description: If this is true, it indicates that the accounts file has expired.
         example: false
+  entitlementFiles:
+    type: object
+    readOnly: true
+    nullable: true
+    description: >-
+      The last entitlements files that were uploaded for a delimited file aggregation, by entitlement type (schema
+      object type). This is null when no entitlements file was uploaded.
+    additionalProperties:
+      $ref: ./aggregationfile.yaml
+    example: null
+  meta:
+    description: >-
+      Information about how the response was built: warnings for optional data that was not available, and fields that
+      were skipped or left out. This is null when there is nothing to report.
+    readOnly: true
+    nullable: true
+    oneOf:
+      - $ref: ./sourcemeta.yaml
 required:
   - name
   - owner

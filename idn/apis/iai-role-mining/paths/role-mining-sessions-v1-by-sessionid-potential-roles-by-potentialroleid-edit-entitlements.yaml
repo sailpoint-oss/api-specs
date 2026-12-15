@@ -37,18 +37,20 @@ post:
         schema:
           $ref: ../schemas/roleminingpotentialroleeditentitlements.yaml
   responses:
-    '201':
+    '200':
       description: Adds or removes entitlements from a potential role's entitlement exclusion list.
       content:
         application/json:
           schema:
             $ref: ../schemas/roleminingpotentialrole.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      $ref: ../responses/400.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../responses/404.yaml
     '500':
       $ref: ../../shared/responses/500.yaml
   security:

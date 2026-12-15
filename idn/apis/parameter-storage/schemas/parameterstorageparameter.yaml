@@ -39,7 +39,7 @@ properties:
   lastModifiedAt:
     type: string
     description: ISO8606 format datetime of the last time any field of the parameter was changed.
-    format: datetime
+    format: date-time
     example: '2025-09-16T12:47:08Z'
   lastModifiedBy:
     type: string
@@ -47,10 +47,41 @@ properties:
     example: c0b4568a4fe7458c434ee77d1fbt156b
   privateFieldsLastModifiedAt:
     type: string
-    format: datetime
+    format: date-time
     description: ISO8606 format datetime of the time the secret fields were changed on the parameter.
     example: '2025-09-16T12:47:08Z'
   privateFieldsLastModifiedBy:
     type: string
     description: The ID of the user who last modified the private fields. Empty when identity is not known.
     example: c0b4568a4fe7458c434ee77d1fbt156b
+  enabled:
+    type: boolean
+    default: false
+    description: Whether the parameter is enabled and can be used by consumers.
+    example: true
+  hasReferences:
+    type: boolean
+    default: false
+    description: Whether one or more consumers (for example, sources) reference the parameter.
+    example: false
+  owner:
+    type: object
+    description: The identity that owns the parameter. The same identity as `ownerId`, with its display name.
+    properties:
+      id:
+        type: string
+        description: The ID of the owner identity.
+        example: c0b4568a4fe7458c434ee77d1fbt156b
+      type:
+        type: string
+        description: The type of the owner object.
+        example: IDENTITY
+      name:
+        type: string
+        description: The name of the owner identity.
+        example: john.doe
+      deleted:
+        type: boolean
+        default: false
+        description: Whether the owner identity was deleted.
+        example: false

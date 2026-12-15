@@ -78,7 +78,10 @@ allOf:
       example: 6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa
     uuid:
       type: string
+      nullable: true
       x-sailpoint-lint-ignore:
         schema-optional-properties-must-have-default: No default uuid; when omitted, the field is left unset.
-      description: The UUID associated to the machine identity directly aggregated from a source
+      description: >-
+        The UUID associated to the machine identity directly aggregated from a source. Null for machine identities
+        that were created manually.
       example: f5dd23fe-3414-42b7-bb1c-869400ad7a10

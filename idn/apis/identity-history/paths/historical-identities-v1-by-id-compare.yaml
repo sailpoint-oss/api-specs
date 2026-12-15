@@ -1,4 +1,7 @@
 get:
+  x-sailpoint-lint-ignore:
+    path-operation-check: >-
+      The response is a single comparison object, not a list. Renaming the existing operationId would be a breaking SDK change.
   operationId: compareIdentitySnapshotsV1
   tags:
   - Identity History
@@ -53,9 +56,7 @@ get:
       content:
         application/json:
           schema:
-            type: array
-            items:
-              $ref: ../schemas/identitycompareresponse.yaml
+            $ref: ../schemas/identitycompareresponse.yaml
     '400':
       $ref: ../../shared/responses/400.yaml
     '401':

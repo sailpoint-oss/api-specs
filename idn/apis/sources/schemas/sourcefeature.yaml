@@ -35,6 +35,9 @@ items:
     - USES_UUID
     - APPLICATION_DISCOVERY
     - DELETE
+    - AI_AGENT_AGGREGATION
+    - TICKETS_PROVISIONING
+    - MACHINE_IDENTITY_AGGREGATION
   example: AUTHENTICATE
 description: >-
   Optional features that can be supported by a source. Modifying the features array may cause source configuration
@@ -119,6 +122,16 @@ description: >-
   * ARM_UTILIZATION_EXTRACT: Indicates the application supports Utilization extracts for ARM
 
   * ARM_CHANGELOG_EXTRACT: Indicates the application supports Change-log extracts for ARM
+
+  * APPLICATION_DISCOVERY: The source supports application discovery.
+
+  * DELETE: The source supports deleting accounts.
+
+  * AI_AGENT_AGGREGATION: The source can aggregate AI agents.
+
+  * TICKETS_PROVISIONING: The source provisions through tickets.
+
+  * MACHINE_IDENTITY_AGGREGATION: The source can aggregate machine identities.
 example:
   - PROVISIONING
   - NO_PERMISSIONS_PROVISIONING

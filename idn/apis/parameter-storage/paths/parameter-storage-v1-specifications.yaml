@@ -1,4 +1,7 @@
 get:
+  x-sailpoint-lint-ignore:
+    path-list-endpoints-must-support-pagination: >-
+      The endpoint returns the fixed list of parameter type groups and does not support offset/limit pagination.
   summary: Get specifications for parameter types.
   description: Get the specifications for all parameter types. All parameters must conform to this specification document.
   operationId: getParameterStorageSpecificationV1
@@ -24,6 +27,13 @@ get:
   responses:
     '200':
       description: Returns the JSON spec in the language chosen.
+      content:
+        application/json:
+          schema:
+            type: array
+            description: The parameter type groups.
+            items:
+              $ref: ../schemas/parameterstoragetypegroup.yaml
     '400':
       $ref: ../../shared/responses/400.yaml
     '401':

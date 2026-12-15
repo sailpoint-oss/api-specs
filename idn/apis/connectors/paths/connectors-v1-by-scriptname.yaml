@@ -74,7 +74,9 @@ delete:
   - Connectors
   operationId: deleteCustomConnectorV1
   summary: Delete connector by script name
-  description: Delete a custom connector that using its script name.
+  description: >-
+    Delete a custom connector using its script name. The delete is idempotent: if no connector with this script name
+    exists, the API returns 204 and deletes nothing.
   parameters:
   - name: scriptName
     in: path

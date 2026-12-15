@@ -6,7 +6,8 @@ get:
     The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns
     details such as whether approval is required, who the approvers are, and any additional approval settings. This
     helps administrators understand and manage the approval workflow for human account deletions in their organization.
-    The response is provided as an AccountDeleteConfigDto object.
+    The response is provided as an AccountDeleteConfigDto object. The API does not check that the source exists: for
+    an unknown source it returns the default configuration.
   operationId: getAccountDeleteApprovalConfigV1
   security:
   - userAuth:
@@ -38,8 +39,6 @@ get:
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
-    '404':
-      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':
@@ -85,9 +84,9 @@ patch:
             path: /approvalConfig/comments
             value: ALL
   responses:
-    '200':
+    '202':
       description: >-
-        This response indicates the PATCH operation succeeded and the API returns the updated AccountDeleteConfigDto
+        This response indicates the PATCH operation was accepted and the API returns the updated AccountDeleteConfigDto
         object.
       content:
         application/json:
@@ -104,8 +103,6 @@ patch:
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
-    '404':
-      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

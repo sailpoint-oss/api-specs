@@ -14,6 +14,22 @@ allOf:
         type: string
         description: Access profile's name.
         example: Cloud Eng
+      accessModelMetadata:
+        $ref: ./accessmodelmetadata.yaml
+      globalSegment:
+        type: boolean
+        default: false
+        description: Indicates whether the object is visible to all identities, regardless of segments.
+        example: true
+      owners:
+        $ref: ./owners.yaml
+      additionalOwners:
+        type: array
+        description: Additional owners of the access profile.
+        items:
+          $ref: ./ownerreference.yaml
+      accessRequestConfig:
+        $ref: ./accessrequestconfig.yaml
       source:
         type: object
         description: Access profile's source.

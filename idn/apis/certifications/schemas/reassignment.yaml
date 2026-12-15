@@ -8,3 +8,8 @@ properties:
     type: string
     description: The comment entered when the Certification was reassigned
     example: Reassigned for a reason
+  reassignmentTrailDTOs:
+    $ref: ./reassignmenttraildtolist.yaml
+    description: >-
+      The reassignment steps of the certification, in order. The certification API proxy returns them when the
+      certification was reassigned, for example to avoid a self review.

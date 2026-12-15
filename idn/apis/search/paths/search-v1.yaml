@@ -76,6 +76,9 @@ post:
         application/json:
           schema:
             type: array
+            description: >-
+              Matching documents. For a `TYPEAHEAD` query, the list contains the matching values of the requested
+              field as strings instead of documents.
             items:
               $ref: ../schemas/searchdocuments.yaml
           examples:

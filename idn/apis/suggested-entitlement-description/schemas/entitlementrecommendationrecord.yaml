@@ -74,25 +74,49 @@ properties:
     type: string
     nullable: true
     example: high
-  approvedBy:
+  approved_by:
     description: The ID of the identity who approved this recommendation.
     type: string
     nullable: true
     example: 2c91808a7f3b2e8a017f3c3e5f6d0099
-  approvedType:
+  approved_type:
     description: How the recommendation was approved (e.g. "direct").
     type: string
     nullable: true
     example: direct
-  approvedWhen:
+  approved_when:
     description: The timestamp when the recommendation was approved.
     type: string
     format: date-time
     nullable: true
     example: '2026-03-15T14:22:00Z'
-  llmBatchCreatedAt:
+  llm_batch_created_at:
     description: The timestamp when the LLM batch that generated this recommendation was created.
     type: string
     format: date-time
     nullable: true
     example: '2026-03-01T00:00:00Z'
+  orgCount:
+    description: >-
+      The number of organizations in which this entitlement was found to be privileged (privilege records only). It is
+      null for SED records.
+    type: integer
+    format: int32
+    nullable: true
+    example: 17
+  recommendationScore:
+    description: >-
+      The confidence score of the privilege recommendation, from 0 to 1 (privilege records only). It is null for SED
+      records.
+    type: number
+    format: double
+    nullable: true
+    example: 0.9875
+  isPrivilegeLevelEdited:
+    description: >-
+      Indicates whether the privilege level was changed from the suggested value when the recommendation was
+      approved. It is null when the recommendation has not been approved or for SED records.
+    type: boolean
+    default: false
+    nullable: true
+    example: false

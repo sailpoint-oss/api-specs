@@ -53,6 +53,8 @@ allOf:
       x-sailpoint-lint-ignore:
         schema-optional-properties-must-have-default: >-
           Object reference. A default of null on an object property fails openapi-generator spec validation (Rule 316).
+      description: Owner of the Service Desk integration. This is null when the integration has no owner.
+      nullable: true
       allOf:
       - $ref: ../../shared/schemas/ownerdto.yaml
     clusterRef:
@@ -96,3 +98,8 @@ allOf:
           Object reference. A default of null on an object property fails openapi-generator spec validation (Rule 316).
       allOf:
       - $ref: ./beforeprovisioningruledto.yaml
+    credentialProviderEnabled:
+      description: Indicates whether a credential provider is used for this Service Desk integration.
+      type: boolean
+      default: false
+      example: false

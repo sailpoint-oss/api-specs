@@ -9,11 +9,12 @@ post:
   requestBody:
     description: Sed Approval
     content:
-      application/json-patch+json:
+      application/json:
         schema:
+          $ref: ../schemas/sedapproval.yaml
+        example:
           items:
-            $ref: ../schemas/sedapproval.yaml
-          type: array
+          - 016629d1-1d25-463f-97f3-c66868466502
     required: true
   responses:
     '200':
@@ -34,6 +35,19 @@ post:
       $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
+    '501':
+      description: >-
+        Returned when SED admin approval validation is on and one or more SEDs are no longer in a state that can be
+        approved. The caller should refresh the SED records and try again.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              details:
+                type: string
+                description: Always "refresh".
+                example: refresh
     '500':
       $ref: ../../shared/responses/500.yaml
   security:

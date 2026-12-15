@@ -50,7 +50,7 @@ properties:
     example: Remove Message
     nullable: true
   owner:
-    $ref: ./publicidentity.yaml
+    $ref: ../../shared/schemas/ownerreference.yaml
     description: The owner of the UserLevel.
   status:
     type: string
@@ -69,9 +69,14 @@ properties:
     format: date-time
     description: The last modification timestamp of the UserLevel.
     example: '2023-01-02T12:00:00Z'
-  associatedIdentitiesCount:
+  identityCount:
     type: integer
-    description: The count of associated identities for the UserLevel.
+    description: The number of identities that have the UserLevel.
     format: int32
     example: 10
+    nullable: true
+  translatedDescription:
+    type: string
+    description: The translated description of the UserLevel.
+    example: Translated description of the custom user level.
     nullable: true

@@ -76,7 +76,9 @@ get:
     explode: true
   responses:
     '200':
-      description: List of entitlements children from an entitlement
+      description: >-
+        List of entitlements children from an entitlement. An empty list is returned when no entitlement has the
+        given ID.
       content:
         application/json:
           schema:
@@ -130,7 +132,13 @@ get:
     '403':
       $ref: ../../shared/responses/403.yaml
     '404':
-      $ref: ../../shared/responses/404.yaml
+      description: >-
+        Not Found - Returned when data segmentation is enabled and the entitlement is not visible to the caller. An
+        unknown ID returns 200 with an empty list.
+      content:
+        application/json:
+          schema:
+            $ref: ../../shared/schemas/errorresponsedto.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

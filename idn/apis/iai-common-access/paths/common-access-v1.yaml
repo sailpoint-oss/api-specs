@@ -52,7 +52,7 @@ get:
       Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
 
-      Sorting is supported for the following fields: **access.name, status**
+      Sorting is supported for the following fields: **access.name, status, modified**
 
 
       By default the common access items are sorted by name, ascending.
@@ -75,7 +75,7 @@ get:
             items:
               $ref: ../schemas/commonaccessresponse.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      $ref: ../responses/400.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
@@ -104,18 +104,20 @@ post:
         schema:
           $ref: ../schemas/commonaccessitemrequest.yaml
   responses:
-    '202':
-      description: Returns details of the common access classification request.
+    '201':
+      description: Created. Returns the common access item that was created.
       content:
         application/json:
           schema:
             $ref: ../schemas/commonaccessitemresponse.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      $ref: ../responses/400.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
+    '409':
+      description: Conflict - Returned if a common access item already exists for this access item.
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

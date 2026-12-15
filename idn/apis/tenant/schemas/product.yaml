@@ -7,7 +7,8 @@ properties:
     example: idn
   url:
     type: string
-    description: URL of the Product
+    nullable: true
+    description: URL of the Product. Null for products that have no user interface URL.
     example: https://tenant-name.identitynow.com
   productTenantId:
     type: string
@@ -19,6 +20,7 @@ properties:
     example: us-east-1
   productRight:
     type: string
+    nullable: true
     description: Right needed for the Product
     example: idn:ui:view
   apiUrl:
@@ -32,8 +34,9 @@ properties:
       $ref: ./license.yaml
   attributes:
     type: object
+    nullable: true
     additionalProperties: true
-    description: Additional attributes for a product
+    description: Additional attributes for a product. Null when the product has no attributes.
     example:
       domain: https://tenant-name.identitynow.com
       maxRegisteredUsers: 250

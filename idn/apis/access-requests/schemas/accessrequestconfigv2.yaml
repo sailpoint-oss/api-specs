@@ -30,3 +30,28 @@ properties:
       Exposed on access-request-config v2 only.
     default: true
     example: true
+  fallbackAccessDurationInDays:
+    type: integer
+    format: int32
+    nullable: true
+    description: Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set.
+    example: 30
+  sodConfig:
+    type: object
+    description: Separation of Duties (SoD) request-blocking configuration. This object is omitted when it is not set or when the SoD blocking feature is not enabled for the tenant.
+    properties:
+      blockRequestOnISCViolations:
+        type: boolean
+        description: If this is true, access requests that cause an Identity Security Cloud SoD policy violation are blocked.
+        default: false
+        example: false
+      blockRequestOnARMViolations:
+        type: boolean
+        description: If this is true, access requests that cause an Access Risk Management (ARM) SoD violation are blocked.
+        default: false
+        example: false
+      blockRequestOnSAPGRCViolations:
+        type: boolean
+        description: If this is true, access requests that cause an SAP GRC SoD violation are blocked.
+        default: false
+        example: false

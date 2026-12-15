@@ -14,10 +14,11 @@ properties:
     type: string
     description: The main text content of the Teams message
     example: You have a new approval request
-  messageJSON:
+  messageJson:
     type: string
     nullable: true
-    description: JSON string of the Teams adaptive card
+    description: JSON string (a Velocity template) of the Teams adaptive card
+    example: '{"type": "AdaptiveCard", "body": [{"type": "TextBlock", "text": "**Request submitted**"}]}'
   isSubscription:
     type: boolean
     nullable: true

@@ -1,8 +1,10 @@
 type: object
+nullable: true
 title: Machine Identity Owners V2
 description: >-
   Owner configuration for a machine identity. A single primary (human IDENTITY) owner plus additional
   owners that are either up to ten human (IDENTITY) references or exactly one GOVERNANCE_GROUP reference - not both.
+  Null when no owners are assigned.
 properties:
   primary:
     description: The identity selected as the primary owner.

@@ -23,9 +23,17 @@ properties:
     description: Modified date of preference.
     format: date-time
     readOnly: true
+    nullable: true
     example: '2020-05-15T14:37:06.909Z'
+  value:
+    type: string
+    nullable: true
+    readOnly: true
+    description: Returned by the set preferences endpoint. It is null.
+    example: null
   ccList:
     type: array
+    nullable: true
     maxItems: 5
     description: >-
       Optional CC recipients for email notifications for this key. Requires EMAIL to be included in
@@ -40,6 +48,7 @@ properties:
         email: cc-recipient@example.com
   bccList:
     type: array
+    nullable: true
     maxItems: 5
     description: >-
       Optional BCC recipients for email notifications for this key. Requires EMAIL to be included in

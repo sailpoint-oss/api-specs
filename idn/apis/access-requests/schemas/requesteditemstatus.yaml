@@ -22,9 +22,9 @@ properties:
     example: ACCESS_PROFILE
     nullable: true
   cancelledRequestDetails:
-    allOf:
-    - $ref: ./cancelledrequestdetails.yaml
-    - nullable: true
+    nullable: true
+    anyOf:
+      - $ref: ./cancelledrequestdetails.yaml
   errorMessages:
     type: array
     nullable: true
@@ -101,23 +101,23 @@ properties:
       `HUMAN`.
     example: HUMAN
   requesterComment:
-    allOf:
-    - $ref: ./commentdto.yaml
-    - nullable: true
-      description: The requester's comment.
+    nullable: true
+    description: The requester's comment.
+    anyOf:
+      - $ref: ./commentdto.yaml
   sodViolationContext:
-    allOf:
-    - $ref: ./sodviolationcontextcheckcompleted.yaml
-    - nullable: true
-      description: The details of the SOD violations for the associated approval.
+    nullable: true
+    description: The details of the SOD violations for the associated approval.
+    anyOf:
+      - $ref: ./sodviolationcontextcheckcompleted.yaml
   provisioningDetails:
-    allOf:
-    - $ref: ./provisioningdetails.yaml
-    - nullable: true
+    nullable: true
+    anyOf:
+      - $ref: ./provisioningdetails.yaml
   preApprovalTriggerDetails:
-    allOf:
-    - $ref: ./preapprovaltriggerdetails.yaml
-    - nullable: true
+    nullable: true
+    anyOf:
+      - $ref: ./preapprovaltriggerdetails.yaml
   accessRequestPhases:
     type: array
     items:
@@ -184,3 +184,34 @@ properties:
       - nullable: true
         description: >-
           Completed form data for this item when the requested object has an associated form.
+  sodViolationId:
+    type: string
+    nullable: true
+    description: ID of the separation of duties (SoD) violation record of this request item, if any.
+    example: 2c9180835d2e5168015d32f890ca1581
+  sodPoliciesViolated:
+    type: array
+    nullable: true
+    description: Separation of duties (SoD) policies that this request item violates, if any.
+    items:
+      type: object
+      additionalProperties: true
+  accessRequestPolicyCheckDetails:
+    type: object
+    nullable: true
+    description: Result of the access request policy check for this item, if a policy check ran.
+    properties:
+      outcome:
+        type: string
+        description: Outcome of the policy check.
+        example: PASSED
+  accessRequestContext:
+    nullable: true
+    description: Context attributes of the requested-for identity that were used for this request item, if any.
+    anyOf:
+      - $ref: ./accessrequestcontext.yaml
+  privileged:
+    type: string
+    nullable: true
+    description: Indicates whether the requested access item is privileged, if known.
+    example: "true"

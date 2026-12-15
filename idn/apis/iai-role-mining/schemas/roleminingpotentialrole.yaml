@@ -21,6 +21,12 @@ properties:
     description: The number of entitlements in a potential role.
     example: 25
     format: int32
+  excludePopularity:
+    type: integer
+    description: The minimum entitlement popularity (in percent) used for this potential role. Entitlements below this popularity are excluded.
+    nullable: true
+    example: 0
+    format: int32
   excludedEntitlements:
     description: The list of entitlement ids to be excluded.
     nullable: true
@@ -63,6 +69,12 @@ properties:
     type: string
     description: Name of the potential role.
     example: Saved Potential Role - 07/10
+  nestedLouvainLayer:
+    type: integer
+    description: The layer of the nested Louvain community detection that produced this potential role.
+    nullable: true
+    example: 1
+    format: int32
   potentialRoleRef:
     type: object
     nullable: true

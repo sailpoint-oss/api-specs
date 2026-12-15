@@ -19,18 +19,28 @@ properties:
   accessKey:
     type: string
     nullable: true
-    description: The secret key for authenticating requests to the MFA provider.
-    example: qw123Y3QlA5UqocYpdU3rEkzrK2D497y
+    format: password
+    description: >-
+      **Secret.** The secret key for authenticating requests to the MFA provider. Responses always mask this value:
+      they show only its first and last character, for example `q******y`. In a PUT request, a masked value keeps the
+      access key that is stored already. If the value is missing, the service generates one.
+    example: q******y
   identityAttribute:
     type: string
     nullable: true
     description: Optional. The name of the attribute for mapping IdentityNow identity to the MFA provider.
     example: email
-  configProperties:
-    description: A map with additional config properties for the given MFA method - duo-web.
-    type: object
+  secretKey:
+    type: string
     nullable: true
-    additionalProperties: true
-    example:
-      skey: qwERttyZx1CdlQye2Vwtbsjr3HKddy4BAiCXjc5x
-      ikey: Q123WE45R6TY7890ZXCV
+    format: password
+    description: >-
+      **Secret.** The Duo secret key (skey) of the Duo Web SDK application. Required in a PUT request. Responses
+      always mask this value: they show only its first and last character, for example `1******B`. In a PUT request,
+      a masked value keeps the secret key that is stored already.
+    example: 1******B
+  integrationKey:
+    type: string
+    nullable: true
+    description: The Duo integration key (ikey) of the Duo Web SDK application. Required in a PUT request.
+    example: DI1234567890ABCDEFGH

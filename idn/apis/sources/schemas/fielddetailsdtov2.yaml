@@ -7,7 +7,8 @@ properties:
     example: userName
   transform:
     type: object
-    description: The transform to apply to the field
+    nullable: true
+    description: The transform to apply to the field. This is null when the field has no transform.
     example:
       type: rule
       attributes:
@@ -29,8 +30,9 @@ properties:
     example: false
   type:
     type: string
+    nullable: true
     description: |
-      The type of the attribute.
+      The type of the attribute. This is null when no type is set.
 
       string: For text-based data.
 

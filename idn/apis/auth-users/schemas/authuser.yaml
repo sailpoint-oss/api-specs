@@ -113,3 +113,38 @@ properties:
         - sp:ui-config-hub-backup-admin
         - sp:ui-config-hub-read
       example: ORG_ADMIN
+  capabilityDetails:
+    type: array
+    nullable: true
+    x-sailpoint-lint-ignore:
+      schema-arrays-must-not-be-nullable: The API returns null for capabilityDetails unless the request asks for detailLevel=full. An empty array is not what the API returns.
+    description: >-
+      Details of the auth user's capabilities, sorted by capability ID. The API returns this list only when the
+      request has the query parameter `detailLevel=full` and the feature is enabled for the tenant. Otherwise it is
+      null.
+    items:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID of the capability.
+          example: ORG_ADMIN
+        legacyId:
+          type: string
+          description: Legacy ID of the capability. Same as `id` when the capability has no legacy ID.
+          example: ORG_ADMIN
+        name:
+          type: string
+          description: Display name of the capability, translated when a translation exists.
+          example: Admin
+        description:
+          type: string
+          nullable: true
+          description: Description of the capability.
+          example: Full access to all of Identity Security Cloud.
+    example: null
+  enabled:
+    type: boolean
+    default: false
+    description: Indicates whether the auth user is enabled.
+    example: true

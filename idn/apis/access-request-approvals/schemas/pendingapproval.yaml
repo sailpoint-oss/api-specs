@@ -102,16 +102,18 @@ properties:
     example: '2020-07-11T00:00:00Z'
   startDate:
     type: string
+    nullable: true
     description: The date the role or access profile or entitlement is/will assigned to the specified identity.
     format: date-time
     example: '2020-07-11T00:00:00Z'
-  startUpdateRequested:
+  startDateUpdateRequested:
     type: boolean
     default: false
     description: If true, then the request is to change the start date or sunrise date.
     example: true
   currentStartDate:
     type: string
+    nullable: true
     description: The start date or sunrise date that was assigned at the time of the request.
     format: date-time
     example: '2020-07-11T00:00:00Z'
@@ -171,3 +173,30 @@ properties:
       - nullable: true
         description: >-
           Completed form data for this approval item when the requested object has an associated form.
+  privileged:
+    type: string
+    nullable: true
+    description: Indicates whether the requested access item is privileged, if known.
+    example: "true"
+  assignmentContext:
+    type: object
+    nullable: true
+    description: Context of the assignment that the access was requested for, if any. For example, the identity attributes that matched a dimension-based role.
+    properties:
+      requested:
+        nullable: true
+        description: Context attributes that were given in the access request.
+        anyOf:
+          - $ref: ./accessrequestcontext.yaml
+      matched:
+        type: array
+        nullable: true
+        description: Role and dimension matches that the context attributes produced.
+        items:
+          type: object
+          additionalProperties: true
+      computedDate:
+        type: string
+        nullable: true
+        description: When the assignment context was evaluated.
+        example: Wed Feb 14 10:58:42

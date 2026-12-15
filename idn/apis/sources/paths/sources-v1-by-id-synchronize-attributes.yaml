@@ -28,7 +28,18 @@ post:
     required: true
   responses:
     '202':
-      description: A Source Sync job
+      description: >-
+        The synchronization started. When the feature flag GOV_ARSENAL_ENABLE_SOURCE_ACCOUNTS_EVENT_UPDATES is on, the
+        body is empty and the `X-Total-Count` header gives the number of accounts to synchronize (0 when the source has
+        no accounts). When the flag is off, the body is the Source Sync job.
+      headers:
+        X-Total-Count:
+          description: >-
+            The number of accounts that the synchronization processes. Returned only when the body is empty.
+          schema:
+            type: integer
+            format: int64
+          example: 42
       content:
         application/json:
           schema:

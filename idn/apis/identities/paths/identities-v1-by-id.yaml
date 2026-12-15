@@ -80,7 +80,13 @@ delete:
     '403':
       $ref: ../../shared/responses/403.yaml
     '404':
-      $ref: ../../shared/responses/404.yaml
+      description: Not Found - no identity with this ID exists.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/identityassociationdetails.yaml
+          example:
+            message: Identity not found
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

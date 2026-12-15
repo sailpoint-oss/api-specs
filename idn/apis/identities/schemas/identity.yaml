@@ -101,9 +101,21 @@ properties:
       email: walter.white@example.com
       lastname: White
   lifecycleState:
+    description: >-
+      Lifecycle state details that include lifecycle state name and whether this lifecycle state has been set
+      manually. Null when the identity has no lifecycle state.
+    nullable: true
     allOf:
       - $ref: ./lifecyclestatedto.yaml
-      - nullable: true
-        description: >-
-          Lifecycle state details that include lifecycle state name and whether this lifecycle state has been set
-          manually
+  isProtected:
+    type: boolean
+    description: Whether the identity is protected from accidental deletion or modification.
+    default: false
+    example: false
+  processingDetails:
+    description: >-
+      Details of the last processing failure of the identity: when it failed, in which stage, how many retries were
+      made and the error message. Null when the identity has no processing error.
+    nullable: true
+    allOf:
+      - $ref: ./processingdetails.yaml

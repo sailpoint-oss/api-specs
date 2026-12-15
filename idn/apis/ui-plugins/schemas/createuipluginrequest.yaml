@@ -13,11 +13,11 @@ properties:
     type: string
     minLength: 3
     maxLength: 63
-    pattern: '^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$'
+    pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
     description: >-
-      Human-readable deterministic alias unique per tenant. Letters, numbers,
-      dashes only; no leading/trailing/consecutive dashes. Normalized to
-      lowercase on write.
+      Human-readable deterministic alias unique per tenant. Lowercase letters,
+      numbers and dashes only; no leading/trailing/consecutive dashes. The
+      service rejects uppercase letters with 400.
     example: my-custom-plugin
   name:
     $ref: ./localizedstringmap.yaml

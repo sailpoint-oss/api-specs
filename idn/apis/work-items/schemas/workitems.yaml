@@ -73,9 +73,10 @@ properties:
     example: 19
     nullable: true
   form:
-    allOf:
+    nullable: true
+    description: The form of the work item. Null when the work item has no form.
+    anyOf:
       - $ref: ./formdetails.yaml
-      - nullable: true
   errors:
     type: array
     items:

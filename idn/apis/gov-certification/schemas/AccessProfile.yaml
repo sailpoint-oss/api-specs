@@ -9,6 +9,7 @@ properties:
     description: Name of the Access Profile
     example: Employee-database-read-write
   description:
+    nullable: true
     type: string
     description: Information about the Access Profile
     example: Collection of entitlements to read/write the employee database
@@ -27,6 +28,7 @@ properties:
     example: false
     default: false
   endDate:
+    nullable: true
     type: string
     format: date-time
     description: The date at which a user's access expires
@@ -46,11 +48,13 @@ properties:
     description: The ID of the source for which the entitlement belongs
     example: 78ca6be511cb41fbb86dba2fcca7780c
   created:
+    nullable: true
     type: string
     description: Date the Access Profile was created.
     format: date-time
     example: '2021-01-01T22:32:58.104Z'
   modified:
+    nullable: true
     type: string
     description: Date the Access Profile was last modified.
     format: date-time

@@ -14,7 +14,8 @@ put:
       * triggerId
 
 
-      Attempts to modify these fields result in 400.
+      The request body must include the subscription's current `triggerId` and its `type`. If the `triggerId` is
+      missing, or it differs from the trigger ID of the existing subscription, the request fails with 400.
   parameters:
   - in: path
     name: id
@@ -35,6 +36,7 @@ put:
             value:
               name: Access request subscription
               description: Access requested to site xyz
+              triggerId: idn:access-request-post-approval
               type: HTTP
               httpConfig:
                 url: https://www.example.com
@@ -49,6 +51,7 @@ put:
             value:
               name: Access request subscription
               description: Access requested to site xyz
+              triggerId: idn:access-request-post-approval
               type: HTTP
               responseDeadline: PT1H
               httpConfig:
@@ -64,6 +67,7 @@ put:
             value:
               name: Access request subscription
               description: Access requested to site xyz
+              triggerId: idn:access-request-post-approval
               type: EVENTBRIDGE
               eventBridgeConfig:
                 awsAccount: '123456789012'

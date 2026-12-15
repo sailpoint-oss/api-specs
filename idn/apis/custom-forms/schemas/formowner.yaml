@@ -15,8 +15,18 @@ properties:
     type: string
     x-go-name: ID
   name:
-    description: Name of the form's owner.
+    description: >-
+      Name of the form's owner. Only used by the export and import endpoints, where the owner is a reference with
+      type, id and name.
     example: Grant Smith
     type: string
+    x-go-name: Name
+  fullName:
+    description: >-
+      Name of the form's owner, read from the identity service. It is returned in responses and ignored in requests.
+    example: Grant Smith
+    type: string
+    readOnly: true
+    x-go-name: FullName
 type: object
 x-go-package: github.com/sailpoint/sp-forms/domain

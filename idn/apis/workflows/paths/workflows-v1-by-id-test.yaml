@@ -46,12 +46,29 @@ post:
       application/json:
         schema:
           type: object
-          required:
-          - input
           properties:
             input:
               type: object
-              description: The test input for the workflow.
+              description: >-
+                The test input for the workflow. It should resemble the payload that the trigger sends. It is
+                optional; without it, the workflow runs with no trigger input.
+            options:
+              type: object
+              description: >-
+                Simulation options. `simulated` maps a step name to the output that the step returns instead of
+                running, for steps that support simulation.
+              properties:
+                simulated:
+                  type: object
+                  additionalProperties:
+                    type: object
+                    properties:
+                      output:
+                        description: The output that the simulated step returns.
+              example:
+                simulated:
+                  Send Email:
+                    output: {}
         examples:
           Identity Attributes Changed:
             description: Identity Attributes Changed Trigger Input

@@ -75,38 +75,38 @@ properties:
     - displayName
     nullable: true
   filters:
+    type: object
     nullable: true
-    allOf:
-    - type: object
-      description: The filters to be applied for each filtered field name.
-      example:
-        attributes.cloudAuthoritativeSource:
-          type: EXISTS
-          exclude: true
-        accessCount:
-          type: RANGE
-          range:
-            lower:
-              value: '3'
-        created:
-          type: RANGE
-          range:
-            lower:
-              value: '2019-12-01'
-              inclusive: true
-            upper:
-              value: '2020-01-01'
-        source.name:
-          type: TERMS
-          terms:
-          - HR Employees
-          - Corporate Active Directory
-          exclude: true
-        protected:
-          type: TERMS
-          terms:
-          - 'true'
-    - $ref: ../../shared/schemas/filter.yaml
+    description: The filters to be applied for each filtered field name. The key is the field name.
+    additionalProperties:
+      $ref: ./savedsearchfilter.yaml
+    example:
+      attributes.cloudAuthoritativeSource:
+        type: EXISTS
+        exclude: true
+      accessCount:
+        type: RANGE
+        range:
+          lower:
+            value: '3'
+      created:
+        type: RANGE
+        range:
+          lower:
+            value: '2019-12-01'
+            inclusive: true
+          upper:
+            value: '2020-01-01'
+      source.name:
+        type: TERMS
+        terms:
+        - HR Employees
+        - Corporate Active Directory
+        exclude: true
+      protected:
+        type: TERMS
+        terms:
+        - 'true'
 required:
 - indices
 - query

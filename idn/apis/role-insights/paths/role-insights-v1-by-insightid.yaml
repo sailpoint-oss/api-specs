@@ -29,11 +29,13 @@ get:
           schema:
             $ref: ../schemas/roleinsight.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      $ref: ../responses/400.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
+    '404':
+      description: Not Found - Returned if the role insight does not exist. The response has no body.
     '500':
       $ref: ../../shared/responses/500.yaml
   security:

@@ -1,5 +1,34 @@
 allOf:
-- $ref: ../../shared/schemas/basecommondto.yaml
+- type: object
+  title: Base Common Dto
+  required:
+    - name
+  properties:
+    id:
+      description: System-generated unique ID of the Object. Templates have no ID, so this is null for a template.
+      type: string
+      nullable: true
+      example: null
+      readOnly: true
+    name:
+      description: Name of the Object
+      type: string
+      example: aName
+      nullable: true
+    created:
+      description: Creation date of the Object. This is null for a template.
+      type: string
+      nullable: true
+      example: null
+      format: date-time
+      readOnly: true
+    modified:
+      description: Last modification date of the Object. This is null for a template.
+      type: string
+      nullable: true
+      example: null
+      format: date-time
+      readOnly: true
 - type: object
   description: This is the model for a Service Desk integration template, used to create and edit Service Desk Integrations.
   required:

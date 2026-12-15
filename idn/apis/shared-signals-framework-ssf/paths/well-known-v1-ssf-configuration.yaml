@@ -5,7 +5,9 @@ get:
   tags:
   - Shared Signals Framework (SSF)
   summary: Get SSF configuration
-  description: Returns the SSF transmitter discovery metadata (well-known configuration).
+  description: >-
+    Returns the SSF transmitter discovery metadata (well-known configuration). It needs no authentication. The path has
+    no version, as the SSF specification defines it.
   responses:
     '200':
       description: SSF transmitter configuration (issuer, jwks_uri, endpoints, authorization_schemes).

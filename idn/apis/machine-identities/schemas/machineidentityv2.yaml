@@ -16,8 +16,11 @@ allOf:
           region: APAC
       connectorAttributes:
         type: object
+        nullable: true
         additionalProperties: true
-        description: A map of attributes sourced from the connector during aggregation.
+        description: >-
+          A map of attributes sourced from the connector during aggregation. Null when connector attributes are not
+          returned separately from `attributes`, or when the machine identity was created manually.
         example:
           objectguid: abc-123
       manuallyEdited:
@@ -43,7 +46,10 @@ allOf:
         example: 6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa
       uuid:
         type: string
-        description: The UUID associated to the machine identity directly aggregated from a source.
+        nullable: true
+        description: >-
+          The UUID associated to the machine identity directly aggregated from a source. Null for machine identities
+          that were created manually.
         example: f5dd23fe-3414-42b7-bb1c-869400ad7a10
       nativeIdentity:
         type: string
@@ -51,15 +57,28 @@ allOf:
         example: abc:123:dddd
       datasetId:
         type: string
-        description: The dataset id associated to the source from which the identity was retrieved.
+        nullable: true
+        description: >-
+          The dataset id associated to the source from which the identity was retrieved. Null for machine identities
+          that were created manually.
         example: 8886e5e3-63d0-462f-a195-d98da885b8dc
       environment:
         type: string
-        description: The environment the machine identity belongs to.
+        nullable: true
+        description: The environment the machine identity belongs to. Null when the environment is not known.
         example: PRODUCTION
       existsOnSource:
         type: string
-        description: Indicates whether the machine identity still exists on the source.
+        nullable: true
+        readOnly: true
+        description: >-
+          Indicates whether the machine identity still exists on the source. Manually created machine identities
+          return `FALSE`.
+        enum:
+          - 'TRUE'
+          - 'FALSE'
+          - NOT_APPLICABLE
+          - null
         example: 'TRUE'
       status:
         type: string
@@ -106,22 +125,29 @@ allOf:
         example: SANCTIONED
       risk:
         type: object
+        nullable: true
         readOnly: true
-        description: Risk data for the machine identity; null when no risk data has landed yet.
+        description: >-
+          Risk data for the machine identity; null when no risk data has landed yet. A machine identity that is not
+          classified yet returns `severity` `UNKNOWN` with a null `score`.
         properties:
           score:
             type: number
             format: double
-            description: Normalised risk score 0.0-100.0.
+            nullable: true
+            description: Normalised risk score 0.0-100.0. Null when the machine identity is not classified yet.
             example: 72.5
           severity:
             type: string
-            description: Risk severity bucket.
+            nullable: true
+            description: Risk severity bucket. `UNKNOWN` when the machine identity is not classified yet.
             enum:
               - CRITICAL
               - HIGH
               - MEDIUM
               - LOW
+              - UNKNOWN
+              - null
             example: HIGH
       entroId:
         type: string
@@ -161,3 +187,78 @@ allOf:
           Entro suspicious session count. Null means not Entro-correlated and is not the same as 0.
           Read-only; written only by aggregation.
         example: 22
+      pendingLifecycleAction:
+        type: object
+        readOnly: true
+        description: >-
+          The lifecycle action (for example, a block of an AI agent) that is in progress for the machine identity.
+          All fields are null when no lifecycle action is in progress, or when the subtype does not support
+          lifecycle actions.
+        properties:
+          requestId:
+            type: string
+            nullable: true
+            description: ID of the lifecycle action request.
+            example: 8fc9a1e8-3f17-4a69-983f-bc9ca202f675
+          status:
+            type: string
+            nullable: true
+            description: Status of the lifecycle action request.
+            example: PROVISIONING
+          action:
+            type: string
+            nullable: true
+            description: The lifecycle action that is in progress.
+            example: BLOCK
+      isPluginInstalled:
+        type: boolean
+        default: false
+        readOnly: true
+        nullable: true
+        description: >-
+          Indicates whether the agent plugin is installed. Null when the value is not known. Read-only; written only by
+          aggregation.
+        example: true
+      kind:
+        type: string
+        readOnly: true
+        nullable: true
+        description: >-
+          The kind of endpoint agent. Set only for AI agents; null for other subtypes and when the source does not
+          report a known kind.
+        enum:
+          - installation
+          - process
+          - null
+        example: installation
+      installedAt:
+        type: string
+        readOnly: true
+        nullable: true
+        description: >-
+          Install time of an `installation` AI agent, in RFC 3339 format, as reported by the source. Null for other
+          agents and subtypes.
+        example: '2026-05-01T10:15:30Z'
+      startedAt:
+        type: string
+        readOnly: true
+        nullable: true
+        description: >-
+          Start time of a `process` AI agent, in RFC 3339 format, as reported by the source. Null for other agents and
+          subtypes.
+        example: '2026-05-01T10:15:30Z'
+      lastSeen:
+        type: string
+        format: date-time
+        readOnly: true
+        nullable: true
+        description: >-
+          Last time the AI agent was seen on the endpoint, in UTC. Set only for AI agents; null when the source does
+          not report it.
+        example: '2026-05-02T08:00:00Z'
+      privilegeLevel:
+        type: string
+        readOnly: true
+        nullable: true
+        description: Privilege level of the machine identity. Null when no privilege level is known.
+        example: HIGH

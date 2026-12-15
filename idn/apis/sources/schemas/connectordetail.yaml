@@ -171,3 +171,39 @@ properties:
       - RELEASED
     description: The connector status
     example: RELEASED
+  machineClassificationCriteria:
+    nullable: true
+    description: >-
+      Criteria from the connector that classify accounts of the source as machine accounts. This is a tree of
+      conditions (operation, attribute, value and children). This is null when the connector has no machine
+      classification criteria.
+    example:
+      operation: OR
+      ignoreCase: false
+      dataType: null
+      attribute: null
+      value: null
+      children:
+        - operation: EQUALS
+          ignoreCase: false
+          dataType: null
+          attribute: objectType
+          value: msDS-ManagedServiceAccount
+          children: null
+  featureDependentSchemaAttributes:
+    nullable: true
+    description: >-
+      Schema attributes that the connector adds when some features are enabled, as configured in the connector. This
+      is null when the connector has none.
+    example: '{"dynamicSchemaAttributes": [{"nativeObjectType": "User", "attributes": []}]}'
+  expressSetupConfig:
+    nullable: true
+    description: Express setup configuration of the connector. This is null when the connector has no express setup.
+    example: null
+  accountCorrelationConfig:
+    type: string
+    nullable: true
+    description: >-
+      Default account correlation configuration of the connector. This is null when the connector has no default
+      account correlation configuration.
+    example: null

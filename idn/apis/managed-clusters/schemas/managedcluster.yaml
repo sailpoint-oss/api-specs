@@ -56,7 +56,8 @@ properties:
     description: type of client for the ManagedCluster
     $ref: ./managedclienttype.yaml
   ccgVersion:
-    description: CCG version used by the ManagedCluster
+    description: CCG version used by the ManagedCluster. Null for a new cluster that has no clients yet.
+    nullable: true
     type: string
     example: v01
   pinnedConfig:
@@ -77,7 +78,8 @@ properties:
     default: false
     example: false
   status:
-    description: Cluster status
+    description: Cluster status. Null for a new cluster that has no clients yet.
+    nullable: true
     type: string
     enum:
       - CONFIGURING
@@ -85,6 +87,7 @@ properties:
       - NO_CLIENTS
       - NORMAL
       - WARNING
+      - null
     example: NORMAL
   publicKeyCertificate:
     nullable: true
@@ -104,7 +107,8 @@ properties:
   encryptionConfiguration:
     $ref: ./managedclusterencryptionconfig.yaml
   alertKey:
-    description: Key describing any immediate cluster alerts
+    description: Key describing any immediate cluster alerts. Null for a new cluster that has no clients yet.
+    nullable: true
     type: string
     example: LIMITED_RESOURCES
   clientIds:

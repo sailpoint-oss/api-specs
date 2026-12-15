@@ -32,14 +32,17 @@ properties:
         example: ''
       id:
         description: Unique identifier for the health report
+        nullable: true
         type: string
         example: 9fe8f1cc-2fd2-4675-a8cf-af4b43488ca2
       clusterId:
         description: Cluster ID the health report belongs to
+        nullable: true
         type: string
         example: c2a2139cbc754e42b4279a69ec5f58ec
       apiUser:
         description: API user ID sending the health data
+        nullable: true
         type: string
         example: 9fe8f1cc-2fd2-4675-a8cf-af4b43488ca2
       ccg_etag:
@@ -59,22 +62,27 @@ properties:
         example: 3018-master-2ce6ac16-20250717124641-3077-master-a101b5fe-20250722162527
       hostname:
         description: Hostname of the Managed Client
+        nullable: true
         type: string
         example: Testing1
       internal_ip:
         description: Internal IP address of the Managed Client
+        nullable: true
         type: string
         example: 172.18.54.5
       lastSeen:
         description: Epoch timestamp (in millis) when last seen
+        nullable: true
         type: string
         example: '1754465728720'
       sinceSeen:
         description: Seconds since last seen
+        nullable: true
         type: string
         example: '23195'
       sinceSeenMillis:
         description: Milliseconds since last seen
+        nullable: true
         type: string
         example: '23195'
       localDev:
@@ -96,9 +104,13 @@ properties:
         enum:
           - NORMAL
           - UNDEFINED
+          - NOT_CONFIGURED
+          - NO_CLIENTS
+          - CONFIGURING
           - WARNING
           - ERROR
           - FAILED
+          - BUSY
         example: NORMAL
       uuid:
         description: Optional UUID from the client
@@ -106,6 +118,7 @@ properties:
         type: string
       product:
         description: Product type (e.g., idn)
+        nullable: true
         type: string
         example: idn
       va_version:
@@ -114,39 +127,59 @@ properties:
         type: string
       platform_version:
         description: Version of the platform on which VA is running
+        nullable: true
         type: string
         example: '2'
       os_version:
         description: Operating system version
+        nullable: true
         type: string
         example: 4230.2.1
       os_type:
         description: Operating system type
+        nullable: true
         type: string
         example: flatcar
       hypervisor:
         description: Virtualization platform used
+        nullable: true
         type: string
         example: vmware
       consolidatedHealthIndicatorsStatus:
-        description: Consolidated health indicator status
+        description: Consolidated health indicator status. Null when the client has reported no health indicators.
+        nullable: true
         type: string
         enum:
           - NORMAL
+          - UNDEFINED
+          - NOT_CONFIGURED
+          - NO_CLIENTS
+          - CONFIGURING
           - WARNING
           - ERROR
+          - FAILED
+          - BUSY
+          - null
         example: ERROR
       lastNotifiedCcgVersion:
         description: The last CCG version for which notification was sent
-        type: string
-        example: '1068'
-      deployed_processes:
-        description: Information about deployed processes
         nullable: true
         type: string
+        example: '1068'
+      deployedProcesses:
+        description: Information about deployed processes. Null when the client has reported none.
+        nullable: true
+        type: array
+        items:
+          $ref: ./deployedprocess.yaml
       health_indicators:
-        description: Health indicators grouped by category
+        description: >-
+          Health indicators grouped by category. The categories are keys reported by the client (for example
+          `container`, `memory` or `cpu`). Null when the client has reported no health indicators.
+        nullable: true
         type: object
+        additionalProperties:
+          $ref: ./healthindicatorcategory.yaml
         properties:
           container:
             $ref: ./healthindicatorcategory.yaml
@@ -160,9 +193,13 @@ properties:
     enum:
       - NORMAL
       - UNDEFINED
+      - NOT_CONFIGURED
+      - NO_CLIENTS
+      - CONFIGURING
       - WARNING
       - ERROR
       - FAILED
+      - BUSY
     example: NORMAL
   type:
     description: Type of the Managed Client

@@ -27,8 +27,9 @@ get:
       enum:
       - csv
       - pdf
-    required: true
-    description: Output format of the requested report file
+      default: csv
+    required: false
+    description: Output format of the requested report file. The default is `csv`.
     example: csv
   - in: query
     name: name
@@ -49,7 +50,9 @@ get:
       kafka topic.  Event will be created if there is any result present by requested taskResultId.
   responses:
     '200':
-      description: Report file in selected format. CSV by default.
+      description: >-
+        Report file in selected format. CSV by default. Some reports are returned as a ZIP archive
+        (`application/zip`) that contains the file.
       content:
         application/csv:
           schema:
@@ -59,6 +62,13 @@ get:
           schema:
             type: string
             format: binary
+        application/zip:
+          schema:
+            type: string
+            format: binary
+            description: >-
+              A ZIP archive that contains the report file. The API returns this content type when the report file is
+              stored as a ZIP archive.
       headers:
         Content-disposition:
           description: The requested report's filename

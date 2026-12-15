@@ -32,6 +32,8 @@ get:
   x-sailpoint-userLevels:
   - ORG_ADMIN
 post:
+  x-sailpoint-lint-ignore:
+    path-create-operations-must-return-201: The endpoint returns 200 rather than 201; changing the status code would be a breaking API change.
   tags:
   - Connector Customizers
   operationId: createConnectorCustomizerV1
@@ -45,7 +47,7 @@ post:
         schema:
           $ref: ../schemas/connectorcustomizercreaterequest.yaml
   responses:
-    '201':
+    '200':
       description: Created connector customizer.
       content:
         application/json:

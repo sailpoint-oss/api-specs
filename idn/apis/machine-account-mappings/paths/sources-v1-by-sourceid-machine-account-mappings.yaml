@@ -91,10 +91,13 @@ put:
     required: true
   requestBody:
     required: true
+    description: The list of machine account attribute mappings for the source.
     content:
       application/json:
         schema:
-          $ref: ../schemas/attributemappings.yaml
+          type: array
+          items:
+            $ref: ../schemas/attributemappings.yaml
   responses:
     '200':
       description: Updated Machine Account Attributes for a Source.
@@ -156,10 +159,13 @@ post:
     required: true
   requestBody:
     required: true
+    description: The list of machine account attribute mappings for the source.
     content:
       application/json:
         schema:
-          $ref: ../schemas/attributemappings.yaml
+          type: array
+          items:
+            $ref: ../schemas/attributemappings.yaml
   responses:
     '200':
       description: Newly created Attribute Mapping Object
@@ -214,7 +220,7 @@ delete:
       default: true
     required: true
   responses:
-    '200':
+    '204':
       $ref: ../../shared/responses/204.yaml
     '400':
       $ref: ../../shared/responses/400.yaml

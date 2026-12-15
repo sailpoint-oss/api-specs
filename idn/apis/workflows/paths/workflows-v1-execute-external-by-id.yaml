@@ -52,7 +52,20 @@ post:
     '400':
       $ref: ../../shared/responses/400.yaml
     '401':
-      $ref: ../../shared/responses/401.yaml
+      description: >-
+        Unauthorized - Returned if there is no authorization header or the JWT token is expired (gateway error body),
+        or if the client ID of the token is not the OAuth client of the workflow's external trigger (standard error
+        body).
+      content:
+        application/json:
+          schema:
+            anyOf:
+              - type: object
+                properties:
+                  error:
+                    description: A message describing the error
+                    example: 'JWT validation failed: JWT is expired'
+              - $ref: ../../shared/schemas/errorresponsedto.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
     '429':

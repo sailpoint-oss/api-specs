@@ -75,6 +75,14 @@ properties:
     allOf:
       - $ref: ./templateteams.yaml
       - nullable: true
+  inboxTemplate:
+    type: object
+    nullable: true
+    additionalProperties: true
+    description: >-
+      The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox
+      version.
+    example: null
 required:
   - key
   - medium

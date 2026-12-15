@@ -81,6 +81,98 @@ properties:
     description: Flag to determine whether IAI Certification Recommendations are enabled for the current org
     default: true
     example: true
+  iaiEnableAccessRequestRecommendations:
+    type: boolean
+    default: false
+    description: Flag to determine whether IAI Access Request Recommendations are enabled for the current org.
+    example: true
+  segmentationEnabled:
+    type: boolean
+    default: false
+    description: Flag to determine whether segmentation is enabled for the current org.
+    example: false
+  segmentationScopes:
+    type: array
+    description: The object types that segmentation can apply to, and whether segmentation is enabled for each type.
+    items:
+      type: object
+      properties:
+        scopeType:
+          type: string
+          description: The object type that the segmentation scope applies to, for example `ROLE`, `ACCESS_PROFILE`, `IDENTITY` or `ENTITLEMENT`.
+          example: ROLE
+        enabled:
+          type: boolean
+          default: false
+          description: Flag to determine whether segmentation is enabled for this object type.
+          example: false
+    example:
+      - scopeType: ROLE
+        enabled: false
+      - scopeType: ACCESS_PROFILE
+        enabled: false
+      - scopeType: IDENTITY
+        enabled: false
+      - scopeType: ENTITLEMENT
+        enabled: false
+  harborPilotEnabled:
+    type: boolean
+    default: false
+    description: Flag to determine whether Harbor Pilot is enabled for the current org.
+    example: false
+  naturalLanguageSearchEnabled:
+    type: boolean
+    default: false
+    description: Flag to determine whether natural language search is enabled for the current org.
+    example: false
+  entitlementStickinessDisabled:
+    type: boolean
+    default: false
+    description: Flag to determine whether entitlement stickiness is disabled for the current org.
+    example: false
+  nonOrgAdminsCanManageIscEntitlements:
+    type: boolean
+    default: false
+    description: Flag to determine whether users who are not org admins can manage Identity Security Cloud entitlements.
+    example: false
+  machineAccountDiscoveryEnabled:
+    type: boolean
+    default: false
+    description: Flag to determine whether machine account discovery is enabled for the current org.
+    example: true
+  safActivated:
+    type: boolean
+    default: false
+    description: Flag to determine whether SAF is activated for the current org.
+    example: true
+  requestableAccessDefaultFilterConfig:
+    type: object
+    description: The default filter for the requestable access list in the access request user interface.
+    properties:
+      defaultAccessTypes:
+        type: array
+        description: The access types that the requestable access list shows by default. Known values are `ACCESS_PROFILE`, `APPLICATION`, `ENTITLEMENT` and `ROLE`.
+        items:
+          type: string
+        example:
+          - ACCESS_PROFILE
+          - APPLICATION
+          - ENTITLEMENT
+          - ROLE
+      filterBehavior:
+        type: string
+        description: Whether users can change the default filter, for example `CHANGEABLE`.
+        example: CHANGEABLE
+  revokeRequestRemovesDirectEntitlementAssignments:
+    type: boolean
+    default: false
+    description: Flag to determine whether a revoke access request also removes direct entitlement assignments.
+    example: false
+  certificationRevokeRemovesDirectEntitlementAssignments:
+    type: boolean
+    default: false
+    description: Flag to determine whether a certification revocation also removes direct entitlement assignments.
+    example: true
   aiAgentDeleteRequestEnabled:
     type: boolean
     description: Org opt-in flag that enables AI Agent delete-at-source lifecycle requests for the current org.

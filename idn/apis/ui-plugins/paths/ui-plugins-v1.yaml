@@ -77,7 +77,7 @@ post:
 
     - Slot registry rules (`slotId` must exist; per-slot `maxPlugins`; no duplicate slotIds)
 
-    - Alias uniqueness within the tenant (normalized lowercase)
+    - Alias format (lowercase letters, numbers, dashes; uppercase is rejected with 400) and uniqueness within the tenant
 
     - CSP / Permissions-Policy / iframe-allow / iframe-sandbox allowlists
 
@@ -129,14 +129,12 @@ post:
               requiredCapabilities: []
               restrictToUsers: []
           contentSecurityPolicies:
-            default-src:
-              - "'self'"
+            style-src:
+              - "'unsafe-inline'"
           permissionPolicy:
             camera:
               - "'self'"
-          iframeAllow:
-            camera:
-              - "'self'"
+          iframeAllow: {}
           iframeSandbox:
             - allow-modals
             - allow-popups

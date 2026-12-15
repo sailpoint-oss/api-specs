@@ -16,9 +16,15 @@ allOf:
       - tag2
       nullable: true
     privilegeLevel:
+      description: Privilege level of the entitlement. Read-only. It is null when no privilege level is set.
+      nullable: true
+      readOnly: true
       allOf:
       - $ref: ./entitlementprivilegelevel.yaml
-      - type: object
-        description: Privilege level of the entitlement
-        nullable: true
-        readOnly: true
+    jit:
+      type: boolean
+      default: false
+      description: >-
+        Indicates whether the entitlement is granted just in time (JIT). Omitted when this information is not
+        available.
+      example: false

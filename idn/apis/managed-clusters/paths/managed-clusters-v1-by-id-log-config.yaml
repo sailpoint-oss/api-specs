@@ -2,7 +2,9 @@ get:
   tags:
   - Managed Clusters
   summary: Get managed cluster log configuration
-  description: Get a managed cluster's log configuration.
+  description: >-
+    Get a managed cluster's log configuration. The API returns 204 when the cluster has no log configuration. If no
+    managed cluster with the given ID exists, the API returns 400 (not 404).
   operationId: getClientLogConfigurationV1
   parameters:
   - name: id
@@ -48,6 +50,7 @@ put:
   description: >-
     Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to
     1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240.
+    If no managed cluster with the given ID exists, the API returns 400 (not 404).
   operationId: putClientLogConfigurationV1
   parameters:
   - name: id
@@ -64,7 +67,7 @@ put:
     content:
       application/json:
         schema:
-          oneOf:
+          anyOf:
           - $ref: ../schemas/clientlogconfigurationdurationminutes.yaml
           - $ref: ../schemas/clientlogconfigurationexpiration.yaml
         examples:

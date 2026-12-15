@@ -15,9 +15,6 @@ get:
       Filtering is supported for the following fields and operators:
 
 
-      **description**: *sw*
-
-
       **disabled**: *eq*
 
 
@@ -57,10 +54,12 @@ get:
                 description: Pagination marker
               items:
                 type: array
+                nullable: true
+                description: The launchers. `null` when no launcher matches.
                 items:
                   $ref: ../schemas/launcher.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      $ref: ../responses/400.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':
@@ -98,7 +97,7 @@ post:
           schema:
             $ref: ../schemas/launcher.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      $ref: ../responses/400.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':

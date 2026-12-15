@@ -171,3 +171,150 @@ properties:
       - RELEASED
     description: The connector status
     example: RELEASED
+  licenses:
+    type: array
+    nullable: true
+    description: >-
+      License information for the connector. Each item maps a license key to the product flag name that the source
+      needs (for example `integrations`).
+    items:
+      type: object
+      additionalProperties:
+        type: string
+    example:
+      - integrations: SAAM_QC
+  privilegeCriteria:
+    type: array
+    nullable: true
+    description: >-
+      Recommended criteria that mark entitlements or roles of this connector as privileged. Null when the connector
+      defines none.
+    items:
+      type: object
+      properties:
+        type:
+          type: string
+          description: The kind of privilege criteria.
+          example: privilege_recommended
+        targetAction:
+          type: string
+          description: The privilege level to assign when the criteria match.
+          example: HIGH
+        version:
+          type: string
+          description: The version of the criteria definition.
+          example: '2025-08-06'
+        children:
+          type: array
+          description: The criteria conditions. Each condition names a target type, a property, an operator and values.
+          items:
+            type: object
+            additionalProperties: true
+          example:
+            - targetType: group
+              operator: EQUALS
+              property: sAMAccountName
+              values:
+                - value: Domain Admins
+                  description: Designated administrators of the domain.
+  machineClassificationCriteria:
+    type: object
+    nullable: true
+    additionalProperties: true
+    description: >-
+      Criteria (a tree of filter operations) used to classify accounts of this connector as machine accounts. Null when
+      the connector defines none.
+    example:
+      operation: OR
+      ignoreCase: false
+      dataType: null
+      attribute: null
+      value: null
+      children:
+        - operation: EQUALS
+          ignoreCase: false
+          dataType: null
+          attribute: objectType
+          value: msDS-GroupManagedServiceAccount
+          children: null
+  featureDependentSchemaAttributes:
+    type: string
+    nullable: true
+    description: >-
+      A JSON document, as a string, that lists schema attributes that are added when a connector feature is turned on.
+      Null when the connector defines none.
+    example: '{"dynamicSchemaAttributes":[{"nativeObjectType":"User","objectType":"account","items":[{"key":"managedServicesAccountAttributes","label":"Managed Services Account Attributes","type":"toggle","action":"merge"}]}]}'
+  accountCorrelationConfig:
+    type: string
+    nullable: true
+    description: The default account correlation configuration of the connector, as a JSON string. Null when the connector defines none.
+    example: '{"attributeAssignments":[{"complex":false,"filterString":null,"ignoreCase":false,"matchMode":null,"operation":"EQ","property":"email","sequence":1,"value":"email"}]}'
+  expressSetupConfig:
+    type: object
+    nullable: true
+    additionalProperties: true
+    description: The configuration of the express source setup form of the connector. Null when the connector has no express setup.
+    example:
+      type: section
+      sectionTitle: Connection Settings
+      sectionHelpMessage: Provide the required information to connect to the source.
+      defaultAuthenticationMethod: API token authentication
+      items:
+        - key: accesstoken
+          label: API Token
+          required: true
+          type: secret
+  datasets:
+    type: array
+    nullable: true
+    description: >-
+      The datasets from the sp-connect connector specification, when present. Always null for connectors that are not
+      sp-connect connectors.
+    items:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The dataset ID.
+          example: accounts
+        name:
+          type: string
+          description: The dataset name.
+          example: Accounts
+        type:
+          type: string
+          description: The dataset type.
+          example: account
+        displayAttribute:
+          type: string
+          description: The attribute used as the display name.
+          example: displayName
+        identityAttribute:
+          type: string
+          description: The attribute used as the unique identity.
+          example: id
+        groupAttribute:
+          type: string
+          description: The attribute that holds group membership.
+          example: groups
+        attributeReferences:
+          type: object
+          description: References from attributes of this dataset to other datasets, by attribute name.
+          additionalProperties: true
+          example:
+            manager: users
+        schema:
+          type: object
+          description: The JSON schema of the dataset.
+          additionalProperties: true
+          example:
+            type: object
+    example: null
+  resources:
+    type: array
+    nullable: true
+    description: The resources from the sp-connect connector specification, when present. Null for most connectors.
+    items:
+      type: object
+      additionalProperties: true
+    example: null

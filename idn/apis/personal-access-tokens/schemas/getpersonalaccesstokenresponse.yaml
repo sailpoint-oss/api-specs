@@ -7,7 +7,10 @@ properties:
     example: 86f1dc6fe8f54414950454cbb11278fa
   name:
     type: string
-    description: The name of the personal access token. Cannot be the same as other personal access tokens owned by a user.
+    nullable: true
+    description: >-
+      The name of the personal access token. Cannot be the same as other personal access tokens owned by a user. Null
+      for old tokens that were created without a name.
     example: NodeJS Integration
   scope:
     type: array
@@ -79,6 +82,16 @@ properties:
       **Behavior:** * When `true`: Indicates that the user acknowledged they were creating a token that will never
       expire. When `expirationDate` is `null`, the token will never expire. * When `false`: The token follows normal
       expiration rules based on the `expirationDate` field and `accessTokenValiditySeconds` setting.
+  integrationId:
+    type: string
+    nullable: true
+    description: ID of the vendor integration that the personal access token belongs to. Null when the token does not belong to a vendor integration.
+    example: null
+  sendNotifications:
+    type: boolean
+    default: false
+    description: Indicates whether notifications are sent about this personal access token, for example before it expires.
+    example: false
 required:
   - id
   - name

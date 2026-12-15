@@ -14,6 +14,27 @@ allOf:
         type: string
         example: Branch Manager Access
         description: Name of the role.
+      accessModelMetadata:
+        $ref: ./accessmodelmetadata.yaml
+      globalSegment:
+        type: boolean
+        default: false
+        description: Indicates whether the object is visible to all identities, regardless of segments.
+        example: true
+      owners:
+        $ref: ./owners.yaml
+      dimensionCount:
+        type: integer
+        format: int32
+        description: Number of dimensions in the role.
+        example: 0
+      privilegeLevel:
+        $ref: ./privilegelevel.yaml
+      requireEndDate:
+        type: boolean
+        default: false
+        description: Indicates whether a request for the role must have an end date.
+        example: false
       accessProfiles:
         type: array
         description: Access profiles included with the role.

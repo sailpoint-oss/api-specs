@@ -15,8 +15,16 @@ properties:
     example: '2007-03-01T13:00:00.000Z'
   deletedDate:
     type: string
-    description: the date when the identity was deleted
+    description: the date when the identity was deleted. Null when the identity is not deleted.
     example: '2007-03-01T13:00:00.000Z'
+    nullable: true
+  latestEventSnapshotDate:
+    type: string
+    description: >-
+      The date of the latest event of the identity. Null when the identity has no events, or when this
+      date is not enabled for the tenant.
+    example: '2007-03-01T13:00:00.000Z'
+    nullable: true
   accessItemCount:
     type: object
     description: A map containing the count of each access item

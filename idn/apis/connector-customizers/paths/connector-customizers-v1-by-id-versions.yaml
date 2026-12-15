@@ -23,6 +23,16 @@ post:
     description: The id of the connector customizer.
     example: b07dc46a-1498-4de8-bfbb-259a68e70c8a
     x-sailpoint-resource-operation-id: listConnectorCustomizersV1
+  requestBody:
+    required: true
+    description: >-
+      A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector
+      runtime.
+    content:
+      application/zip:
+        schema:
+          type: string
+          format: binary
   responses:
     '200':
       description: The created connector customizer version object.

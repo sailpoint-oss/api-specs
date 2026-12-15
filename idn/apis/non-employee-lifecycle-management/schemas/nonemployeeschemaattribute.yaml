@@ -11,11 +11,13 @@ properties:
     example: true
     default: false
   modified:
+    nullable: true
     type: string
     format: date-time
     description: When the schema attribute was last modified.
     example: '2019-08-23T18:52:59.162Z'
   created:
+    nullable: true
     type: string
     format: date-time
     description: When the schema attribute was created.
@@ -31,10 +33,12 @@ properties:
     description: The technical name of the attribute. Must be unique per source.
     example: account.name
   helpText:
+    nullable: true
     type: string
     description: help text displayed by UI.
     example: The unique identifier for the account
   placeholder:
+    nullable: true
     type: string
     description: Hint text that fills UI box.
     example: Enter a unique user name for this account.

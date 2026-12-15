@@ -43,7 +43,9 @@ get:
   - $ref: ../parameters/intelligence-is-nhi.yaml
   responses:
     '200':
-      description: Human path returns an accounts slice object. NHI path (`isNHI=true`) returns a bare array.
+      description: >-
+        Returns a bare array of accounts. The human path returns List Accounts wire objects. The NHI path
+        (`isNHI=true`) returns machine account wire objects.
       headers:
         X-Total-Count:
           description: Total number of accounts for this identity; present only when `count=true` was sent (including `0` on empty pages).
@@ -53,8 +55,11 @@ get:
       content:
         application/json:
           schema:
-            oneOf:
-            - $ref: ../schemas/intelaccountsslice.yaml
+            anyOf:
+            - type: array
+              description: Human account page (default path).
+              items:
+                $ref: ../schemas/intelaccessaccountwire.yaml
             - type: array
               description: NHI machine account page when `isNHI=true`.
               items:
@@ -63,22 +68,20 @@ get:
             Human accounts:
               summary: Default path. `isNHI` omitted or `false`.
               value:
-                items:
-                - id: 2c91808874ff91550175097daaec161c
-                  name: example.user
-                  source:
-                    id: 60de165099e649cb828553a5e8510fc4
-                    name: Example Directory
-                  disabled: false
-                  locked: false
-                  authoritative: false
-                  systemAccount: false
-                  isMachine: false
-                  manuallyCorrelated: false
-                  nativeIdentity: CN=example.user,OU=users
-                  created: '2026-01-01T00:00:00Z'
-                  modified: '2026-05-01T00:00:00Z'
-                totalCount: 2
+              - id: 2c91808874ff91550175097daaec161c
+                name: example.user
+                source:
+                  id: 60de165099e649cb828553a5e8510fc4
+                  name: Example Directory
+                disabled: false
+                locked: false
+                authoritative: false
+                systemAccount: false
+                isMachine: false
+                manuallyCorrelated: false
+                nativeIdentity: CN=example.user,OU=users
+                created: '2026-01-01T00:00:00Z'
+                modified: '2026-05-01T00:00:00Z'
             NHI accounts:
               summary: '`isNHI=true`.'
               value:

@@ -41,7 +41,7 @@ get:
       **createdById**: *eq, sw, co*
 
 
-      **createdByName**: *eq, sw, co*
+      **createdBy**: *eq, sw, co*
 
 
       **description**: *sw, co*
@@ -76,7 +76,7 @@ get:
 
       **identityAttribute**: *co*
     example: >-
-      (createdByName co "int") and (createdById sw "2c9180907") and (type eq "COMMON") and ((name co "entt") or (saved
+      (createdBy co "int") and (createdById sw "2c9180907") and (type eq "COMMON") and ((name co "entt") or (saved
       eq true))
     required: false
     style: form
@@ -104,7 +104,7 @@ get:
             items:
               $ref: ../schemas/roleminingpotentialrolesummary.yaml
     '400':
-      $ref: ../../shared/responses/400.yaml
+      $ref: ../responses/400.yaml
     '401':
       $ref: ../../shared/responses/401.yaml
     '403':

@@ -61,3 +61,11 @@ properties:
     $ref: ./templateslack.yaml
   teamsTemplate:
     $ref: ./templateteams.yaml
+  inboxTemplate:
+    type: object
+    nullable: true
+    additionalProperties: true
+    description: >-
+      The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox
+      version.
+    example: null

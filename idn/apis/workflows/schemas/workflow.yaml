@@ -27,6 +27,27 @@ allOf:
         example: '2023-12-05T15:18:27.699132301Z'
       modifiedBy:
         $ref: ./workflowmodifiedby.yaml
+      dailyExecutionCount:
+        type: integer
+        format: int64
+        description: >-
+          The number of times this workflow has been executed today. Only returned by the list endpoint, unless
+          `includeExecCount` is `false`.
+        example: 12
+      dailyExecutionCountWarningThreshold:
+        type: integer
+        format: int64
+        description: >-
+          The daily execution count at which a runaway-workflow warning is raised. Only returned by the list endpoint,
+          unless `includeExecCount` is `false`.
+        example: 5000
+      dailyExecutionCountLimitThreshold:
+        type: integer
+        format: int64
+        description: >-
+          The daily execution count at which the workflow is stopped. Only returned by the list endpoint, unless
+          `includeExecCount` is `false`.
+        example: 10000
       creator:
         type: object
         description: Workflow creator's identity.

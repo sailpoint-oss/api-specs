@@ -1,6 +1,14 @@
 allOf:
   - type: object
     properties:
+      sourceId:
+        type: string
+        nullable: true
+        readOnly: true
+        description: >-
+          ID of the source the config belongs to. Null when no config is saved for the source yet and the API returns
+          the default config.
+        example: 2c9180835d191a86015d28455b4a2329
       enabled:
         type: boolean
         default: false
@@ -14,12 +22,16 @@ allOf:
           - CRITERIA
         example: SOURCE
       criteria:
+        description: >-
+          The classification criteria. Null when no criteria are saved and the connector does not suggest default
+          criteria.
         $ref: ./machineclassificationcriterialevel1.yaml
       created:
         type: string
         format: date-time
         example: '2017-07-11T18:45:37.098Z'
-        description: Date the config was created
+        description: Date the config was created. Null when no config is saved for the source yet.
+        nullable: true
       modified:
         type: string
         format: date-time

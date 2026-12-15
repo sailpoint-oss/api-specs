@@ -8,4 +8,26 @@ properties:
     example: true
     description: Specifies if an account deletion request requires approval.
   approvalConfig:
-    $ref: ./approvalconfig.yaml
+    type: object
+    nullable: true
+    description: Approval settings for account deletion requests. This is null when no approval settings are stored.
+    properties:
+      approvers:
+        type: string
+        nullable: true
+        description: >-
+          Comma-separated list of the approvers of an account deletion request, in order. Values can be `manager`,
+          `sourceOwner`, `accountOwner` and `workgroup:{workgroupId}`.
+        example: manager,sourceOwner
+      comments:
+        type: string
+        nullable: true
+        enum:
+          - ALL
+          - APPROVAL
+          - REJECTION
+          - 'OFF'
+        description: >-
+          Specifies when a comment is required: for all decisions (ALL), only to approve (APPROVAL), only to reject
+          (REJECTION), or never (OFF).
+        example: 'OFF'

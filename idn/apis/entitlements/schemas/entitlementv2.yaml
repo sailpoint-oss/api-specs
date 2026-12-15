@@ -11,7 +11,8 @@ properties:
     example: Account Payable
   attribute:
     type: string
-    description: The entitlement attribute name
+    nullable: true
+    description: The entitlement attribute name. It can be null for entitlements that have no attribute name.
     example: memberOf
   value:
     type: string
@@ -30,10 +31,10 @@ properties:
       payable-related tasks.
     nullable: true
   privilegeLevel:
+    description: Privilege level of the entitlement. It is null when no privilege level is set.
+    nullable: true
     allOf:
     - $ref: ./entitlementprivilegelevel.yaml
-    - description: Privilege level of the entitlement
-      nullable: true
   tags:
     type: array
     description: List of tags assigned to the entitlement

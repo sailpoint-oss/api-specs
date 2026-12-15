@@ -65,6 +65,7 @@ get:
                   example: Michael Michaels
                 email:
                   type: string
+                  nullable: true
                   description: Workgroup member identity email.
                   example: michael.michaels@sailpoint.com
     '400':
@@ -73,6 +74,8 @@ get:
       $ref: ../../shared/responses/401.yaml
     '403':
       $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
     '429':
       $ref: ../../shared/responses/429.yaml
     '500':

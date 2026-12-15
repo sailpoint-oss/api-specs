@@ -27,8 +27,12 @@ get:
               properties:
                 key:
                   type: string
+                  description: The name of the context key.
+                  example: IAS
                 value:
                   type: string
+                  description: The value of the context key.
+                  example: International Accounting Standards
           example:
           - key: IAS
             value: International Accounting Standards
@@ -70,7 +74,10 @@ patch:
     content:
       application/json-patch+json:
         schema:
-          $ref: ../../shared/schemas/jsonpatchoperation.yaml
+          type: array
+          description: A list of JSON Patch operations. The body must be an array, also for a single operation.
+          items:
+            $ref: ../../shared/schemas/jsonpatchoperation.yaml
         examples:
           Multiple operations in one call:
             description: This example shows how multiple context keys may be updated with a single patch call.

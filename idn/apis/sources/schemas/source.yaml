@@ -97,12 +97,12 @@ properties:
         description: Rule's human-readable display name.
         example: Example Rule
   managerCorrelationMapping:
-    allOf:
+    description: |
+      Filter object used during manager correlation to match incoming manager values to an existing manager's
+      account/identity. This is null when the source has no manager correlation mapping.
+    nullable: true
+    oneOf:
       - $ref: ./managercorrelationmapping.yaml
-      - nullable: true
-        description: |
-          Filter object used during manager correlation to match incoming manager values to an existing manager's
-          account/identity.
   managerCorrelationRule:
     description: Reference to the ManagerCorrelationRule. Only use this rule when a simple filter isn't sufficient.
     type: object
@@ -160,6 +160,16 @@ properties:
           type: string
           description: Schema's human-readable display name.
           example: MySchema
+        configuration:
+          type: object
+          readOnly: true
+          additionalProperties: true
+          description: >-
+            Extra configuration of the schema, for example the group member attribute of a group schema or the
+            dataset and resource of a resource schema. This is an empty object when the schema has no extra
+            configuration.
+          example:
+            groupMemberAttribute: member
     description: List of references to schema objects.
     example:
       - type: CONNECTOR_SCHEMA
@@ -314,6 +324,39 @@ properties:
     default: null
     description: Source category (e.g. null, CredentialProvider).
     example: CredentialProvider
+  accountsFile:
+    description: >-
+      The last accounts file that was uploaded to the source for a delimited file aggregation. This is null when no
+      accounts file was uploaded.
+    readOnly: true
+    nullable: true
+    oneOf:
+      - $ref: ./aggregationfile.yaml
+  entitlementFiles:
+    type: object
+    readOnly: true
+    nullable: true
+    description: >-
+      The last entitlements files that were uploaded to the source for a delimited file aggregation, by entitlement
+      type (schema object type). This is null when no entitlements file was uploaded.
+    additionalProperties:
+      $ref: ./aggregationfile.yaml
+    example:
+      group:
+        name: demo_source_entitlements.csv
+        key: gov-entitlement//aggregations/stg03-useast1/acme/6d65b3050e434e2496d9c01b72c91de1-entitlement-feed.csv
+        uploadTime: '2026-08-14T15:21:23.966313491Z'
+        expiry: '2026-08-22T00:00Z'
+        expired: true
+        bucket: null
+  meta:
+    description: >-
+      Information about how the response was built: warnings for optional data that was not available, and fields that
+      were skipped or left out. This is null when there is nothing to report.
+    readOnly: true
+    nullable: true
+    oneOf:
+      - $ref: ./sourcemeta.yaml
 required:
   - name
   - owner

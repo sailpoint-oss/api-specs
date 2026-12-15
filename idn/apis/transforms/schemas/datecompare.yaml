@@ -10,13 +10,17 @@ properties:
   firstDate:
     description: This is the first date to consider (The date that would be on the left hand side of the comparison operation).
     oneOf:
-      - $ref: ./accountattribute.yaml
-      - $ref: ./dateformat.yaml
+      - type: string
+        description: The literal `now` (the current date and time) or an ISO8601 date string.
+        example: now
+      - $ref: ./nestedtransform.yaml
   secondDate:
     description: This is the second date to consider (The date that would be on the right hand side of the comparison operation).
     oneOf:
-      - $ref: ./accountattribute.yaml
-      - $ref: ./dateformat.yaml
+      - type: string
+        description: The literal `now` (the current date and time) or an ISO8601 date string.
+        example: now
+      - $ref: ./nestedtransform.yaml
   operator:
     type: string
     description: |

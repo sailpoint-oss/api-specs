@@ -119,6 +119,14 @@ properties:
       governance group (GOVERNANCE_GROUP).
     items:
       $ref: ../../shared/schemas/additionalownerref.yaml
+  privilegeLevel:
+    description: >-
+      Effective privilege level of the access profile, calculated from the entitlements it contains. Read-only. It is
+      null when the privilege level has not been calculated.
+    nullable: true
+    readOnly: true
+    allOf:
+    - $ref: ./accessprofileprivilegelevel.yaml
 required:
 - owner
 - name
