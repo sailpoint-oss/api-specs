@@ -82896,7 +82896,8 @@
           "UPDATE_IDENTITY",
           "EDIT_GROUP",
           "UNLOCK",
-          "CHANGE_PASSWORD"
+          "CHANGE_PASSWORD",
+          "CREATE_MACHINE_ACCOUNT"
         ],
         "example": "CREATE",
         "description": "The type of provisioning policy usage. \nIn IdentityNow, a source can support various provisioning operations. For example, when a joiner is added to a source, this may trigger both CREATE and UPDATE provisioning operations.  Each usage type is considered a provisioning policy.  A source can have any number of these provisioning policies defined. \nThese are the common usage types: \nCREATE - This usage type relates to 'Create Account Profile', the provisioning template for the account to be created. For example, this would be used for a joiner on a source.  \nUPDATE - This usage type relates to 'Update Account Profile', the provisioning template for the 'Update' connector operations. For example, this would be used for an attribute sync on a source.\nENABLE - This usage type relates to 'Enable Account Profile', the provisioning template for the account to be enabled. For example, this could be used for a joiner on a source once the joiner's account is created. \nDISABLE - This usage type relates to 'Disable Account Profile', the provisioning template for the account to be disabled. For example, this could be used when a leaver is removed temporarily from a source.\nYou can use these usage types for all your provisioning policy needs. "
@@ -82912,7 +82913,8 @@
           },
           "transform": {
             "type": "object",
-            "description": "The transform to apply to the field",
+            "nullable": true,
+            "description": "The transform to apply to the field. This is null when the field has no transform.",
             "example": {
               "type": "rule",
               "attributes": {
@@ -82940,7 +82942,8 @@
           },
           "type": {
             "type": "string",
-            "description": "The type of the attribute.\n\nstring: For text-based data.\n\nint: For whole numbers.\n\nlong: For larger whole numbers.\n\ndate: For date and time values.\n\nboolean: For true/false values.\n\nsecret: For sensitive data like passwords, which will be masked and encrypted.\n",
+            "nullable": true,
+            "description": "The type of the attribute. This is null when no type is set.\n\nstring: For text-based data.\n\nint: For whole numbers.\n\nlong: For larger whole numbers.\n\ndate: For date and time values.\n\nboolean: For true/false values.\n\nsecret: For sensitive data like passwords, which will be masked and encrypted.\n",
             "enum": [
               "string",
               "int",
@@ -82974,7 +82977,8 @@
           },
           "description": {
             "type": "string",
-            "description": "the description of the provisioning policy",
+            "nullable": true,
+            "description": "the description of the provisioning policy. This is null when the policy has no description.",
             "example": "this provisioning policy creates access based on an identity going inactive"
           },
           "usageType": {

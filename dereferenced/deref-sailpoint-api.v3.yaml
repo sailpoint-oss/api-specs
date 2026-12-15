@@ -28223,6 +28223,7 @@ components:
         - EDIT_GROUP
         - UNLOCK
         - CHANGE_PASSWORD
+        - CREATE_MACHINE_ACCOUNT
       example: CREATE
       description: |-
         The type of provisioning policy usage. 
@@ -28243,7 +28244,8 @@ components:
           example: userName
         transform:
           type: object
-          description: The transform to apply to the field
+          nullable: true
+          description: The transform to apply to the field. This is null when the field has no transform.
           example:
             type: rule
             attributes:
@@ -28265,8 +28267,9 @@ components:
           example: false
         type:
           type: string
+          nullable: true
           description: |
-            The type of the attribute.
+            The type of the attribute. This is null when no type is set.
 
             string: For text-based data.
 
@@ -28305,7 +28308,8 @@ components:
           example: example provisioning policy for inactive identities
         description:
           type: string
-          description: the description of the provisioning policy
+          nullable: true
+          description: the description of the provisioning policy. This is null when the policy has no description.
           example: this provisioning policy creates access based on an identity going inactive
         usageType:
           $ref: '#/components/schemas/usagetype'
