@@ -40,10 +40,7 @@ post:
   - Connector Rule Management
   operationId: createConnectorRuleV1
   summary: Create connector rule
-  description: |-
-    Create a connector rule from the available types.
-
-    **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+  description: Create a connector rule from the available types.
   requestBody:
     required: true
     description: Connector rule to create.
@@ -73,3 +70,8 @@ post:
     - idn:rule-management-connector:manage
   x-sailpoint-userLevels:
   - ORG_ADMIN
+  x-sailpoint-rate-limit:
+    limit: 10
+    intervalSeconds: 1200
+    type: tenant
+    description: This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.

@@ -40,15 +40,17 @@ get:
       - idn:rule-management-connector:manage
   x-sailpoint-userLevels:
     - ORG_ADMIN
+  x-sailpoint-rate-limit:
+    limit: 100
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 100 requests per 10 seconds for each client ID.
 put:
   tags:
   - Connector Rule Management
   summary: Update connector rule
   description: >-
     Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
-
-
-    **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
   operationId: putConnectorRule
   parameters:
   - name: id
@@ -91,14 +93,16 @@ put:
       - idn:rule-management-connector:manage
   x-sailpoint-userLevels:
     - ORG_ADMIN
+  x-sailpoint-rate-limit:
+    limit: 15
+    intervalSeconds: 600
+    type: tenant
+    description: This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.
 delete:
   tags:
   - Connector Rule Management
   summary: Delete connector rule
-  description: |-
-    Delete the connector rule for the given ID.
-
-    **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+  description: Delete the connector rule for the given ID.
   operationId: deleteConnectorRule
   parameters:
   - name: id
@@ -131,3 +135,8 @@ delete:
       - idn:rule-management-connector:manage
   x-sailpoint-userLevels:
     - ORG_ADMIN
+  x-sailpoint-rate-limit:
+    limit: 10
+    intervalSeconds: 1200
+    type: tenant
+    description: This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.

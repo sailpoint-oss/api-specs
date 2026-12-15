@@ -41,3 +41,8 @@ post:
   security:
     - userAuth:
         - idn:campaign:manage
+  x-sailpoint-rate-limit:
+    limit: 1000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.

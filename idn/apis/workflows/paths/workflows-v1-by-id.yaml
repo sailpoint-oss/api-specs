@@ -38,6 +38,11 @@ get:
       $ref: ../../shared/responses/429.yaml
     '500':
       $ref: ../../shared/responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 10
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 10 requests per 10 seconds for each client ID.
 put:
   operationId: putWorkflowV1
   tags:
@@ -92,6 +97,11 @@ put:
       $ref: ../../shared/responses/429.yaml
     '500':
       $ref: ../../shared/responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 2000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 2000 requests per 10 seconds for each client ID.
 patch:
   operationId: patchWorkflowV1
   tags:
@@ -190,6 +200,11 @@ patch:
       $ref: ../../shared/responses/429.yaml
     '500':
       $ref: ../../shared/responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 2000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 2000 requests per 10 seconds for each client ID.
 delete:
   operationId: deleteWorkflowV1
   tags:
@@ -225,3 +240,8 @@ delete:
       $ref: ../../shared/responses/429.yaml
     '500':
       $ref: ../../shared/responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 2000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 2000 requests per 10 seconds for each client ID.

@@ -109,3 +109,8 @@ get:
     - userAuth:
         - sp:forms:read
         - sp:forms:manage
+  x-sailpoint-rate-limit:
+    limit: 200
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.

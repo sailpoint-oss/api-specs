@@ -72,3 +72,8 @@ get:
         - idn:role-unchecked:manage
         - idn:role-checked:manage
         - idn:role-checked:read
+  x-sailpoint-rate-limit:
+    limit: 100
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 100 requests per 10 seconds for each client ID.

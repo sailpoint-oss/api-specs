@@ -35,6 +35,11 @@ get:
       $ref: ../../v3/responses/429.yaml
     '500':
       $ref: ../../v3/responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 200
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
 patch:
   operationId: patchAuthUser
   tags:

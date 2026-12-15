@@ -51,3 +51,8 @@ post:
       $ref: ../responses/429.yaml
     '500':
       $ref: ../responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 3
+    intervalSeconds: 86400
+    type: url
+    description: This endpoint has a rate limit of 3 requests per day for each client ID and resource URL.

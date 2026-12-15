@@ -19,9 +19,6 @@ post:
   description: >-
     This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket.
     This also sends ETS and Audit events.
-
-
-    **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
   requestBody:
     required: true
     content:
@@ -50,3 +47,8 @@ post:
       $ref: '../../v3/responses/429.yaml'
     '500':
       $ref: '../../v3/responses/500.yaml'
+  x-sailpoint-rate-limit:
+    limit: 20
+    intervalSeconds: 600
+    type: tenant
+    description: This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.

@@ -10,10 +10,7 @@ post:
   tags:
   - Connector Customizers
   summary: Creates a connector customizer version
-  description: |-
-    Creates a new version for the customizer.
-
-    **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+  description: Creates a new version for the customizer.
   parameters:
   - in: path
     name: id
@@ -52,3 +49,8 @@ post:
       $ref: ../../shared/responses/429.yaml
     '500':
       $ref: ../../shared/responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 5
+    intervalSeconds: 1200
+    type: tenant
+    description: This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.

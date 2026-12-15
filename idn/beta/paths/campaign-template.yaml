@@ -47,6 +47,11 @@ get:
       $ref: '../../v3/responses/429.yaml'
     '500':
       $ref: '../../v3/responses/500.yaml'
+  x-sailpoint-rate-limit:
+    limit: 1000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
 patch:
   operationId: patchCampaignTemplate
   tags:
@@ -120,6 +125,11 @@ patch:
       $ref: '../../v3/responses/429.yaml'
     '500':
       $ref: '../../v3/responses/500.yaml'
+  x-sailpoint-rate-limit:
+    limit: 1000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
 delete:
   operationId: deleteCampaignTemplate
   tags:
@@ -157,3 +167,8 @@ delete:
       $ref: '../../v3/responses/429.yaml'
     '500':
       $ref: '../../v3/responses/500.yaml'
+  x-sailpoint-rate-limit:
+    limit: 1000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.

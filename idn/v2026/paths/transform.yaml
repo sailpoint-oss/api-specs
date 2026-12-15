@@ -43,16 +43,18 @@ get:
         - idn:transform:manage
   x-sailpoint-userLevels:
     - ORG_ADMIN
+  x-sailpoint-rate-limit:
+    limit: 100
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 100 requests per 10 seconds for each client ID.
 put:
   x-sailpoint-lint-ignore:
     path-operation-check: Pre-existing operation definition; this PR only adds rate-limit documentation.
   tags:
     - Transforms
   summary: Update a transform
-  description: |-
-    Replaces the transform specified by the given ID with the transform provided in the request body. Only the "attributes" field is mutable. Attempting to change other properties (ex. "name" and "type") will result in an error.
-
-    **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
+  description: Replaces the transform specified by the given ID with the transform provided in the request body. Only the "attributes" field is mutable. Attempting to change other properties (ex. "name" and "type") will result in an error.
   operationId: updateTransform
   parameters:
     - name: id
@@ -111,6 +113,11 @@ put:
         - idn:transform:manage
   x-sailpoint-userLevels:
     - ORG_ADMIN
+  x-sailpoint-rate-limit:
+    limit: 5
+    intervalSeconds: 300
+    type: tenant
+    description: This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.
 delete:
   tags:
     - Transforms
@@ -150,3 +157,8 @@ delete:
         - idn:transform:manage
   x-sailpoint-userLevels:
     - ORG_ADMIN
+  x-sailpoint-rate-limit:
+    limit: 100
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 100 requests per 10 seconds for each client ID.

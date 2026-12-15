@@ -48,6 +48,11 @@ get:
       $ref: ../responses/429.yaml
     '500':
       $ref: ../responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 500
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
 patch:
   operationId: updateMachineAccount
   tags:
@@ -157,3 +162,8 @@ patch:
       $ref: ../responses/429.yaml
     '500':
       $ref: ../responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 500
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.

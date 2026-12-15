@@ -39,6 +39,11 @@ get:
       $ref: ../../shared/responses/429.yaml
     '500':
       $ref: ../../shared/responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 1000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
 put:
   operationId: setBrandingItemV1
   tags:
@@ -86,6 +91,11 @@ put:
       $ref: ../../shared/responses/429.yaml
     '500':
       $ref: ../../shared/responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 1000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
 delete:
   operationId: deleteBrandingV1
   tags:
@@ -123,3 +133,8 @@ delete:
       $ref: ../../shared/responses/429.yaml
     '500':
       $ref: ../../shared/responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 1000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.

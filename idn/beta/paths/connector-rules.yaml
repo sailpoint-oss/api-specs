@@ -45,9 +45,6 @@ post:
 
     A token with ORG_ADMIN authority is required to call this API.
 
-
-    **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
-
   requestBody:
     required: true
     description: The connector rule to create
@@ -74,3 +71,8 @@ post:
       $ref: '../../v3/responses/500.yaml'
   security:
     - userAuth: [idn:rule-management-connector:manage]
+  x-sailpoint-rate-limit:
+    limit: 10
+    intervalSeconds: 1200
+    type: tenant
+    description: This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.

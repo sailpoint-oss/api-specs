@@ -41,6 +41,11 @@ get:
       $ref: ../responses/429.yaml
     '500':
       $ref: ../responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 10000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
 
 patch:
   summary: Update access model metadata attribute
@@ -94,6 +99,11 @@ patch:
       $ref: ../responses/429.yaml
     '500':
       $ref: ../responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 10000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
 
 delete:
   summary: Delete access model metadata attribute
@@ -139,3 +149,8 @@ delete:
       $ref: ../responses/429.yaml
     '500':
       $ref: ../responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 10000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.

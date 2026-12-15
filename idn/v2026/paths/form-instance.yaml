@@ -145,6 +145,11 @@ get:
                 x-go-name: TrackingID
   security:
   - userAuth: []
+  x-sailpoint-rate-limit:
+    limit: 50
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 50 requests per 10 seconds for each client ID.
 patch:
   x-sailpoint-userLevels:
     - USER
@@ -332,3 +337,8 @@ patch:
   security:
   - userAuth: []
   x-codegen-request-body-name: Body
+  x-sailpoint-rate-limit:
+    limit: 50
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 50 requests per 10 seconds for each client ID.

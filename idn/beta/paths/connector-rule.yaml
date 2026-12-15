@@ -42,6 +42,11 @@ get:
       $ref: '../../v3/responses/500.yaml'
   security:
     - userAuth: [idn:rule-management-connector:read, idn:rule-management-connector:manage]
+  x-sailpoint-rate-limit:
+    limit: 100
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 100 requests per 10 seconds for each client ID.
 
 put:
   x-sailpoint-lint-ignore:
@@ -55,9 +60,6 @@ put:
     Note that the fields 'id', 'name', and 'type' are immutable.
 
     A token with ORG_ADMIN authority is required to call this API.
-
-
-    **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
 
   operationId: updateConnectorRule
   parameters:
@@ -99,6 +101,11 @@ put:
       $ref: '../../v3/responses/500.yaml'
   security:
     - userAuth: [idn:rule-management-connector:manage]
+  x-sailpoint-rate-limit:
+    limit: 15
+    intervalSeconds: 600
+    type: tenant
+    description: This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.
 
 delete:
   x-sailpoint-lint-ignore:
@@ -110,9 +117,6 @@ delete:
     Deletes the connector rule specified by the given ID.
 
     A token with ORG_ADMIN authority is required to call this API.
-
-
-    **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
   operationId: deleteConnectorRule
   parameters:
@@ -143,4 +147,9 @@ delete:
       $ref: '../../v3/responses/500.yaml'
   security:
     - userAuth: [idn:rule-management-connector:manage]
+  x-sailpoint-rate-limit:
+    limit: 10
+    intervalSeconds: 1200
+    type: tenant
+    description: This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.
 

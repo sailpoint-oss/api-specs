@@ -89,9 +89,6 @@ post:
     
     
     Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
-
-
-    **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
   requestBody:
     description: |
       The body will consist of "data" which should contain the json file and name wish should be the name you want to assign to the uploaded file"
@@ -214,3 +211,8 @@ post:
       $ref: '../../responses/429.yaml'
     '500':
       $ref: '../../responses/500.yaml'
+  x-sailpoint-rate-limit:
+    limit: 10
+    intervalSeconds: 1200
+    type: tenant
+    description: This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.

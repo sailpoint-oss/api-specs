@@ -41,3 +41,8 @@ post:
   - applicationAuth: []
   x-sailpoint-userLevels:
   - ORG_ADMIN
+  x-sailpoint-rate-limit:
+    limit: 1000
+    intervalSeconds: 20
+    type: client
+    description: This endpoint has a rate limit of 1000 requests per 20 seconds for each client ID.

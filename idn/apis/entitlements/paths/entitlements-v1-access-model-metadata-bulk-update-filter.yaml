@@ -57,3 +57,8 @@ post:
   - ORG_ADMIN
   - SOURCE_ADMIN
   - SOURCE_SUBADMIN
+  x-sailpoint-rate-limit:
+    limit: 10000
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
