@@ -6242,6 +6242,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
     patch:
       operationId: patchAuthUser
       tags:
@@ -6331,6 +6336,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     post:
       operationId: createBrandingItem
       tags:
@@ -6367,6 +6377,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /brandings/{name}:
     get:
       operationId: getBranding
@@ -6409,6 +6424,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     put:
       operationId: setBrandingItem
       tags:
@@ -6456,6 +6476,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     delete:
       operationId: deleteBranding
       tags:
@@ -6493,6 +6518,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaigns:
     get:
       operationId: getActiveCampaigns
@@ -6578,6 +6608,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     post:
       operationId: createCampaign
       tags:
@@ -6636,6 +6671,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaigns/{id}:
     get:
       operationId: getCampaign
@@ -6700,6 +6740,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     patch:
       operationId: updateCampaign
       tags:
@@ -6780,6 +6825,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaigns/{id}/reassign:
     post:
       security:
@@ -6836,6 +6886,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaigns/{id}/activate:
     post:
       operationId: startCampaign
@@ -6881,6 +6936,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaigns/{id}/complete:
     post:
       operationId: completeCampaign
@@ -6935,6 +6995,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaigns/delete:
     post:
       operationId: deleteCampaigns
@@ -6971,6 +7036,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaigns/{id}/run-remediation-scan:
     post:
       operationId: startCampaignRemediationScan
@@ -7010,6 +7080,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaigns/{id}/reports:
     get:
       operationId: getCampaignReports
@@ -7056,6 +7131,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaigns/{id}/run-report/{type}:
     post:
       operationId: startCampaignReport
@@ -7101,6 +7181,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaigns/reports-configuration:
     get:
       operationId: getCampaignReportsConfig
@@ -7133,6 +7218,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     put:
       operationId: setCampaignReportsConfig
       tags:
@@ -7170,6 +7260,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaign-filters:
     post:
       operationId: createCampaignFilter
@@ -7203,6 +7298,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     get:
       operationId: listCampaignFilters
       tags:
@@ -7296,6 +7396,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaign-filters/{id}:
     get:
       operationId: getCampaignFilterById
@@ -7334,6 +7439,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     post:
       operationId: updateCampaignFilter
       tags:
@@ -7376,6 +7486,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaign-filters/delete:
     post:
       operationId: deleteCampaignFilters
@@ -7413,6 +7528,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaign-templates:
     post:
       operationId: createCampaignTemplate
@@ -7468,6 +7588,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     get:
       operationId: getCampaignTemplates
       tags:
@@ -7697,6 +7822,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaign-templates/{id}:
     patch:
       operationId: patchCampaignTemplate
@@ -7771,6 +7901,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     get:
       operationId: getCampaignTemplate
       tags:
@@ -7822,6 +7957,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     delete:
       operationId: deleteCampaignTemplate
       tags:
@@ -7860,6 +8000,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaign-templates/{id}/schedule:
     get:
       operationId: getCampaignTemplateSchedule
@@ -7902,6 +8047,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     put:
       operationId: setCampaignTemplateSchedule
       tags:
@@ -8011,6 +8161,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     delete:
       operationId: deleteCampaignTemplateSchedule
       tags:
@@ -8048,6 +8203,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /campaign-templates/{id}/generate:
     post:
       operationId: startGenerateCampaignTemplate
@@ -8098,6 +8258,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications:
     get:
       operationId: listIdentityCertifications
@@ -8167,6 +8332,11 @@ paths:
       security:
         - userAuth:
             - idn:campaign:read
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{id}:
     get:
       operationId: getIdentityCertification
@@ -8208,6 +8378,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{id}/access-review-items:
     get:
       operationId: listIdentityAccessReviewItems
@@ -8325,6 +8500,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{id}/decide:
     post:
       operationId: makeIdentityDecision
@@ -8386,6 +8566,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{id}/reassign:
     post:
       operationId: reassignIdentityCertifications
@@ -8430,6 +8615,11 @@ paths:
       security:
         - userAuth:
             - idn:campaign:manage
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{id}/sign-off:
     post:
       operationId: signOffIdentityCertification
@@ -8471,6 +8661,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{id}/decision-summary:
     get:
       operationId: getIdentityDecisionSummary
@@ -8524,6 +8719,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{id}/identity-summaries:
     get:
       operationId: getIdentitySummaries
@@ -8606,6 +8806,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{id}/access-summaries/{type}:
     get:
       operationId: getIdentityAccessSummaries
@@ -8726,6 +8931,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{id}/identity-summaries/{identitySummaryId}:
     get:
       operationId: getIdentitySummary
@@ -8775,6 +8985,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{certificationId}/access-review-items/{itemId}/permissions:
     get:
       operationId: getIdentityCertificationItemPermissions
@@ -8853,6 +9068,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{id}/reviewers:
     get:
       operationId: listCertificationReviewers
@@ -8924,6 +9144,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certifications/{id}/reassign-async:
     post:
       operationId: submitReassignCertsAsync
@@ -8976,6 +9201,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certification-tasks/{id}:
     get:
       operationId: getCertificationTask
@@ -9017,6 +9247,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /certification-tasks:
     get:
       operationId: getPendingCertificationTasks
@@ -9074,6 +9309,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /connector-customizers:
     get:
       tags:
@@ -9276,10 +9516,7 @@ paths:
       tags:
         - Connector Customizers
       summary: Creates a connector customizer version
-      description: |-
-        Creates a new version for the customizer.
-
-        **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+      description: Creates a new version for the customizer.
       parameters:
         - in: path
           name: id
@@ -9308,6 +9545,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 1200
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.
   /configuration-hub/object-mappings/{sourceOrg}:
     get:
       operationId: getObjectMappings
@@ -9931,8 +10173,6 @@ paths:
         Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.
 
         Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
-
-        **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
       requestBody:
         description: |
           The body will consist of "data" which should contain the json file and name wish should be the name you want to assign to the uploaded file"
@@ -10054,6 +10294,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10
+        intervalSeconds: 1200
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.
   /configuration-hub/backups/uploads/{id}:
     get:
       operationId: getUploadedConfiguration
@@ -10428,10 +10673,7 @@ paths:
       tags:
         - Configuration Hub
       summary: Create a deploy
-      description: |-
-        This API performs a deploy based on an existing daft.
-
-        **This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
+      description: This API performs a deploy based on an existing daft.
       requestBody:
         description: The deploy request body.
         required: true
@@ -10468,6 +10710,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 600
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.
   /configuration-hub/deploys/{id}:
     get:
       operationId: getDeploy
@@ -11317,10 +11564,7 @@ paths:
         - Connector Rule Management
       operationId: createConnectorRule
       summary: Create connector rule
-      description: |-
-        Create a connector rule from the available types.
-
-        **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+      description: Create a connector rule from the available types.
       requestBody:
         required: true
         description: Connector rule to create.
@@ -11350,6 +11594,11 @@ paths:
             - idn:rule-management-connector:manage
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10
+        intervalSeconds: 1200
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.
   /connector-rules/{id}:
     get:
       tags:
@@ -11393,14 +11642,16 @@ paths:
             - idn:rule-management-connector:manage
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 100
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 100 requests per 10 seconds for each client ID.
     put:
       tags:
         - Connector Rule Management
       summary: Update connector rule
-      description: |-
-        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
-
-        **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
+      description: 'Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`'
       operationId: putConnectorRule
       parameters:
         - name: id
@@ -11443,14 +11694,16 @@ paths:
             - idn:rule-management-connector:manage
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 15
+        intervalSeconds: 600
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.
     delete:
       tags:
         - Connector Rule Management
       summary: Delete connector rule
-      description: |-
-        Delete the connector rule for the given ID.
-
-        **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+      description: Delete the connector rule for the given ID.
       operationId: deleteConnectorRule
       parameters:
         - name: id
@@ -11483,6 +11736,11 @@ paths:
             - idn:rule-management-connector:manage
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10
+        intervalSeconds: 1200
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.
   /connector-rules/validate:
     post:
       tags:
@@ -20971,6 +21229,11 @@ paths:
             - idn:role-unchecked:manage
             - idn:role-checked:manage
             - idn:role-checked:read
+      x-sailpoint-rate-limit:
+        limit: 100
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 100 requests per 10 seconds for each client ID.
   /roles/{roleId}/dimensions:
     get:
       operationId: listDimensions
@@ -27760,10 +28023,7 @@ paths:
             type: string
           description: The Source id.
           example: 2c9180835d191a86015d28455b4a2329
-      description: |-
-        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
-
-        **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
+      description: This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
       requestBody:
         required: true
         content:
@@ -27791,6 +28051,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 20
+        intervalSeconds: 600
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.
   /sources/{sourceId}/connections:
     get:
       operationId: getSourceConnections
@@ -29278,10 +29543,7 @@ paths:
       tags:
         - Transforms
       summary: Create transform
-      description: |-
-        Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.
-
-        **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
+      description: Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.
       operationId: createTransform
       requestBody:
         required: true
@@ -29322,6 +29584,11 @@ paths:
             - idn:transform:manage
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 300
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.
   /transforms/{id}:
     get:
       tags:
@@ -29368,16 +29635,18 @@ paths:
             - idn:transform:manage
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 100
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 100 requests per 10 seconds for each client ID.
     put:
       x-sailpoint-lint-ignore:
         path-operation-check: Pre-existing operation definition; this PR only adds rate-limit documentation.
       tags:
         - Transforms
       summary: Update a transform
-      description: |-
-        Replaces the transform specified by the given ID with the transform provided in the request body. Only the "attributes" field is mutable. Attempting to change other properties (ex. "name" and "type") will result in an error.
-
-        **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
+      description: Replaces the transform specified by the given ID with the transform provided in the request body. Only the "attributes" field is mutable. Attempting to change other properties (ex. "name" and "type") will result in an error.
       operationId: updateTransform
       parameters:
         - name: id
@@ -29436,6 +29705,11 @@ paths:
             - idn:transform:manage
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 300
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.
     delete:
       tags:
         - Transforms
@@ -29475,6 +29749,11 @@ paths:
             - idn:transform:manage
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 100
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 100 requests per 10 seconds for each client ID.
   /work-items:
     get:
       operationId: listWorkItems
@@ -29948,6 +30227,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds for each client ID.
     post:
       operationId: createWorkflow
       tags:
@@ -30148,6 +30432,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds for each client ID.
   /workflows/{id}:
     get:
       operationId: getWorkflow
@@ -30189,6 +30478,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10 requests per 10 seconds for each client ID.
     put:
       operationId: putWorkflow
       tags:
@@ -30232,6 +30526,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds for each client ID.
     patch:
       operationId: patchWorkflow
       tags:
@@ -30319,6 +30618,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds for each client ID.
     delete:
       operationId: deleteWorkflow
       tags:
@@ -30352,6 +30656,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds for each client ID.
   /workflows/{id}/test:
     post:
       operationId: testWorkflow
@@ -30445,6 +30754,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 5 requests per 10 seconds for each client ID.
   /workflows/{id}/executions:
     get:
       operationId: getWorkflowExecutions
@@ -30894,6 +31208,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds for each client ID.
   /workflows/execute/external/{id}:
     post:
       operationId: createExternalExecuteWorkflow
@@ -30955,6 +31274,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds for each client ID.
   /workflows/execute/external/{id}/test:
     post:
       operationId: testExternalExecuteWorkflow
@@ -31012,6 +31336,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds for each client ID.
   /source-usages/{sourceId}/status:
     get:
       tags:
@@ -31195,6 +31524,11 @@ paths:
       x-sailpoint-userLevels:
         - ORG_ADMIN
         - API
+      x-sailpoint-rate-limit:
+        limit: 100
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 100 requests per 10 seconds for each client ID.
   /work-items/{id}/forward:
     post:
       operationId: forwardWorkItem
@@ -31533,6 +31867,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
     post:
       summary: Create access model metadata attribute
       description: |
@@ -31595,6 +31934,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
   /access-model-metadata/attributes/{key}:
     get:
       summary: Get access model metadata attribute
@@ -31639,6 +31983,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
     patch:
       summary: Update access model metadata attribute
       description: |
@@ -31691,6 +32040,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
     delete:
       summary: Delete access model metadata attribute
       description: |
@@ -31735,6 +32089,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
   /access-model-metadata/attributes/{key}/values:
     get:
       summary: List access model metadata values
@@ -31827,6 +32186,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
     post:
       summary: Create access model metadata value
       description: |
@@ -31903,6 +32267,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
   /access-model-metadata/attributes/{key}/values/{value}:
     get:
       summary: Get access model metadata value
@@ -31955,6 +32324,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
     patch:
       summary: Update access model metadata value
       description: |
@@ -32015,6 +32389,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
     delete:
       summary: Delete access model metadata value
       description: |
@@ -32067,6 +32446,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds for each client ID.
   /access-profiles/bulk-update-requestable:
     post:
       operationId: updateAccessProfilesInBulk
@@ -32223,6 +32607,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
   /ai-access-request-recommendations/config:
     get:
       operationId: getAccessRequestRecommendationsConfig
@@ -32265,6 +32654,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
     put:
       operationId: setAccessRequestRecommendationsConfig
       tags:
@@ -32313,6 +32707,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
   /ai-access-request-recommendations/ignored-items:
     post:
       operationId: addAccessRequestRecommendationsIgnoredItem
@@ -32362,6 +32761,11 @@ paths:
             type: string
             default: true
           required: true
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
     get:
       operationId: getAccessRequestRecommendationsIgnoredItems
       tags:
@@ -32435,6 +32839,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
   /ai-access-request-recommendations/requested-items:
     post:
       operationId: addAccessRequestRecommendationsRequestedItem
@@ -32484,6 +32893,11 @@ paths:
             type: string
             default: true
           required: true
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
     get:
       operationId: getAccessRequestRecommendationsRequestedItems
       tags:
@@ -32557,6 +32971,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
   /ai-access-request-recommendations/viewed-items:
     post:
       operationId: addAccessRequestRecommendationsViewedItem
@@ -32604,6 +33023,11 @@ paths:
             type: string
             default: true
           required: true
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
     get:
       operationId: getAccessRequestRecommendationsViewedItems
       tags:
@@ -32679,6 +33103,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
   /ai-access-request-recommendations/viewed-items/bulk-create:
     post:
       operationId: addAccessRequestRecommendationsViewedItems
@@ -32730,6 +33159,11 @@ paths:
             type: string
             default: true
           required: true
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
   /authorization/custom-user-levels:
     post:
       tags:
@@ -35529,6 +35963,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1
+        intervalSeconds: 10
+        type: url
+        description: This endpoint has a rate limit of 1 request per 10 seconds for each client ID and resource URL.
   /identities/invite:
     post:
       operationId: startIdentitiesInvite
@@ -37050,6 +37489,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
   /machine-accounts/{id}:
     get:
       operationId: getMachineAccount
@@ -37101,6 +37545,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
     patch:
       operationId: updateMachineAccount
       tags:
@@ -37209,6 +37658,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds for each client ID.
   /sources/{sourceId}/machine-classification-config:
     get:
       operationId: getMachineClassificationConfig
@@ -38259,6 +38713,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 5 requests per 10 seconds for each client ID.
     patch:
       operationId: patchOrgConfig
       tags:
@@ -38302,6 +38761,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 5 requests per 10 seconds for each client ID.
   /org-config/valid-time-zones:
     get:
       operationId: getValidTimeZones
@@ -38350,6 +38814,11 @@ paths:
         - $ref: '#/components/parameters/limit50'
         - $ref: '#/components/parameters/offset'
         - $ref: '#/components/parameters/count'
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 5 requests per 10 seconds for each client ID.
   /outlier-summaries:
     get:
       operationId: getIdentityOutlierSnapshots
@@ -40086,6 +40555,11 @@ paths:
             type: string
             default: true
           required: true
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /recommendations/config:
     get:
       operationId: getRecommendationsConfig
@@ -40124,6 +40598,11 @@ paths:
             type: string
             default: true
           required: true
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     put:
       operationId: updateRecommendationsConfig
       summary: Update certification recommendation config values
@@ -40167,6 +40646,11 @@ paths:
             type: string
             default: true
           required: true
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /role-insights/requests:
     post:
       operationId: createRoleInsightRequests
@@ -43884,6 +44368,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 3
+        intervalSeconds: 86400
+        type: url
+        description: This endpoint has a rate limit of 3 requests per day for each client ID and resource URL.
   /sources/{id}/entitlement-request-config:
     get:
       security:
@@ -44892,6 +45381,11 @@ paths:
         - applicationAuth: []
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 20
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 20 seconds for each client ID.
   /trigger-invocations/test:
     post:
       operationId: startTestTriggerInvocation
@@ -45944,6 +46438,11 @@ paths:
             - sp:forms:manage
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
     post:
       tags:
         - Custom Forms
@@ -46090,6 +46589,11 @@ paths:
       x-sailpoint-userLevels:
         - ORG_ADMIN
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
   /form-definitions/{formDefinitionID}:
     get:
       tags:
@@ -46235,6 +46739,11 @@ paths:
         - userAuth:
             - sp:forms:read
             - sp:forms:manage
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
     delete:
       tags:
         - Custom Forms
@@ -46378,6 +46887,11 @@ paths:
       security:
         - userAuth:
             - sp:forms:manage
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
     patch:
       tags:
         - Custom Forms
@@ -46533,6 +47047,11 @@ paths:
         - userAuth:
             - sp:forms:manage
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
   /form-definitions/{formDefinitionID}/data-source:
     post:
       tags:
@@ -46730,6 +47249,11 @@ paths:
             - sp:forms:manage
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
   /form-definitions/export:
     get:
       tags:
@@ -46927,6 +47451,11 @@ paths:
             - sp:config:manage
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
   /form-definitions/forms-action-dynamic-schema:
     post:
       tags:
@@ -47075,6 +47604,11 @@ paths:
             - sp:forms:read
             - sp:forms:manage
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
   /form-definitions/import:
     post:
       tags:
@@ -47325,6 +47859,11 @@ paths:
             - sp:forms:manage
             - sp:config:manage
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
   /form-definitions/{formDefinitionID}/upload:
     post:
       tags:
@@ -47556,6 +48095,11 @@ paths:
         - userAuth:
             - sp:forms:manage
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
   /form-definitions/{formDefinitionID}/file/{fileID}:
     get:
       tags:
@@ -48094,6 +48638,11 @@ paths:
             - sp:forms:read
             - sp:forms:manage
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
   /form-instances:
     get:
       x-sailpoint-userLevels:
@@ -48240,6 +48789,11 @@ paths:
         - userAuth:
             - sp:forms:read
             - sp:forms:manage
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds for each client ID.
     post:
       x-sailpoint-userLevels:
         - ORG_ADMIN
@@ -48368,6 +48922,11 @@ paths:
         - userAuth:
             - sp:forms:manage
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds for each client ID.
   /form-instances/{formInstanceID}:
     get:
       x-sailpoint-userLevels:
@@ -48516,6 +49075,11 @@ paths:
                     x-go-name: TrackingID
       security:
         - userAuth: []
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds for each client ID.
     patch:
       x-sailpoint-userLevels:
         - USER
@@ -48703,6 +49267,11 @@ paths:
       security:
         - userAuth: []
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds for each client ID.
   /form-instances/{formInstanceID}/data-source/{formElementID}:
     get:
       tags:
@@ -48904,6 +49473,11 @@ paths:
         - userAuth: []
       x-sailpoint-userLevels:
         - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds for each client ID.
   /form-instances/{formInstanceID}/file/{fileID}:
     get:
       tags:
@@ -49441,6 +50015,11 @@ paths:
         - userAuth:
             - sp:forms:manage
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds for each client ID.
   /form-definitions/predefined-select-options:
     get:
       tags:
@@ -49553,6 +50132,11 @@ paths:
         - userAuth:
             - sp:forms:read
             - sp:forms:manage
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.
   /access-request-identity-metrics/{identityId}/requested-objects/{requestedObjectId}/type/{type}:
     get:
       tags:
@@ -49693,6 +50277,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
     delete:
       operationId: deleteIcon
       tags:
@@ -49745,6 +50334,11 @@ paths:
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds for each client ID.
   /suggested-entitlement-descriptions/auto-write-settings:
     get:
       tags:
