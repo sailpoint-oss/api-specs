@@ -52658,6 +52658,133 @@
         }
       }
     },
+    "/intelligence/v1/identities/{id}/change-history": {
+      "get": {
+        "operationId": "getIntelIdentityChangeHistoryV1",
+        "x-sailpoint-lint-ignore": {
+          "path-list-operations-must-return-object": "Intelligence child list endpoints return a bare JSON array; matches the NHI accounts pagination contract.",
+          "path-429-responses-must-define-rate-limit-headers": "Reuses apis/shared/responses/429.yaml; gateway enforces rate-limit response headers."
+        },
+        "security": [
+          {
+            "userAuth": [
+              "sp:identity-sec-intel:read"
+            ]
+          },
+          {
+            "applicationAuth": [
+              "sp:identity-sec-intel:read"
+            ]
+          }
+        ],
+        "x-required-right": "sp:identity-sec-intel:read",
+        "x-sailpoint-userLevels": [
+          "Any"
+        ],
+        "tags": [
+          "Intelligence"
+        ],
+        "summary": "List non-human identity audit events",
+        "description": "Requires tenant license idn:response-and-remediation.\n\nApplies to non-human identities (NHI) only. Human identities are not supported.\n\nLists audit events for one non-human identity, such as its creation, updates, owner changes,\ndeletion, and requested response actions. Do not send `isNHI`.\n\nReturns one page of events as a JSON array, newest first. Each element has the same shape as\n`changeHistory.items` on the identity lookup. Values an event does not carry are `null`. An empty\narray is a valid page.\n\nSend `count=true` to receive the `x-total-count` response header (including `0` on empty pages).\n\nReturns **404** when the identity is unknown or is a human identity.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/intelligence-identity-id-path"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of audit events.",
+            "headers": {
+              "x-total-count": {
+                "description": "Total number of audit events. Present when `count=true` was sent (including `0` on empty pages).",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/intelnhichangehistoryeventwire"
+                  }
+                },
+                "example": [
+                  {
+                    "id": "647081bc-53e3-4150-9a29-69d223ed579e",
+                    "created": "2026-12-03T20:18:32.106Z",
+                    "action": "INTEL_NHI_RESPONSE_ACTION_REQUESTED",
+                    "name": "Request Response Action Submitted",
+                    "operation": "REQUEST",
+                    "status": "SUBMITTED",
+                    "actor": {
+                      "name": "soc@example.com"
+                    },
+                    "attributes": {
+                      "ownerUpdateReason": null,
+                      "sourceName": "CROWDSTRIKE",
+                      "actionType": "DEACTIVATE_AGENT",
+                      "reason": "Confirmed compromise, deactivate the agent.",
+                      "externalAlertId": "CS-ALERT-12345",
+                      "requestId": "8fce8b75-115d-48b7-bca6-e1f6f3d87d44"
+                    }
+                  },
+                  {
+                    "id": "df22bd8c087842cba45e16e6928af97a",
+                    "created": "2026-11-17T16:56:38.682Z",
+                    "action": "MACHINE_IDENTITY_UPDATED",
+                    "name": "Update Machine Identity Passed",
+                    "operation": "UPDATE",
+                    "status": "PASSED",
+                    "actor": {
+                      "name": "support"
+                    },
+                    "attributes": {
+                      "ownerUpdateReason": "MANUAL_OWNER_UPDATE",
+                      "sourceName": null,
+                      "actionType": null,
+                      "reason": null,
+                      "externalAlertId": null,
+                      "requestId": null
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    },
     "/intelligence/v1/response-actions": {
       "post": {
         "operationId": "createResponseActionV1",
@@ -138881,6 +139008,155 @@
           }
         }
       },
+      "intelnhichangehistoryeventwire": {
+        "type": "object",
+        "required": [
+          "id",
+          "created",
+          "action",
+          "name",
+          "operation",
+          "status",
+          "actor",
+          "attributes"
+        ],
+        "description": "One audit event recorded for a non-human identity, such as its creation, an update, an owner change,\na deletion, or a requested response action. Values the event does not carry are `null`.\n",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the audit event.",
+            "example": "647081bc-53e3-4150-9a29-69d223ed579e"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the event happened.",
+            "example": "2026-12-03T20:18:32.106Z"
+          },
+          "action": {
+            "type": "string",
+            "description": "Event type, for example `MACHINE_IDENTITY_CREATED`, `MACHINE_IDENTITY_UPDATED`, or `INTEL_NHI_RESPONSE_ACTION_REQUESTED`.",
+            "example": "INTEL_NHI_RESPONSE_ACTION_REQUESTED"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "description": "Readable name of the event.",
+            "example": "Request Response Action Submitted"
+          },
+          "operation": {
+            "type": "string",
+            "nullable": true,
+            "description": "Operation performed, for example `CREATE`, `UPDATE`, or `REQUEST`.",
+            "example": "REQUEST"
+          },
+          "status": {
+            "type": "string",
+            "nullable": true,
+            "description": "Outcome of the operation, for example `PASSED` or `SUBMITTED`.",
+            "example": "SUBMITTED"
+          },
+          "actor": {
+            "type": "object",
+            "nullable": true,
+            "description": "Who performed the change. `null` when the event has no actor.",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Name of the user or system that performed the change.",
+                "example": "soc@example.com"
+              }
+            }
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Event details. Always present. Each value is `null` when the event does not carry it.",
+            "required": [
+              "ownerUpdateReason",
+              "sourceName",
+              "actionType",
+              "reason",
+              "externalAlertId",
+              "requestId"
+            ],
+            "properties": {
+              "ownerUpdateReason": {
+                "type": "string",
+                "nullable": true,
+                "description": "Why the owners changed. Set on owner changes only.",
+                "example": "MANUAL_OWNER_UPDATE"
+              },
+              "sourceName": {
+                "type": "string",
+                "nullable": true,
+                "description": "On a response action, the security product that raised the alert, for example `CROWDSTRIKE`.\nOn an AI agent's creation, aggregation, or deletion, the name of the agent's source.\n",
+                "example": "CROWDSTRIKE"
+              },
+              "actionType": {
+                "type": "string",
+                "nullable": true,
+                "description": "Response action that was requested. Set on response actions only.",
+                "example": "DEACTIVATE_AGENT"
+              },
+              "reason": {
+                "type": "string",
+                "nullable": true,
+                "description": "Reason given for the response action. Set on response actions only.",
+                "example": "Confirmed compromise, deactivate the agent."
+              },
+              "externalAlertId": {
+                "type": "string",
+                "nullable": true,
+                "description": "Alert identifier in the security product that raised the alert. Set on response actions only.",
+                "example": "CS-ALERT-12345"
+              },
+              "requestId": {
+                "type": "string",
+                "nullable": true,
+                "description": "Identifier of the response action request. Use it with the response action status endpoint. Set on response actions only.",
+                "example": "8fce8b75-115d-48b7-bca6-e1f6f3d87d44"
+              }
+            }
+          }
+        }
+      },
+      "intelnhichangehistory": {
+        "type": "object",
+        "description": "First page of audit events for a non-human identity, newest first. Either success fields\n(`items`, optional `totalCount` and `next`) or failure fields (`message`, `reason`), never both.\nPresent on every NHI lookup and not returned for human identities. A failure here does not fail\nthe lookup.\n",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "First page of audit events, up to 10.",
+            "items": {
+              "$ref": "#/components/schemas/intelnhichangehistoryeventwire"
+            }
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "description": "Total number of audit events. Omitted when `items` is empty.",
+            "example": 25
+          },
+          "next": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for the next page of audit events. Omitted when everything fits on this page.",
+            "example": "https://tenant.example.api.cloud.sailpoint.com/intelligence/v1/identities/2c91808874ff91550175097daaec161e/change-history?limit=10&offset=10&count=true"
+          },
+          "message": {
+            "type": "string",
+            "description": "Set when audit events could not be loaded. `items`, `totalCount`, and `next` are omitted.",
+            "example": "Data temporarily unavailable. Please try again later."
+          },
+          "reason": {
+            "$ref": "#/components/schemas/intelenrichmentfailurereason"
+          }
+        }
+      },
       "intelmachineidentityowners": {
         "type": "object",
         "required": [
@@ -139046,6 +139322,7 @@
           "accounts",
           "capabilities",
           "riskSignals",
+          "changeHistory",
           "nativeIdentity",
           "owners",
           "attributes",
@@ -139125,6 +139402,9 @@
           },
           "riskSignals": {
             "$ref": "#/components/schemas/intelnhirisksignals"
+          },
+          "changeHistory": {
+            "$ref": "#/components/schemas/intelnhichangehistory"
           },
           "nativeIdentity": {
             "type": "string",
@@ -181446,6 +181726,50 @@
               }
             ],
             "totalCount": 1
+          },
+          "changeHistory": {
+            "items": [
+              {
+                "id": "647081bc-53e3-4150-9a29-69d223ed579e",
+                "created": "2026-12-03T20:18:32.106Z",
+                "action": "INTEL_NHI_RESPONSE_ACTION_REQUESTED",
+                "name": "Request Response Action Submitted",
+                "operation": "REQUEST",
+                "status": "SUBMITTED",
+                "actor": {
+                  "name": "soc@example.com"
+                },
+                "attributes": {
+                  "ownerUpdateReason": null,
+                  "sourceName": "CROWDSTRIKE",
+                  "actionType": "DEACTIVATE_AGENT",
+                  "reason": "Confirmed compromise, deactivate the agent.",
+                  "externalAlertId": "CS-ALERT-12345",
+                  "requestId": "8fce8b75-115d-48b7-bca6-e1f6f3d87d44"
+                }
+              },
+              {
+                "id": "df22bd8c087842cba45e16e6928af97a",
+                "created": "2026-11-17T16:56:38.682Z",
+                "action": "MACHINE_IDENTITY_UPDATED",
+                "name": "Update Machine Identity Passed",
+                "operation": "UPDATE",
+                "status": "PASSED",
+                "actor": {
+                  "name": "support"
+                },
+                "attributes": {
+                  "ownerUpdateReason": "MANUAL_OWNER_UPDATE",
+                  "sourceName": null,
+                  "actionType": null,
+                  "reason": null,
+                  "externalAlertId": null,
+                  "requestId": null
+                }
+              }
+            ],
+            "totalCount": 25,
+            "next": "https://tenant.example.api.cloud.sailpoint.com/intelligence/v1/identities/2c91808874ff91550175097daaec161e/change-history?limit=10&offset=10&count=true"
           },
           "nativeIdentity": "arn:aws:bedrock:us-east-1:336721:agent/ABCDEFGHI",
           "datasetId": "aws:bedrock",
