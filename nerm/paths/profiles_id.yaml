@@ -33,7 +33,9 @@ patch:
 delete:
   summary: Delete a single profile
   operationId: deleteProfileById
-  description: Delete a single profile
+  description: >-
+    Delete a single profile.
+    Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
   tags:
     - profiles
   parameters:
