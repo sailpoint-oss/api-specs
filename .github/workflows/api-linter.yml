@@ -14,13 +14,13 @@ jobs:
     steps:
       # Checkout the pull request to run Spectral on
       - name: Checkout PR branch
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.ref }}
 
       # Checkout custom spectral action to comment issues to the PR
       - name: Checkout Spectral Action
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: sailpoint-oss/github-spectral-action
           path: spectral-comment-action
@@ -28,7 +28,7 @@ jobs:
 
       # Install node and run npm install on spectral action to install required packages
       - name: Use Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "24"
       - run: |
@@ -40,7 +40,7 @@ jobs:
       - id: files
         with:
           format: "csv"
-        uses: masesgroup/retrieve-changed-files@v3
+        uses: masesgroup/retrieve-changed-files@491e80760c0e28d36ca6240a27b1ccb8e1402c13 # v3.0.0
         continue-on-error: true
 
       # Run the spectral linter action and recieve a comment on the PR for any issues the linter found
