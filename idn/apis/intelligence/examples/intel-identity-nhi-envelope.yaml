@@ -87,6 +87,40 @@ value:
         lastReceivedAt: '2026-10-10T16:45:29Z'
         status: active
     totalCount: 1
+  changeHistory:
+    items:
+      - id: 647081bc-53e3-4150-9a29-69d223ed579e
+        created: '2026-12-03T20:18:32.106Z'
+        action: INTEL_NHI_RESPONSE_ACTION_REQUESTED
+        name: Request Response Action Submitted
+        operation: REQUEST
+        status: SUBMITTED
+        actor:
+          name: soc@example.com
+        attributes:
+          ownerUpdateReason: null
+          sourceName: CROWDSTRIKE
+          actionType: DEACTIVATE_AGENT
+          reason: Confirmed compromise, deactivate the agent.
+          externalAlertId: CS-ALERT-12345
+          requestId: 8fce8b75-115d-48b7-bca6-e1f6f3d87d44
+      - id: df22bd8c087842cba45e16e6928af97a
+        created: '2026-11-17T16:56:38.682Z'
+        action: MACHINE_IDENTITY_UPDATED
+        name: Update Machine Identity Passed
+        operation: UPDATE
+        status: PASSED
+        actor:
+          name: support
+        attributes:
+          ownerUpdateReason: MANUAL_OWNER_UPDATE
+          sourceName: null
+          actionType: null
+          reason: null
+          externalAlertId: null
+          requestId: null
+    totalCount: 25
+    next: https://tenant.example.api.cloud.sailpoint.com/intelligence/v1/identities/2c91808874ff91550175097daaec161e/change-history?limit=10&offset=10&count=true
   nativeIdentity: arn:aws:bedrock:us-east-1:336721:agent/ABCDEFGHI
   datasetId: aws:bedrock
   source:
