@@ -30,9 +30,9 @@ servers:
 tags:
   - name: Human Account Subtypes
     description: |
-      Use these APIs to get, create, update, and delete human account subtypes for sources, and to get and update
-      the account-create configuration of a human account subtype. These APIs are experimental and require the
-      `X-SailPoint-Experimental` header.
+      Use these APIs to get, create, update, and delete human account subtypes for sources, to get and update
+      the account-create configuration of a human account subtype, and to manage its CREATE provisioning policy.
+      These APIs are experimental and require the `X-SailPoint-Experimental` header.
 paths:
   /accounts/v2/sources/{sourceId}/subtypes:
     $ref: ./paths/accounts-v2-sources-by-sourceid-subtypes.yaml
@@ -40,6 +40,8 @@ paths:
     $ref: ./paths/accounts-v2-sources-by-sourceid-subtypes-by-subtypeid.yaml
   /accounts/v2/source-subtypes/{subtypeId}/human-config:
     $ref: ./paths/accounts-v2-source-subtypes-by-subtypeid-human-config.yaml
+  /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy:
+    $ref: ./paths/accounts-v2-source-subtypes-by-subtypeid-provisioning-policy.yaml
 security:
   - userAuth:
       - sp:scopes:all
