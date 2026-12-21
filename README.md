@@ -28,3 +28,12 @@ paths:
 ```
 
    
+
+# Add a label-filtered specification and collection
+
+Operations can carry an `x-sailpoint-labels` list (for example `SAF`). To build a dereferenced spec and a Postman collection with only the operations of one label:
+
+- Add an entry to `scripts/labeled-specs.config.json`: `{ "label": "SAF", "name": "saf", "title": "SailPoint Agentic Fabric API" }`.
+- The `title` becomes the Postman collection name. Each title must be unique.
+- The workflow runs `node scripts/build-labeled-specs.js`. It writes `dereferenced/deref-sailpoint-api.<name>.yaml` and `.json`, and `postman/collections/sailpoint-api-<name>.json`.
+- The workflow then uploads each collection with `npm run labeled -- <name>`. The link is saved as `<name>CollectionUrl`.

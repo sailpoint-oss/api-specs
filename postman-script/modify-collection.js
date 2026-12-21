@@ -46,7 +46,12 @@ fs.readFile(args[2], 'utf8', (err, data) => {
     deleteAuthKey(jsonObject);
     jsonObject.auth = JSON.parse(fs.readFileSync('postman-script/base-auth.json', 'utf8'));
     jsonObject.event = JSON.parse(fs.readFileSync('postman-script/pre-script.json', 'utf8'));
-    jsonObject.variable = JSON.parse(fs.readFileSync('postman-script/variable-' + collectionName + '.json', 'utf8'));
+    // Collections without their own variable file (for example label-filtered ones) use the default.
+    let variableFile = 'postman-script/variable-' + collectionName + '.json';
+    if (!fs.existsSync(variableFile)) {
+      variableFile = 'postman-script/variable-sailpoint-identity-security.json';
+    }
+    jsonObject.variable = JSON.parse(fs.readFileSync(variableFile, 'utf8'));
 
     // Write the modified JSON content back to the file
     fs.writeFile(args[2], JSON.stringify(jsonObject, null, 2), (writeErr) => {
