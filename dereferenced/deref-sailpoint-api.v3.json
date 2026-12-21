@@ -4822,6 +4822,12 @@
               "schema": {
                 "$ref": "#/components/schemas/ActivateCampaignOptions"
               }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string",
+                "maxLength": 0
+              }
             }
           }
         },
@@ -37034,6 +37040,9 @@
         "properties": {
           "id": {
             "type": "string",
+            "x-sailpoint-lint-ignore": {
+              "schema-optional-properties-must-have-default": "Server-generated campaign filter ID; omitted on create."
+            },
             "description": "The unique ID of the campaign filter",
             "example": "5ec18cef39020d6fd7a60ad3970aba61"
           },
@@ -37044,11 +37053,17 @@
           },
           "description": {
             "type": "string",
+            "x-sailpoint-lint-ignore": {
+              "schema-optional-properties-must-have-default": "Description is optional; when omitted, the field is left unset."
+            },
             "description": "Campaign filter description.",
             "example": "Campaign filter to certify data based on an identity attribute's specified property."
           },
           "owner": {
             "type": "string",
+            "x-sailpoint-lint-ignore": {
+              "schema-optional-properties-must-have-default": "Server-populated owner; omitted on create."
+            },
             "description": "Owner of the filter. This field automatically populates at creation time with the current user.",
             "example": "SailPoint Support",
             "nullable": true
@@ -37064,9 +37079,15 @@
           },
           "criteriaList": {
             "type": "array",
+            "x-sailpoint-lint-ignore": {
+              "schema-optional-properties-must-have-default": "Optional list of criteria; when omitted, no criteria are set."
+            },
             "description": "List of criteria.",
             "items": {
               "type": "object",
+              "x-sailpoint-lint-ignore": {
+                "schema-property-names-must-not-be-type": "Existing wire contract uses type for the criteria type discriminator. Renaming it would break existing API consumers."
+              },
               "properties": {
                 "type": {
                   "$ref": "#/components/schemas/CriteriaType"
@@ -37106,6 +37127,9 @@
                 },
                 "id": {
                   "type": "string",
+                  "x-sailpoint-lint-ignore": {
+                    "schema-optional-properties-must-have-default": "Server-generated criteria ID; omitted or null on create."
+                  },
                   "description": "The unique ID of the criteria.",
                   "example": "5ec18cef39020d6fd7a60ad3970aba61",
                   "nullable": true
@@ -37118,6 +37142,11 @@
                 },
                 "children": {
                   "type": "array",
+                  "nullable": true,
+                  "x-sailpoint-lint-ignore": {
+                    "schema-arrays-must-not-be-nullable": "Leaf criteria send and return null for children (only COMPOSITE criteria populate children).",
+                    "schema-optional-properties-must-have-default": "Optional child criteria list; omitted or null for non-composite criteria."
+                  },
                   "description": "List of child criteria.",
                   "items": {
                     "type": "object"
@@ -37153,11 +37182,8 @@
           }
         },
         "required": [
-          "id",
           "name",
-          "owner",
-          "mode",
-          "isSystemFilter"
+          "mode"
         ]
       },
       "CampaignTemplate": {
@@ -37167,6 +37193,9 @@
         "properties": {
           "id": {
             "type": "string",
+            "x-sailpoint-lint-ignore": {
+              "schema-optional-properties-must-have-default": "Server-generated campaign template ID; omitted on create."
+            },
             "description": "Id of the campaign template",
             "example": "2c9079b270a266a60170a277bb960008"
           },
@@ -37182,6 +37211,9 @@
           },
           "created": {
             "type": "string",
+            "x-sailpoint-lint-ignore": {
+              "schema-optional-properties-must-have-default": "Server-managed readOnly timestamp; omitted on create."
+            },
             "description": "Creation date of Campaign Template",
             "readOnly": true,
             "format": "date-time",
@@ -37190,6 +37222,9 @@
           "modified": {
             "type": "string",
             "nullable": true,
+            "x-sailpoint-lint-ignore": {
+              "schema-optional-properties-must-have-default": "Server-managed readOnly timestamp; omitted on create."
+            },
             "description": "Modification date of Campaign Template",
             "readOnly": true,
             "format": "date-time",
@@ -37197,6 +37232,10 @@
           },
           "scheduled": {
             "type": "boolean",
+            "nullable": true,
+            "x-sailpoint-lint-ignore": {
+              "schema-booleans-must-not-be-nullable": "Server-managed readOnly field; gov-cert ignores it on create and CMS treats omitted/null/false as unscheduled (false)."
+            },
             "readOnly": true,
             "description": "Indicates if this campaign template has been scheduled.",
             "example": false,
@@ -37204,16 +37243,27 @@
           },
           "ownerRef": {
             "type": "object",
+            "nullable": true,
+            "x-sailpoint-lint-ignore": {
+              "schema-optional-properties-must-have-default": "Server-populated readOnly owner reference; omitted or null on create."
+            },
             "readOnly": true,
             "description": "The owner of this template, and the owner of campaigns generated from this template via a schedule. This field is automatically populated at creation time with the current user.",
             "properties": {
               "id": {
                 "type": "string",
+                "x-sailpoint-lint-ignore": {
+                  "schema-optional-properties-must-have-default": "Server-populated owner identity ID; no default value."
+                },
                 "description": "Id of the owner",
                 "example": "2c918086676d3e0601677611dbde220f"
               },
               "type": {
                 "type": "string",
+                "x-sailpoint-lint-ignore": {
+                  "schema-optional-properties-must-have-default": "Server-populated owner reference type; no default value.",
+                  "schema-property-names-must-not-be-type": "Existing wire contract uses type as the reference discriminator (IDENTITY). Renaming it would break existing API consumers."
+                },
                 "enum": [
                   "IDENTITY"
                 ],
@@ -37222,11 +37272,18 @@
               },
               "name": {
                 "type": "string",
+                "x-sailpoint-lint-ignore": {
+                  "schema-optional-properties-must-have-default": "Server-populated owner name; no default value."
+                },
                 "description": "Name of the owner",
                 "example": "Mister Manager"
               },
               "email": {
                 "type": "string",
+                "format": "email",
+                "x-sailpoint-lint-ignore": {
+                  "schema-optional-properties-must-have-default": "Server-populated owner email; no default value."
+                },
                 "description": "Email of the owner",
                 "example": "mr.manager@example.com"
               }
@@ -37234,6 +37291,10 @@
           },
           "deadlineDuration": {
             "type": "string",
+            "nullable": true,
+            "x-sailpoint-lint-ignore": {
+              "schema-optional-properties-must-have-default": "Optional ISO-8601 duration; when omitted or null, no template deadline duration is set."
+            },
             "description": "The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was \"P2W\" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days).",
             "example": "P2W"
           },
@@ -37244,8 +37305,6 @@
         "required": [
           "name",
           "description",
-          "created",
-          "modified",
           "campaign"
         ]
       },
