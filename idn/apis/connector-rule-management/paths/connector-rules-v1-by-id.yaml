@@ -3,7 +3,9 @@ get:
   - Connector Rule Management
   summary: Get connector rule
   operationId: getConnectorRuleV1
-  description: Get a connector rule by ID.
+  description: >-
+    Get a connector rule by ID. Returns `404` for a new rule that is waiting for approval. While an update is waiting
+    for approval, this returns the active version of the rule.
   parameters:
   - name: id
     in: path
@@ -51,7 +53,15 @@ put:
   summary: Update connector rule
   description: >-
     Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`,
-    `name`, `type`
+    `name`, `type`.
+
+
+    When connector rule changes require approval, the change is saved as a pending change and the response is `202
+    Accepted`. The active rule is not changed until the change is approved.
+
+
+    Returns `400` when the rule already has a pending change, or when connector rule changes are disabled for the
+    tenant.
   operationId: putConnectorRuleV1
   parameters:
   - name: id
@@ -77,6 +87,12 @@ put:
         application/json:
           schema:
             $ref: ../schemas/connectorruleresponse.yaml
+    '202':
+      description: Change saved as a pending change, waiting for approval.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/connectorruledraftsubmission.yaml
     '400':
       $ref: ../../shared/responses/400.yaml
     '401':
@@ -103,7 +119,9 @@ delete:
   tags:
   - Connector Rule Management
   summary: Delete connector rule
-  description: Delete the connector rule for the given ID.
+  description: >-
+    Delete the connector rule for the given ID. Returns `400` when the rule has a pending change, or when connector
+    rule changes are disabled for the tenant.
   operationId: deleteConnectorRuleV1
   parameters:
   - name: id
