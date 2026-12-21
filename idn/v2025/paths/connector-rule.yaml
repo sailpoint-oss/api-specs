@@ -50,7 +50,15 @@ put:
   - Connector Rule Management
   summary: Update connector rule
   description: >-
-    Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+    Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`.
+
+
+    When connector rule changes require approval, the change is saved as a pending change and the response is `202
+    Accepted`. The active rule is not changed until the change is approved.
+
+
+    Returns `400` when the rule already has a pending change, or when connector rule changes are disabled for the
+    tenant.
   operationId: putConnectorRule
   parameters:
   - name: id
@@ -76,6 +84,12 @@ put:
         application/json:
           schema:
             $ref: ../schemas/ConnectorRuleResponse.yaml
+    '202':
+      description: Connector rule saved as a pending change, waiting for approval.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/ConnectorRuleDraftSubmission.yaml
     '400':
       $ref: ../responses/400.yaml
     '401':
@@ -102,7 +116,10 @@ delete:
   tags:
   - Connector Rule Management
   summary: Delete connector rule
-  description: Delete the connector rule for the given ID.
+  description: >-
+    Delete the connector rule for the given ID.
+    Returns `400` when the rule has a pending change, or when connector rule changes are disabled for the
+    tenant.
   operationId: deleteConnectorRule
   parameters:
   - name: id
