@@ -32,14 +32,22 @@ async function insertOrUpdateItem(item: any): Promise<void> {
 }
 
 async function postmanRequest(method: string, path: string, body?: any) {
+    // Send the body with an explicit Content-Length. Without it Node uses chunked
+    // transfer encoding, and the Postman API reads large chunked bodies as having
+    // no "collection" parameter (paramMissingError).
+    const payload = body ? Buffer.from(JSON.stringify(body), 'utf8') : undefined;
+    const headers: { [name: string]: string | number | undefined } = {
+      'X-API-Key': process.env.POSTMAN_API_KEY,
+      'Content-Type': 'application/json'
+    };
+    if (payload) {
+      headers['Content-Length'] = payload.length;
+    }
     const options = {
       method: method,
       hostname: 'api.getpostman.com',
       path: path,
-      headers: {
-        'X-API-Key': process.env.POSTMAN_API_KEY,
-        'Content-Type': 'application/json'
-      },
+      headers: headers,
       maxRedirects: 20
     };
 
@@ -61,8 +69,9 @@ async function postmanRequest(method: string, path: string, body?: any) {
           reject(error);
         });
       });
-      if (body) {
-        req.write(JSON.stringify(body))
+      req.on('error', reject);
+      if (payload) {
+        req.write(payload);
       }
       req.end();
     });
