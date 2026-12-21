@@ -697,7 +697,7 @@ tags:
       ## Pagination
 
       The aggregated Human GET embeds the first page of each paged slice. Each upstream paged call
-      sends `count=true` and reads `X-Total-Count`. Parent slices expose `totalCount` when `items` is
+      sends `count=true` and reads `x-total-count`. Parent slices expose `totalCount` when `items` is
       non-empty and set `next` when `totalCount > offset + len(items)` (aggregate offset is always 0).
       Empty slices render as `items: []` with no `totalCount`. `privilegedAccess` is never paged and
       carries no `totalCount`. When licensed, `nonHumanIdentityOwnership` pages each
@@ -707,7 +707,7 @@ tags:
 
       Human child routes (`/accounts`, `/outliers/rare-access`, `/access-history/*`,
       `/non-human-identity-ownership/{category}`) follow the SailPoint V3 pattern: pass `count=true`
-      to receive `X-Total-Count` (including `0` on empty pages). When `count` is omitted, upstream
+      to receive `x-total-count` (including `0` on empty pages). When `count` is omitted, upstream
       count work is skipped and the header is omitted.
   - name: JIT Access
     description: |
@@ -16351,8 +16351,12 @@ paths:
   /credentials/v1:
     get:
       operationId: listCredentialsV1
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
       tags:
         - Credentials
+      x-sailpoint-labels:
+        - SAF
       summary: List credentials
       description: |
         This API returns a list of credentials.
@@ -16383,7 +16387,7 @@ paths:
             type: string
           example: type eq "ACCESS_KEY"
           description: |-
-            Filter results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+            Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
             Filtering is supported for the following fields and operators:
 
@@ -16435,7 +16439,7 @@ paths:
             format: comma-separated
           required: false
           description: |-
-            Sort results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#sorting-results)
+            Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
             Sorting is supported for the following fields: **created, modified, name, nativeIdentity, resource.id, source.name, owners.primary.id, owners.primary.name, owners.primaryIdentity.id, owners.primaryIdentity.name, owners.secondaryIdentity.id, owners.secondaryIdentity.name, owners.secondaryGovernanceGroup.id, owners.secondaryGovernanceGroup.name, owners.governanceGroup.id, owners.governanceGroup.name**
           example: name
@@ -16445,10 +16449,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -16476,6 +16480,8 @@ paths:
       operationId: getCredentialV1
       tags:
         - Credentials
+      x-sailpoint-labels:
+        - SAF
       summary: Get credential
       description: |
         This API returns a single credential by its ID.
@@ -16510,10 +16516,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -16538,6 +16544,8 @@ paths:
       operationId: updateCredentialV1
       tags:
         - Credentials
+      x-sailpoint-labels:
+        - SAF
       summary: Partial update of credential
       description: |
         Use this API to update a credential using a JSON Patch payload.
@@ -16575,10 +16583,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -38526,6 +38534,9 @@ paths:
   /intelligence/v1/identities:
     get:
       operationId: getIdentityIntelligenceV1
+      x-sailpoint-lint-ignore:
+        path-error-responses-must-use-standard-error-schema: The service returns its own error body with a detailCode (IDC_IDENTITY_NOT_FOUND or IDC_IDENTITY_AMBIGUOUS). The contract tests confirm the 404 body.
+        path-response-codes-must-be-standard: The service returns 409 (detailCode IDC_IDENTITY_AMBIGUOUS) when the filter matches more than one identity.
       security:
         - userAuth:
             - sp:identity-sec-intel:read
@@ -38536,6 +38547,8 @@ paths:
         - Any
       tags:
         - Intelligence
+      x-sailpoint-labels:
+        - SAF
       summary: Get identity by filter
       description: |
         Requires tenant license idn:response-and-remediation.
@@ -38614,6 +38627,8 @@ paths:
   /intelligence/v1/identities/{id}/accounts:
     get:
       operationId: getIntelIdentityAccountsV1
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
       security:
         - userAuth:
             - sp:identity-sec-intel:read
@@ -38624,9 +38639,11 @@ paths:
         - Any
       tags:
         - Intelligence
+      x-sailpoint-labels:
+        - SAF
       summary: List identity accounts
       description: |
-        Continuation endpoint for `accounts.next`. Pass `count=true` for `X-Total-Count`.
+        Continuation endpoint for `accounts.next`. Pass `count=true` for `x-total-count`.
 
         - Human (default): omit `isNHI` or set it to `false`. Slice object (`items`).
         - Non-human identity (NHI): set `isNHI=true` (required for NHI aggregate `accounts.next` links). Bare JSON array.
@@ -38659,7 +38676,7 @@ paths:
         '200':
           description: Returns a bare array of accounts. The human path returns List Accounts wire objects. The NHI path (`isNHI=true`) returns machine account wire objects.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: Total number of accounts for this identity; present only when `count=true` was sent (including `0` on empty pages).
               schema:
                 type: integer
@@ -38742,6 +38759,8 @@ paths:
   /intelligence/v1/identities/{id}/outliers/rare-access:
     get:
       operationId: getIntelIdentityRareAccessV1
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
       security:
         - userAuth:
             - sp:identity-sec-intel:read
@@ -38752,13 +38771,15 @@ paths:
         - Any
       tags:
         - Intelligence
+      x-sailpoint-labels:
+        - SAF
       summary: List identity rare access
       description: |
         Continuation endpoint for the parent response's `outliers.rareAccess.next` link.
         Resolves the identity's first outlier, then returns one page of rare access
         items for the supplied limit and offset values. Pass `count=true` to receive
-        `X-Total-Count` (including `0` on empty pages). An identity with no outlier
-        returns an empty array with `X-Total-Count: 0` when `count=true`. Requires
+        `x-total-count` (including `0` on empty pages). An identity with no outlier
+        returns an empty array with `x-total-count: 0` when `count=true`. Requires
         tenant license idn:response-and-remediation and the IDA-outliers license.
 
         Not applicable to non-human identities (no outliers slice on the NHI envelope).
@@ -38790,7 +38811,7 @@ paths:
         '200':
           description: One page of rare access items.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: Total number of rare-access items for the resolved outlier; present only when `count=true` was sent (including `0` on empty pages).
               schema:
                 type: integer
@@ -38833,6 +38854,8 @@ paths:
   /intelligence/v1/identities/{id}/access-history/access-items:
     get:
       operationId: getIntelIdentityAccessItemHistoryV1
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
       security:
         - userAuth:
             - sp:identity-sec-intel:read
@@ -38843,11 +38866,13 @@ paths:
         - Any
       tags:
         - Intelligence
+      x-sailpoint-labels:
+        - SAF
       summary: List identity access item history
       description: |
         Continuation endpoint for the parent response's `accessHistory.accessItems.next` link.
         Returns one page of access-item history events for the supplied limit and offset values.
-        Pass `count=true` to receive `X-Total-Count` (including `0` on empty pages).
+        Pass `count=true` to receive `x-total-count` (including `0` on empty pages).
         Unsupported event types and per-record decode failures are dropped server-side.
         Requires tenant license idn:response-and-remediation.
 
@@ -38880,7 +38905,7 @@ paths:
         '200':
           description: One page of access-item history events.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: Total number of access-item history events for this identity; present only when `count=true` was sent (including `0` on empty pages).
               schema:
                 type: integer
@@ -38924,6 +38949,8 @@ paths:
   /intelligence/v1/identities/{id}/access-history/certifications:
     get:
       operationId: getIntelIdentityCertificationHistoryV1
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
       security:
         - userAuth:
             - sp:identity-sec-intel:read
@@ -38934,11 +38961,13 @@ paths:
         - Any
       tags:
         - Intelligence
+      x-sailpoint-labels:
+        - SAF
       summary: List identity certification history
       description: |
         Continuation endpoint for the parent response's `accessHistory.certifications.next` link.
         Returns one page of certification history events for the supplied limit and offset values.
-        Pass `count=true` to receive `X-Total-Count` (including `0` on empty pages).
+        Pass `count=true` to receive `x-total-count` (including `0` on empty pages).
         Per-record decode failures are dropped server-side.
         Requires tenant license idn:response-and-remediation.
 
@@ -38971,7 +39000,7 @@ paths:
         '200':
           description: One page of certification history events.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: Total number of certification history events for this identity; present only when `count=true` was sent (including `0` on empty pages).
               schema:
                 type: integer
@@ -39013,6 +39042,8 @@ paths:
   /intelligence/v1/identities/{id}/non-human-identity-ownership/{category}:
     get:
       operationId: getIntelIdentityNonHumanIdentityOwnershipV1
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
       security:
         - userAuth:
             - sp:identity-sec-intel:read
@@ -39023,6 +39054,8 @@ paths:
         - Any
       tags:
         - Intelligence
+      x-sailpoint-labels:
+        - SAF
       summary: List owned NHI identities
       description: |
         Continuation endpoint for a human parent's
@@ -39033,7 +39066,7 @@ paths:
         (`{ id, displayName, source? }`).
 
         When `ownershipRole` is omitted, the request defaults to `primary`. Pass `count=true` to
-        receive `X-Total-Count` (including `0` on empty pages). The `filters` query parameter is not
+        receive `x-total-count` (including `0` on empty pages). The `filters` query parameter is not
         supported on this route (HTTP 400).
 
         Requires tenant licenses `idn:response-and-remediation` and `idn:machine-identity-security`.
@@ -39070,7 +39103,7 @@ paths:
         '200':
           description: One page of owned non-human identities for the requested category and role.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).
               schema:
                 type: integer
@@ -39130,6 +39163,8 @@ paths:
         - Any
       tags:
         - Intelligence
+      x-sailpoint-labels:
+        - SAF
       summary: List NHI capabilities
       description: |
         Requires tenant license idn:response-and-remediation.
@@ -39202,6 +39237,8 @@ paths:
         - Any
       tags:
         - Intelligence
+      x-sailpoint-labels:
+        - SAF
       summary: List non-human identity risk factors
       description: |
         Requires tenant license idn:response-and-remediation.
@@ -39271,6 +39308,8 @@ paths:
         - Any
       tags:
         - Intelligence
+      x-sailpoint-labels:
+        - SAF
       summary: List non-human identity audit events
       description: |
         Requires tenant license idn:response-and-remediation.
@@ -39368,6 +39407,8 @@ paths:
         - Any
       tags:
         - Intelligence
+      x-sailpoint-labels:
+        - SAF
       summary: Create a response action
       description: |
         Creates a response action: the request is validated, a requestId (the correlation id) is
@@ -39467,6 +39508,8 @@ paths:
         - Any
       tags:
         - Intelligence
+      x-sailpoint-labels:
+        - SAF
       summary: Get response action status
       description: |
         Returns the current aggregate status of a previously submitted response action, identified by
@@ -41822,6 +41865,8 @@ paths:
       operationId: sendClassifyMachineAccountV1
       tags:
         - Machine Account Classify
+      x-sailpoint-labels:
+        - SAF
       summary: Classify single machine account
       security:
         - userAuth:
@@ -41849,10 +41894,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -41884,6 +41929,8 @@ paths:
       operationId: sendBulkClassifyMachineAccountsV1
       tags:
         - Machine Account Classify
+      x-sailpoint-labels:
+        - SAF
       summary: Classify multiple machine accounts
       security:
         - userAuth:
@@ -41904,10 +41951,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -41948,8 +41995,13 @@ paths:
   /account-requests/v1/machine-account-create:
     post:
       operationId: createMachineAccountRequestV1
+      x-sailpoint-lint-ignore:
+        path-security-must-define-scopes: The operation needs a user token but no OAuth scope. Access is controlled by the user levels in x-sailpoint-userLevels.
+        path-create-operations-must-return-201: The service accepts the request and returns 202. Callers poll getCreateMachineAccountRequestV1 for the result.
       tags:
         - Machine Account Creation Request
+      x-sailpoint-labels:
+        - SAF
       summary: Submit Machine Account Creation Request
       security:
         - userAuth: []
@@ -41959,10 +42011,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       description: |
         Initiates machine account creation request for the specified subtype.
@@ -42004,6 +42056,8 @@ paths:
         path-create-operations-must-return-201: Accepts the request and returns 202. Callers poll the v1 status path for the result.
       tags:
         - Machine Account Creation Request
+      x-sailpoint-labels:
+        - SAF
       summary: Machine Account Creation Request (v2)
       security:
         - userAuth:
@@ -42077,8 +42131,12 @@ paths:
   /account-requests/v1/machine-account-create/{accountRequestId}:
     get:
       operationId: getCreateMachineAccountRequestV1
+      x-sailpoint-lint-ignore:
+        path-security-must-define-scopes: The operation needs a user token but no OAuth scope. Access is controlled by the user levels in x-sailpoint-userLevels.
       tags:
         - Machine Account Creation Request
+      x-sailpoint-labels:
+        - SAF
       summary: Get Machine Account Creation Request
       description: Retrieves a account request details for machine account creation. This allows the user to view all details for given account request.
       security:
@@ -42089,10 +42147,10 @@ paths:
         - in: header
           name: X-SailPoint-Experimental
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
         - in: path
           name: accountRequestId
@@ -42149,6 +42207,8 @@ paths:
         path-create-operations-must-return-201: Accepts the request and returns 202. Callers poll the v1 status path for the result.
       tags:
         - Machine Account Creation Request
+      x-sailpoint-labels:
+        - SAF
       summary: Create Machine Account (v2)
       security:
         - userAuth:
@@ -42216,11 +42276,15 @@ paths:
     get:
       tags:
         - Machine Account Creation Request
+      x-sailpoint-labels:
+        - SAF
       summary: Machine Account Create Access
       description: |-
         This endpoint retrieves the list of sources and subtypes for which logged in user has the entitlement to create a machine account.
         The response includes a list of object detailing the source, subtype and entitlement details which enables the clients to understand if they can submit the request to create a machine account for the given subtype.
       operationId: getMachineAccountCreateAccessInfoV1
+      x-sailpoint-lint-ignore:
+        path-security-must-define-scopes: The operation needs a user token but no OAuth scope. Access is controlled by the user levels in x-sailpoint-userLevels.
       security:
         - userAuth: []
       x-sailpoint-userLevels:
@@ -42230,10 +42294,10 @@ paths:
         - in: header
           name: X-SailPoint-Experimental
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
         - name: offset
           in: query
@@ -42293,6 +42357,8 @@ paths:
       operationId: listMachineAccountMappingsV1
       tags:
         - Machine Account Mappings
+      x-sailpoint-labels:
+        - SAF
       summary: Machine account mapping for source
       description: Retrieves Machine account mappings for a specified source using Source ID.
       security:
@@ -42320,10 +42386,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -42350,6 +42416,8 @@ paths:
       operationId: setMachineAccountMappingsV1
       tags:
         - Machine Account Mappings
+      x-sailpoint-labels:
+        - SAF
       summary: Update source's machine account mappings
       description: Use this API to update Machine Account Attribute Mapping for a Source. A token with ORG_ADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
       security:
@@ -42373,10 +42441,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -42410,8 +42478,12 @@ paths:
           $ref: '#/components/responses/500'
     post:
       operationId: createMachineAccountMappingsV1
+      x-sailpoint-lint-ignore:
+        path-create-operations-must-return-201: Clients rely on the documented 200 response. Changing it would break them.
       tags:
         - Machine Account Mappings
+      x-sailpoint-labels:
+        - SAF
       summary: Create machine account mappings
       security:
         - userAuth:
@@ -42439,10 +42511,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -42476,6 +42548,8 @@ paths:
       operationId: deleteMachineAccountMappingsV1
       tags:
         - Machine Account Mappings
+      x-sailpoint-labels:
+        - SAF
       summary: Delete source's machine account mappings
       description: |-
         Use this API to remove machine account attribute mappings for a Source. 
@@ -42501,10 +42575,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '204':
@@ -42526,6 +42600,8 @@ paths:
       operationId: getMachineAccountRecommendationV1
       tags:
         - Machine Account Recommendation
+      x-sailpoint-labels:
+        - SAF
       summary: Get machine account recommendation
       description: |
         This API returns the machine account discovery recommendation for an account. The recommendation states whether
@@ -42552,10 +42628,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
         - name: id
           in: path
@@ -42587,8 +42663,12 @@ paths:
   /ai-recommendations/v1/reasons/machine-account-discovery:
     get:
       operationId: listMachineAccountDiscoveryReasonsV1
+      x-sailpoint-lint-ignore:
+        path-list-endpoints-must-support-pagination: The service returns the whole list and does not take limit or offset. Adding pagination is an API change for the owning team.
       tags:
         - Machine Account Recommendation
+      x-sailpoint-labels:
+        - SAF
       summary: List machine account discovery reasons
       description: |
         This API returns the reasons that machine account discovery can report for a recommendation. Each reason has an
@@ -42620,10 +42700,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
         - name: Accept-Language
           in: header
@@ -42658,9 +42738,13 @@ paths:
     post:
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       summary: Bulk Retrieve of Source Subtypes
       description: This endpoint retrieves the subtypes for given subtypeIds.
       operationId: loadBulkSourceSubtypesV1
+      x-sailpoint-lint-ignore:
+        path-bulk-operations-must-return-207: The service returns 200 with the subtypes it found, as the contract tests confirm. Changing the documented status would break existing clients.
       security:
         - userAuth:
             - idn:sources:manage
@@ -42674,10 +42758,10 @@ paths:
         - in: header
           name: X-SailPoint-Experimental
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -42711,8 +42795,12 @@ paths:
       summary: Retrieve all subtypes
       description: Get all machine account subtypes.
       operationId: listSourceSubtypesV1
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: query
           name: filters
@@ -42746,10 +42834,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
         - $ref: '#/components/parameters/count'
         - $ref: '#/components/parameters/limit'
@@ -42804,16 +42892,22 @@ paths:
       summary: Create subtype
       description: Create a new machine account subtype.
       operationId: createSourceSubtypeV1
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
+        schema-property-names-must-not-be-type: type is the existing wire name of this property. Renaming it would break existing clients.
+        path-create-operations-must-return-201: The service returns 200, as the contract tests confirm. Changing the documented status would break existing clients.
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -42904,6 +42998,8 @@ paths:
       operationId: getSourceSubtypeByIdV1
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: path
           name: subtypeId
@@ -42916,10 +43012,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -42957,8 +43053,12 @@ paths:
         Update fields of a machine account subtype by subtype ID.
         Patchable fields only include: `displayName`, `description`.
       operationId: patchMachineAccountSubtypeV1
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: path
           name: subtypeId
@@ -42971,10 +43071,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -43024,8 +43124,12 @@ paths:
 
         Note: If subtype has approval settings or entitlement for machine account creation enablement then it'll be also deleted.
       operationId: deleteMachineAccountSubtypeV1
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: path
           name: subtypeId
@@ -43038,10 +43142,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '204':
@@ -43069,6 +43173,8 @@ paths:
     get:
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       summary: Machine Subtype Approval Config
       description: This endpoint retrieves the approval configuration for machine account creation and deletion at the machine subtype level. By providing a specific subtypeId in the path, clients can fetch the approval rules and settings (such as required approvers and comments policy) that govern account creation and deletion for that particular machine subtype. The response includes a MachineAccountSubtypeConfigDto object detailing these configurations, enabling clients to understand or display the approval workflow required for creating and deleting machine accounts of the given subtype. Use this endpoint to get machine subtype level approval config for account creation and deletion.
       operationId: getMachineAccountSubtypeApprovalConfigV1
@@ -43085,10 +43191,10 @@ paths:
         - in: header
           name: X-SailPoint-Experimental
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
         - in: path
           name: subtypeId
@@ -43121,6 +43227,8 @@ paths:
       operationId: updateMachineAccountSubtypeApprovalConfigV1
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       summary: Machine Subtype Approval Config
       description: Updates the approval configuration for machine account deletion at the specified machine subtype level. This endpoint allows clients to modify approval rules and settings (such as required approvers and comments policy) for account creation and deletion workflows associated with a given subtypeId. Use this to customize or enforce approval requirements for creating and deleting machine accounts of a particular subtype.
       security:
@@ -43137,10 +43245,10 @@ paths:
         - in: header
           name: X-SailPoint-Experimental
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
         - in: path
           name: subtypeId
@@ -43232,6 +43340,8 @@ paths:
       operationId: listSourceSubtypesV2
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: query
           name: filters
@@ -43402,6 +43512,8 @@ paths:
       operationId: createSourceSubtypeV2
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - name: X-SailPoint-Experimental
           in: header
@@ -43508,6 +43620,8 @@ paths:
       operationId: listSourceSubtypeTargetsV2
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: query
           name: filters
@@ -43600,6 +43714,8 @@ paths:
       operationId: getSourceSubtypeByIdV2
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: path
           name: id
@@ -43693,6 +43809,8 @@ paths:
       operationId: patchMachineAccountSubtypeV2
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: path
           name: id
@@ -43776,6 +43894,8 @@ paths:
       operationId: deleteMachineAccountSubtypeV2
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: path
           name: id
@@ -43842,6 +43962,8 @@ paths:
       operationId: createSourceSubtypeOverrideV2
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: path
           name: id
@@ -43938,6 +44060,8 @@ paths:
       operationId: getSourceSubtypeProvisioningPolicyV2
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: path
           name: id
@@ -44028,6 +44152,8 @@ paths:
       operationId: createSourceSubtypeProvisioningPolicyV2
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: path
           name: id
@@ -44133,6 +44259,8 @@ paths:
       operationId: patchSourceSubtypeProvisioningPolicyV2
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: path
           name: id
@@ -44209,6 +44337,8 @@ paths:
       operationId: deleteSourceSubtypeProvisioningPolicyV2
       tags:
         - Machine Account Subtypes
+      x-sailpoint-labels:
+        - SAF
       parameters:
         - in: path
           name: id
@@ -44256,8 +44386,12 @@ paths:
   /machine-accounts/v1:
     get:
       operationId: listMachineAccountsV1
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: List machine accounts
       description: 'This returns a list of machine accounts.  '
       security:
@@ -44352,10 +44486,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -44388,6 +44522,8 @@ paths:
       operationId: getMachineAccountV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Get machine account details
       description: 'Use this API to return the details for a single machine account by its ID.  '
       security:
@@ -44443,6 +44579,8 @@ paths:
       operationId: updateMachineAccountV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Update machine account details
       description: |
         Use this API to update machine accounts details.
@@ -44550,6 +44688,8 @@ paths:
       operationId: enableMachineAccountV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Enable machine account
       description: |
         This API submits a task to enable a machine account and returns the task ID.
@@ -44611,6 +44751,8 @@ paths:
       operationId: disableMachineAccountV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Disable machine account
       description: |
         This API submits a task to disable a machine account and returns the task ID.
@@ -44672,6 +44814,8 @@ paths:
       operationId: reloadMachineAccountV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Reload machine account
       description: |
         This API asynchronously reloads the machine account directly from the connector and performs a one-time aggregation. It returns the task ID.
@@ -44698,10 +44842,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '202':
@@ -44732,6 +44876,8 @@ paths:
       operationId: deleteMachineAccountAsyncV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Remove machine account
       description: |
         Use this API to remove a machine account from SailPoint Identity Security. The source account is left unchanged, and a removed machine account can be re-created during the next aggregation. The response returns the task ID.
@@ -44766,10 +44912,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '202':
@@ -44800,6 +44946,8 @@ paths:
       operationId: unlockMachineAccountV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Unlock machine account
       description: |
         This API submits a task to unlock a machine account and returns the task ID.
@@ -44861,6 +45009,8 @@ paths:
       operationId: deleteMachineAccountV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Delete machine account
       description: |
         Use this API to submit a request to delete a machine account from its source. Depending on the tenant's account deletion approval settings, the request can need approval before the account is deleted. The response returns the ID of the account request.
@@ -44889,10 +45039,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -44929,6 +45079,8 @@ paths:
       operationId: getMachineAccountEntitlementsV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: List machine account entitlements
       description: |
         Use this API to list the entitlements held by a machine account. Use `limit` and `offset` to page through the results.
@@ -44958,10 +45110,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -44992,8 +45144,12 @@ paths:
   /machine-accounts/v1/{id}/machine-identities:
     get:
       operationId: listMachineAccountMachineIdentitiesV1
+      x-sailpoint-lint-ignore:
+        path-list-endpoints-must-support-pagination: The service returns the whole list and does not take limit or offset. Adding pagination is an API change for the owning team.
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: List linked machine identities
       description: |
         Use this API to list the machine identities that are linked to a machine account through source resource links. The response is an empty list when no machine identities are linked.
@@ -45023,10 +45179,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -45059,6 +45215,8 @@ paths:
       operationId: getMachineAccountsSummaryV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Get machine account candidate summary
       description: |
         Use this API to count the machine account candidates that are not yet linked to a machine identity, grouped by the classification method that found them. Candidates that are correlated to a human identity are counted in `human`; candidates that are not correlated to any identity are counted in `uncorrelated`.
@@ -45081,7 +45239,7 @@ paths:
             type: string
           example: source.id eq "8d3e0094e99445de98eef6c75e25jc04"
           description: |-
-            Filter results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+            Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
             Filtering is supported for the following fields and operators:
 
@@ -45091,10 +45249,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -45125,6 +45283,8 @@ paths:
       operationId: updateMachineAccountsInBulkV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Update machine accounts in bulk
       description: |
         Use this API to apply the same [JSON Patch](https://tools.ietf.org/html/rfc6902) to up to 100 machine accounts. The response has one result per requested machine account, in no particular order. Each result has its own HTTP-style `status`: `200` when the update succeeded, `404` when the account was not found or is not accessible to the caller, `409` when the same ID appears more than once in the batch, or `400` when that row cannot be updated.
@@ -45195,6 +45355,8 @@ paths:
       operationId: enableMachineAccountsInBulkV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Enable machine accounts in bulk
       description: |
         Use this API to submit one task that enables up to 100 machine accounts, and get the task ID. Machine accounts that are already enabled or that can't be enabled are skipped. When none of the machine accounts can be enabled, the task completes with an error.
@@ -45255,6 +45417,8 @@ paths:
       operationId: disableMachineAccountsInBulkV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Disable machine accounts in bulk
       description: |
         Use this API to submit one task that disables up to 100 machine accounts, and get the task ID. Machine accounts that are already disabled or that can't be disabled are skipped. When none of the machine accounts can be disabled, the task completes with an error.
@@ -45315,6 +45479,8 @@ paths:
       operationId: reloadMachineAccountsInBulkAsyncV1
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Reload machine accounts in bulk
       description: |
         Use this API to submit one task that reloads up to 100 machine accounts from their sources, and get the task ID. Machine accounts that can't be reloaded are skipped. When none of the machine accounts can be reloaded, the task completes with an error.
@@ -45372,8 +45538,12 @@ paths:
   /machine-accounts/v2:
     get:
       operationId: listMachineAccountsV2
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: List machine accounts
       description: |
         Use this API to get a list of machine accounts. By default, the list includes machine accounts that are linked to a machine identity or to a source resource.
@@ -45410,7 +45580,7 @@ paths:
             type: string
           example: machineIdentity.id eq "2c9180858082150f0180893dbaf44201"
           description: |-
-            Filter results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+            Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
             Filtering is supported for the following fields and operators:
 
@@ -45499,7 +45669,7 @@ paths:
             format: comma-separated
           example: id,name
           description: |-
-            Sort results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#sorting-results)
+            Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
             Sorting is supported for the following fields: **id, name, nativeIdentity, uuid, description, machineIdentity.id, machineIdentity.name, subtype.technicalName, subtype.displayName, accessType, environment, ownerIdentity, ownerIdentity.id, ownerIdentity.name, owners.primary.id, owners.primary.name, owners.secondaryIdentity.id, owners.secondaryIdentity.name, owners.governanceGroup.id, owners.governanceGroup.name, manuallyCorrelated, enabled, locked, hasEntitlements, attributes, connectorAttributes, source.id, source.name, datasetId, resource.id, type, created, modified, risk.severity, permissionLevel, lastUsedAt**
 
@@ -45507,10 +45677,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -45543,6 +45713,8 @@ paths:
       operationId: getMachineAccountV2
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Get machine account details
       description: |
         Use this API to get the details of a machine account, including all of its linked machine identities.
@@ -45603,6 +45775,8 @@ paths:
       operationId: updateMachineAccountV2
       tags:
         - Machine Accounts
+      x-sailpoint-labels:
+        - SAF
       summary: Update machine account details
       description: |
         Use this API to update a machine account with a [JSON Patch](https://tools.ietf.org/html/rfc6902) document. The response is the updated machine account.
@@ -45723,6 +45897,8 @@ paths:
       operationId: getMachineClassificationConfigV1
       tags:
         - Machine Classification Config
+      x-sailpoint-labels:
+        - SAF
       summary: Machine classification config for source
       description: This API returns a Machine Classification Config for a Source using Source ID.
       security:
@@ -45748,10 +45924,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -45776,6 +45952,8 @@ paths:
       operationId: setMachineClassificationConfigV1
       tags:
         - Machine Classification Config
+      x-sailpoint-labels:
+        - SAF
       summary: Update source's classification config
       description: Use this API to update Classification Config for a Source. A token with ORG_ADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
       security:
@@ -45799,10 +45977,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -45833,6 +46011,8 @@ paths:
       operationId: deleteMachineClassificationConfigV1
       tags:
         - Machine Classification Config
+      x-sailpoint-labels:
+        - SAF
       summary: Delete source's classification config
       description: |-
         Use this API to remove Classification Config for a Source. 
@@ -45858,10 +46038,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -45881,8 +46061,12 @@ paths:
   /machine-identities/v1:
     get:
       operationId: listMachineIdentitiesV1
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: List machine identities
       description: This API returns a list of machine identities.
       security:
@@ -45949,10 +46133,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
         - $ref: '#/components/parameters/count'
         - $ref: '#/components/parameters/limit'
@@ -45980,8 +46164,12 @@ paths:
           $ref: '#/components/responses/500'
     post:
       operationId: createMachineIdentityV1
+      x-sailpoint-lint-ignore:
+        path-create-operations-must-return-201: Clients rely on the documented 200 response. Changing it would break them.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Create machine identity
       security:
         - userAuth:
@@ -46022,16 +46210,18 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
   /machine-identities/v1/{id}:
     get:
       operationId: getMachineIdentityV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Get machine identity details
       description: This API returns a single machine identity using the Machine Identity ID.
       security:
@@ -46082,6 +46272,8 @@ paths:
       operationId: updateMachineIdentityV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Update machine identity details
       description: |
         Use this API to update machine identity details.
@@ -46169,6 +46361,8 @@ paths:
       operationId: deleteMachineIdentityV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Delete machine identity
       description: The API returns successful response if the requested machine identity was deleted.
       security:
@@ -46213,13 +46407,17 @@ paths:
   /machine-identities/v1/{id}/anomalies:
     get:
       operationId: listMachineIdentityAnomaliesV1
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: List machine identity anomalies
       description: |-
         Returns a paginated list of anomalies detected for the specified machine identity (agent).
 
-        Set **count=true** to populate the *X-Total-Count* response header with the total number of anomalies for the agent. Combine **limit=0** with **count=true** to retrieve only the count with an empty result body.
+        Set **count=true** to populate the *x-total-count* response header with the total number of anomalies for the agent. Combine **limit=0** with **count=true** to retrieve only the count with an empty result body.
       security:
         - userAuth:
             - idn:mis-identity:read
@@ -46250,10 +46448,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
         - $ref: '#/components/parameters/count'
         - $ref: '#/components/parameters/limit'
@@ -46262,7 +46460,7 @@ paths:
         '200':
           description: List of anomalies for the machine identity.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: Total number of anomalies for the agent. Only returned when **count=true** is specified on the request.
               schema:
                 type: integer
@@ -46287,8 +46485,12 @@ paths:
   /machine-identities/v1/{id}/delete-async:
     delete:
       operationId: deleteMachineIdentityAsyncV1
+      x-sailpoint-lint-ignore:
+        path-async-operations-must-return-202: The service returns 200, with an empty body when the machine identity was deleted at once and a task status otherwise. Changing the documented status would break existing clients.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Delete AI agent asynchronously
       description: |
         This API deletes an AI agent machine identity. It applies only to AI agents. Application machine identities return
@@ -46319,10 +46521,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -46348,6 +46550,8 @@ paths:
       operationId: getUnsanctionedAnomalySummaryV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Get unsanctioned application anomaly summary
       description: Returns aggregate counts (distinct agents, distinct owners, and total events) for anomalies of type **unsanctioned_app** across the tenant. Powers the Unsanctioned Agents card on the Agent Registry page.
       security:
@@ -46359,10 +46563,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -46388,6 +46592,8 @@ paths:
       operationId: getMachineIdentityAllCountsV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Get owner machine identity counts
       description: |
         This API returns the number of application machine identities, AI agent machine identities, and machine accounts
@@ -46418,7 +46624,7 @@ paths:
             type: string
           example: ownerId eq "me"
           description: |-
-            Filter results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+            Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
             Filtering is supported for the following fields and operators:
 
@@ -46428,10 +46634,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -46457,6 +46663,8 @@ paths:
       operationId: getMachineIdentityAgentCountsV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Get AI agent counts
       description: |
         This API returns tenant-wide summary counts for AI agent machine identities: the total, unsanctioned agents,
@@ -46480,10 +46688,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -46509,6 +46717,8 @@ paths:
       operationId: getMachineIdentityApplicationCountsV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Get application counts
       description: |
         This API returns tenant-wide summary counts for application machine identities: the total, unsanctioned
@@ -46532,10 +46742,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -46561,6 +46771,8 @@ paths:
       operationId: getMachineIdentityDailyCountsV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Get daily non-human entity counts
       description: |
         This API returns daily counts of machine identities, machine accounts, capabilities, credentials, and browser profiles
@@ -46649,6 +46861,8 @@ paths:
       operationId: listMachineIdentitiesV2
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: List machine identities
       description: This API returns a list of machine identities.
       security:
@@ -46787,8 +47001,11 @@ paths:
       operationId: createMachineIdentityV2
       x-sailpoint-lint-ignore:
         path-201-responses-must-define-location-header: The service returns the created machine identity in the response body and does not set a Location header.
+        path-create-operations-must-return-201: The service returns 200, as the contract tests confirm. Changing the documented status would break existing clients.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Create machine identity
       description: |-
         Use this API to create a machine identity. Additional owners may be either up to ten human (IDENTITY) references or exactly one GOVERNANCE_GROUP reference - not both. The maximum supported length for the description field is 2000 characters.
@@ -46840,6 +47057,8 @@ paths:
       operationId: getMachineIdentityV2
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Get machine identity details
       description: This API returns a single machine identity using the Machine Identity ID.
       security:
@@ -46894,6 +47113,8 @@ paths:
       operationId: updateMachineIdentityV2
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Partial update of machine identity
       description: |
         Use this API to selectively update machine identity details using a JSONPatch payload.
@@ -47004,6 +47225,8 @@ paths:
       operationId: deleteMachineIdentityV2
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Delete machine identity
       description: The API returns a successful response if the requested machine identity was deleted.
       security:
@@ -47048,8 +47271,12 @@ paths:
   /machine-identities/v2/{id}/delete-async:
     delete:
       operationId: deleteMachineIdentityAsyncV2
+      x-sailpoint-lint-ignore:
+        path-async-operations-must-return-202: The service returns 200, with an empty body when the machine identity was deleted at once and a task status otherwise. Changing the documented status would break existing clients.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Delete AI agent asynchronously
       description: |
         This API deletes an AI agent machine identity. It applies only to AI agents. Application machine identities return
@@ -47080,10 +47307,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -47107,8 +47334,12 @@ paths:
   /machine-identities/v2/{id}/accounts:
     get:
       operationId: listMachineIdentityAccountsV2
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: List linked machine accounts
       description: |
         This API returns the machine accounts that are linked to a machine identity. It supports the same filters and
@@ -47147,7 +47378,7 @@ paths:
             type: string
           example: hasEntitlements eq true
           description: |-
-            Filter results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+            Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
             Filtering is supported for the following fields and operators:
 
@@ -47212,7 +47443,7 @@ paths:
             format: comma-separated
           example: id,name
           description: |-
-            Sort results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#sorting-results)
+            Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
             Sorting is supported for the following fields: **id, name, nativeIdentity, ownerIdentity, uuid, description, machineIdentity.id, machineIdentity.name, subtype.technicalName, subtype.displayName, accessType, environment, manuallyCorrelated, enabled, locked, hasEntitlements, ownerIdentity.id, ownerIdentity.name, attributes, source.id, source.name, created, modified, risk.severity, permissionLevel, lastUsedAt**
 
@@ -47220,10 +47451,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -47249,8 +47480,12 @@ paths:
   /machine-identities/v2/{id}/capabilities:
     get:
       operationId: listMachineIdentityCapabilitiesV2
+      x-sailpoint-lint-ignore:
+        path-list-endpoints-must-support-pagination: The service returns the whole list and does not take limit or offset. Adding pagination is an API change for the owning team.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: List machine identity capabilities
       description: |
         This API returns all capabilities, such as MCP servers and tools, that are linked to a machine identity. The list
@@ -47282,10 +47517,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -47311,8 +47546,12 @@ paths:
   /machine-identities/v2/{id}/entitlements:
     get:
       operationId: listMachineIdentityEntitlementsV2
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: List machine identity entitlements
       description: |
         This API returns the entitlements held by the machine accounts that are linked to a machine identity.
@@ -47350,7 +47589,7 @@ paths:
             type: string
           example: entitlementName sw "Finance"
           description: |-
-            Filter results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+            Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
             Filtering is supported for the following fields and operators:
 
@@ -47365,16 +47604,16 @@ paths:
             format: comma-separated
           example: entitlementName
           description: |-
-            Sort results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#sorting-results)
+            Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
             Sorting is supported for the following fields: **entitlementName**
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -47402,6 +47641,8 @@ paths:
       operationId: getMachineIdentityAgentCountsV2
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Get AI agent counts
       description: |
         This API returns tenant-wide summary counts for AI agent machine identities: the total, unsanctioned agents,
@@ -47425,10 +47666,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -47454,6 +47695,8 @@ paths:
       operationId: getMachineIdentityApplicationCountsV2
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Get application counts
       description: |
         This API returns tenant-wide summary counts for application machine identities: the total, unsanctioned
@@ -47477,10 +47720,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -47504,8 +47747,13 @@ paths:
   /machine-identities/v2/hostnames:
     get:
       operationId: listMachineIdentityHostnamesV2
+      x-sailpoint-lint-ignore:
+        path-list-endpoints-must-support-pagination: The service returns the whole list and does not take limit or offset. Adding pagination is an API change for the owning team.
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: List AI agent hostnames
       description: |
         This API returns the distinct hostnames of AI agent machine identities, in ascending order. Hostnames are returned
@@ -47557,10 +47805,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -47589,8 +47837,12 @@ paths:
   /machine-identities/v1/bulk-update:
     post:
       operationId: updateMachineIdentitiesInBulkV2
+      x-sailpoint-lint-ignore:
+        path-operation-id-must-include-collection-version: The operation is on a /v2 path, and SDK method names come from the operationId. Renaming it would break existing SDK users.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Bulk update machine identities
       description: |
         This API applies the same JSON Patch operations to up to 100 machine identities and returns a result for each
@@ -47669,8 +47921,12 @@ paths:
   /machine-identities/v1/bulk-delete:
     post:
       operationId: deleteMachineIdentitiesInBulkV2
+      x-sailpoint-lint-ignore:
+        path-operation-id-must-include-collection-version: The operation is on a /v2 path, and SDK method names come from the operationId. Renaming it would break existing SDK users.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Bulk delete machine identities
       description: |
         This API deletes up to 100 machine identities and returns a result for each requested ID.
@@ -47727,9 +47983,14 @@ paths:
     get:
       x-sailpoint-lint-ignore:
         path-operation-check: The response is a wrapper object ({configs}) that holds the list. Renaming the existing operationId would be a breaking SDK change.
+        path-parameters-must-not-be-named-type: type is the existing wire name of this parameter. Renaming it would break existing clients.
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
+        path-single-resource-operations-must-define-404: The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
       operationId: listOwnershipCorrelationConfigsV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: List ownership correlation configs
       description: Returns the OWNER_PRIMARY and OWNER_SECONDARY correlation configs for the specified source resource, creating default rows if they are missing. Use the optional type query parameter to return a single matching config.
       security:
@@ -47772,10 +48033,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -47807,6 +48068,8 @@ paths:
       operationId: getOwnershipCorrelationConfigV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Get ownership correlation config
       description: This end-point retrieves a single ownership correlation config by ID for the specified source resource.
       security:
@@ -47845,10 +48108,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -47873,6 +48136,8 @@ paths:
       operationId: patchOwnershipCorrelationConfigV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Patch ownership correlation config
       description: Selectively updates an ownership correlation config using an RFC 6902 JSONPatch payload. Only replace on /attributes (full object) and replace on /rules (full array; merge by stable rule id, remove rules omitted from the array) are allowed.
       security:
@@ -47911,10 +48176,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -47956,6 +48221,8 @@ paths:
       operationId: deleteOwnershipCorrelationConfigV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Delete ownership correlation config
       description: Deletes the ownership correlation config with the specified ID for the given source resource.
       security:
@@ -47994,10 +48261,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '204':
@@ -48019,6 +48286,8 @@ paths:
       operationId: startMachineIdentityAggregationV1
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: Start machine identity aggregation
       security:
         - userAuth:
@@ -48066,16 +48335,20 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
   /machine-identity-user-entitlements/v1:
     get:
       operationId: listMachineIdentityUserEntitlementsV1
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
       tags:
         - Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: List machine identity's user entitlements
       description: This API returns a list of user entitlements associated with machine identities.
       security:
@@ -48122,10 +48395,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
         - $ref: '#/components/parameters/count'
         - $ref: '#/components/parameters/limit'
@@ -48156,6 +48429,8 @@ paths:
       operationId: submitMachineIdentityLifecycleActionV1
       tags:
         - Machine Identity Lifecycle Actions
+      x-sailpoint-labels:
+        - SAF
       summary: Submit machine identity lifecycle action
       description: |
         Submits a request to activate or deactivate a machine identity. Supported actions are `ACTIVATE`
@@ -48239,6 +48514,8 @@ paths:
       operationId: listMachineIdentityLifecycleActionsV1
       tags:
         - Machine Identity Lifecycle Actions
+      x-sailpoint-labels:
+        - SAF
       summary: List machine identity lifecycle actions
       description: |
         Returns the lifecycle action requests that you submitted. Requests that other users submitted
@@ -48362,6 +48639,8 @@ paths:
       operationId: getMachineIdentityLifecycleActionV1
       tags:
         - Machine Identity Lifecycle Actions
+      x-sailpoint-labels:
+        - SAF
       summary: Get machine identity lifecycle action
       description: |
         Returns a single lifecycle action request, including its current status, approval details, and
@@ -48421,6 +48700,8 @@ paths:
       operationId: cancelMachineIdentityLifecycleActionV1
       tags:
         - Machine Identity Lifecycle Actions
+      x-sailpoint-labels:
+        - SAF
       summary: Cancel machine identity lifecycle action
       description: |
         Cancels a lifecycle action request that hasn't started provisioning yet. When the cancel is
@@ -48496,8 +48777,12 @@ paths:
   /machine-identity-metadata/v1/subtypes:
     get:
       operationId: listMachineIdentitySubtypesV1
+      x-sailpoint-lint-ignore:
+        path-list-endpoints-must-support-pagination: The service returns the whole list and does not take limit or offset. Adding pagination is an API change for the owning team.
       tags:
         - Machine Identity Metadata
+      x-sailpoint-labels:
+        - SAF
       summary: List machine identity subtypes
       description: |
         This API returns the machine identity subtypes available in the tenant.
@@ -48522,10 +48807,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -48558,6 +48843,8 @@ paths:
       operationId: getMachineMappingTargetIdentityAttributesV1
       tags:
         - Machine Mapping Metadata
+      x-sailpoint-labels:
+        - SAF
       summary: List target identity attributes
       description: |
         This API returns the identity attribute names that a machine mapping can target.
@@ -48582,10 +48869,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -48617,6 +48904,8 @@ paths:
       operationId: getMachineMappingTargetAccountAttributesV1
       tags:
         - Machine Mapping Metadata
+      x-sailpoint-labels:
+        - SAF
       summary: List target account attributes
       description: |
         This API returns the account attribute names that a machine mapping can target.
@@ -48646,10 +48935,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -55051,6 +55340,9 @@ paths:
   /personal-access-tokens/v1:
     get:
       operationId: listPersonalAccessTokensV1
+      x-sailpoint-lint-ignore:
+        path-list-endpoints-must-support-pagination: The service returns the whole list and does not take limit or offset. Adding pagination is an API change for the owning team.
+        path-query-parameters-must-be-camel-case: owner-id is the existing wire name of this parameter. Renaming it would break existing clients.
       security:
         - userAuth:
             - sp:my-personal-access-tokens:read
@@ -55061,6 +55353,8 @@ paths:
         - Any
       tags:
         - Personal Access Tokens
+      x-sailpoint-labels:
+        - SAF
       summary: List personal access tokens
       description: This gets a collection of personal access tokens associated with the optional `owner-id`.  query parameter. If the `owner-id` query parameter is omitted, all personal access tokens  for a tenant will be retrieved, but the caller must have the 'idn:all-personal-access-tokens:read' right.
       parameters:
@@ -55108,6 +55402,8 @@ paths:
           $ref: '#/components/responses/500'
     post:
       operationId: createPersonalAccessTokenV1
+      x-sailpoint-lint-ignore:
+        path-create-operations-must-return-201: The service returns 200, as the contract tests confirm. Changing the documented status would break existing clients.
       security:
         - userAuth:
             - sp:my-personal-access-tokens:manage
@@ -55116,6 +55412,8 @@ paths:
         - Any
       tags:
         - Personal Access Tokens
+      x-sailpoint-labels:
+        - SAF
       summary: Create personal access token
       description: |-
         This creates a personal access token.
@@ -55163,6 +55461,8 @@ paths:
         - Any
       tags:
         - Personal Access Tokens
+      x-sailpoint-labels:
+        - SAF
       summary: Patch personal access token
       description: |-
         This performs a targeted update to the field(s) of a Personal Access Token.
@@ -55242,6 +55542,8 @@ paths:
         - Any
       tags:
         - Personal Access Tokens
+      x-sailpoint-labels:
+        - SAF
       summary: Delete personal access token
       description: This deletes a personal access token.
       parameters:
@@ -55278,6 +55580,8 @@ paths:
         - ORG_ADMIN
       tags:
         - Personal Access Tokens
+      x-sailpoint-labels:
+        - SAF
       summary: Bulk update personal access tokens
       description: |-
         This applies a single [JSON Patch](https://tools.ietf.org/html/rfc6902) document to multiple personal access tokens (PATs) in the current tenant in one request.
@@ -56120,8 +56424,12 @@ paths:
   /public-machine-identities/v1:
     get:
       operationId: listPublicMachineIdentitiesV1
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for this optional value. A default would make generated SDKs send it on every request.
       tags:
         - Public Machine Identities
+      x-sailpoint-labels:
+        - SAF
       summary: List public machine identities
       description: Get a list of machine identities with a reduced public payload (`id`, `name`, `description`, and optionally `subtype` and the primary `owner`). Any authenticated user with the default scope can call this endpoint; it does not require the `idn:mis-identity:read` scope.
       security:
@@ -56171,10 +56479,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       responses:
         '200':
@@ -76537,6 +76845,8 @@ components:
         minLength: 1
         maxLength: 128
     intelligence-is-nhi:
+      x-sailpoint-lint-ignore:
+        path-query-parameters-must-be-camel-case: isNHI is the existing wire name of this parameter. Renaming it would break existing clients.
       name: isNHI
       in: query
       required: false
