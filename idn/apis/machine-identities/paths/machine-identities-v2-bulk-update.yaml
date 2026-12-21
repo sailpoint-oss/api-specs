@@ -1,7 +1,12 @@
 post:
   operationId: updateMachineIdentitiesInBulkV2
+  x-sailpoint-lint-ignore:
+    path-operation-id-must-include-collection-version: >-
+      The operation is on a /v2 path, and SDK method names come from the operationId. Renaming it would break existing SDK users.
   tags:
     - Machine Identities
+  x-sailpoint-labels:
+    - SAF
   summary: Bulk update machine identities
   description: |
     This API applies the same JSON Patch operations to up to 100 machine identities and returns a result for each

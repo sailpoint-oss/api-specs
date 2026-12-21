@@ -1,5 +1,10 @@
 get:
   operationId: getIdentityIntelligenceV1
+  x-sailpoint-lint-ignore:
+    path-error-responses-must-use-standard-error-schema: >-
+      The service returns its own error body with a detailCode (IDC_IDENTITY_NOT_FOUND or IDC_IDENTITY_AMBIGUOUS). The contract tests confirm the 404 body.
+    path-response-codes-must-be-standard: >-
+      The service returns 409 (detailCode IDC_IDENTITY_AMBIGUOUS) when the filter matches more than one identity.
   security:
   - userAuth:
     - sp:identity-sec-intel:read
@@ -10,6 +15,8 @@ get:
   - Any
   tags:
   - Intelligence
+  x-sailpoint-labels:
+  - SAF
   summary: Get identity by filter
   description: |
     Requires tenant license idn:response-and-remediation.

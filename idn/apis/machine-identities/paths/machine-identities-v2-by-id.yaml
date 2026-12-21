@@ -2,6 +2,8 @@ get:
   operationId: getMachineIdentityV2
   tags:
     - Machine Identities
+  x-sailpoint-labels:
+    - SAF
   summary: Get machine identity details
   description: This API returns a single machine identity using the Machine Identity ID.
   security:
@@ -56,6 +58,8 @@ patch:
   operationId: updateMachineIdentityV2
   tags:
     - Machine Identities
+  x-sailpoint-labels:
+    - SAF
   summary: Partial update of machine identity
   description: |
     Use this API to selectively update machine identity details using a JSONPatch payload.
@@ -167,6 +171,8 @@ delete:
   operationId: deleteMachineIdentityV2
   tags:
     - Machine Identities
+  x-sailpoint-labels:
+    - SAF
   summary: Delete machine identity
   description: The API returns a successful response if the requested machine identity was deleted.
   security:

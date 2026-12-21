@@ -2,6 +2,8 @@ post:
   operationId: updateMachineAccountsInBulkV1
   tags:
   - Machine Accounts
+  x-sailpoint-labels:
+  - SAF
   summary: Update machine accounts in bulk
   description: |
     Use this API to apply the same [JSON Patch](https://tools.ietf.org/html/rfc6902) to up to 100 machine accounts. The response has one result per requested machine account, in no particular order. Each result has its own HTTP-style `status`: `200` when the update succeeded, `404` when the account was not found or is not accessible to the caller, `409` when the same ID appears more than once in the batch, or `400` when that row cannot be updated.

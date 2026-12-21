@@ -2,6 +2,8 @@ get:
   operationId: getMachineClassificationConfigV1
   tags:
   - Machine Classification Config
+  x-sailpoint-labels:
+  - SAF
   summary: Machine classification config for source
   description: This API returns a Machine Classification Config for a Source using Source ID.
   security:
@@ -27,10 +29,10 @@ get:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '200':
@@ -55,6 +57,8 @@ put:
   operationId: setMachineClassificationConfigV1
   tags:
   - Machine Classification Config
+  x-sailpoint-labels:
+  - SAF
   summary: Update source's classification config
   description: >-
     Use this API to update Classification Config for a Source. A token with ORG_ADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN
@@ -80,10 +84,10 @@ put:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   requestBody:
     required: true
@@ -114,6 +118,8 @@ delete:
   operationId: deleteMachineClassificationConfigV1
   tags:
   - Machine Classification Config
+  x-sailpoint-labels:
+  - SAF
   summary: Delete source's classification config
   description: |-
     Use this API to remove Classification Config for a Source. 
@@ -139,10 +145,10 @@ delete:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '200':

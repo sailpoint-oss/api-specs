@@ -2,6 +2,8 @@ post:
   operationId: reloadMachineAccountsInBulkAsyncV1
   tags:
   - Machine Accounts
+  x-sailpoint-labels:
+  - SAF
   summary: Reload machine accounts in bulk
   description: |
     Use this API to submit one task that reloads up to 100 machine accounts from their sources, and get the task ID. Machine accounts that can't be reloaded are skipped. When none of the machine accounts can be reloaded, the task completes with an error.

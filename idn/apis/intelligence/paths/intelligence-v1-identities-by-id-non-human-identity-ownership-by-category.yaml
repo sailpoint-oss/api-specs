@@ -1,5 +1,8 @@
 get:
   operationId: getIntelIdentityNonHumanIdentityOwnershipV1
+  x-sailpoint-lint-ignore:
+    path-single-resource-operations-must-define-404: >-
+      The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
   security:
   - userAuth:
     - sp:identity-sec-intel:read
@@ -10,6 +13,8 @@ get:
   - Any
   tags:
   - Intelligence
+  x-sailpoint-labels:
+  - SAF
   summary: List owned NHI identities
   description: |
     Continuation endpoint for a human parent's
@@ -20,7 +25,7 @@ get:
     (`{ id, displayName, source? }`).
 
     When `ownershipRole` is omitted, the request defaults to `primary`. Pass `count=true` to
-    receive `X-Total-Count` (including `0` on empty pages). The `filters` query parameter is not
+    receive `x-total-count` (including `0` on empty pages). The `filters` query parameter is not
     supported on this route (HTTP 400).
 
     Requires tenant licenses `idn:response-and-remediation` and `idn:machine-identity-security`.
@@ -57,7 +62,7 @@ get:
     '200':
       description: One page of owned non-human identities for the requested category and role.
       headers:
-        X-Total-Count:
+        x-total-count:
           description: Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).
           schema:
             type: integer

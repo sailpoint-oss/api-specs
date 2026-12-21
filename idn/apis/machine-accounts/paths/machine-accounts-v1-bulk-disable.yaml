@@ -2,6 +2,8 @@ post:
   operationId: disableMachineAccountsInBulkV1
   tags:
   - Machine Accounts
+  x-sailpoint-labels:
+  - SAF
   summary: Disable machine accounts in bulk
   description: |
     Use this API to submit one task that disables up to 100 machine accounts, and get the task ID. Machine accounts that are already disabled or that can't be disabled are skipped. When none of the machine accounts can be disabled, the task completes with an error.

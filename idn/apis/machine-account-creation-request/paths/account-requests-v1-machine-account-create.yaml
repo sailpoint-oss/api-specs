@@ -1,7 +1,14 @@
 post:
   operationId: createMachineAccountRequestV1
+  x-sailpoint-lint-ignore:
+    path-security-must-define-scopes: >-
+      The operation needs a user token but no OAuth scope. Access is controlled by the user levels in x-sailpoint-userLevels.
+    path-create-operations-must-return-201: >-
+      The service accepts the request and returns 202. Callers poll getCreateMachineAccountRequestV1 for the result.
   tags:
   - Machine Account Creation Request
+  x-sailpoint-labels:
+  - SAF
   summary: Submit Machine Account Creation Request
   security:
   - userAuth: []
@@ -11,10 +18,10 @@ post:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   description: >
     Initiates machine account creation request for the specified subtype.

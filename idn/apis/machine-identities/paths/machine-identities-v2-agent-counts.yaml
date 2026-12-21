@@ -2,6 +2,8 @@ get:
   operationId: getMachineIdentityAgentCountsV2
   tags:
     - Machine Identities
+  x-sailpoint-labels:
+    - SAF
   summary: Get AI agent counts
   description: |
     This API returns tenant-wide summary counts for AI agent machine identities: the total, unsanctioned agents,
@@ -25,10 +27,10 @@ get:
     - name: X-SailPoint-Experimental
       in: header
       description: Use this header to enable this experimental API.
-      example: true
+      example: 'true'
       schema:
         type: string
-        default: true
+        default: 'true'
       required: true
   responses:
     '200':

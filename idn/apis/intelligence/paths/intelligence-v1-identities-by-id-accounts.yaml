@@ -1,5 +1,8 @@
 get:
   operationId: getIntelIdentityAccountsV1
+  x-sailpoint-lint-ignore:
+    path-single-resource-operations-must-define-404: >-
+      The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
   security:
   - userAuth:
     - sp:identity-sec-intel:read
@@ -10,9 +13,11 @@ get:
   - Any
   tags:
   - Intelligence
+  x-sailpoint-labels:
+  - SAF
   summary: List identity accounts
   description: |
-    Continuation endpoint for `accounts.next`. Pass `count=true` for `X-Total-Count`.
+    Continuation endpoint for `accounts.next`. Pass `count=true` for `x-total-count`.
 
     - Human (default): omit `isNHI` or set it to `false`. Slice object (`items`).
     - Non-human identity (NHI): set `isNHI=true` (required for NHI aggregate `accounts.next` links). Bare JSON array.
@@ -47,7 +52,7 @@ get:
         Returns a bare array of accounts. The human path returns List Accounts wire objects. The NHI path
         (`isNHI=true`) returns machine account wire objects.
       headers:
-        X-Total-Count:
+        x-total-count:
           description: Total number of accounts for this identity; present only when `count=true` was sent (including `0` on empty pages).
           schema:
             type: integer

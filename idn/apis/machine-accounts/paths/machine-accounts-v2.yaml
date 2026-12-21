@@ -1,7 +1,12 @@
 get:
   operationId: listMachineAccountsV2
+  x-sailpoint-lint-ignore:
+    schema-optional-properties-must-have-default: >-
+      The service has no default for this optional value. A default would make generated SDKs send it on every request.
   tags:
   - Machine Accounts
+  x-sailpoint-labels:
+  - SAF
   summary: List machine accounts
   description: |
     Use this API to get a list of machine accounts. By default, the list includes machine accounts that are linked to a machine identity or to a source resource.
@@ -41,8 +46,8 @@ get:
       type: string
     example: machineIdentity.id eq "2c9180858082150f0180893dbaf44201"
     description: >-
-      Filter results using the standard syntax described in [V3 API Standard Collection
-      Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+      Filter results using the standard syntax described in [API Standard Collection
+      Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
 
       Filtering is supported for the following fields and operators:
@@ -173,8 +178,8 @@ get:
       format: comma-separated
     example: id,name
     description: >-
-      Sort results using the standard syntax described in [V3 API Standard Collection
-      Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#sorting-results)
+      Sort results using the standard syntax described in [API Standard Collection
+      Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
 
       Sorting is supported for the following fields: **id, name, nativeIdentity, uuid, description,
@@ -192,10 +197,10 @@ get:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '200':

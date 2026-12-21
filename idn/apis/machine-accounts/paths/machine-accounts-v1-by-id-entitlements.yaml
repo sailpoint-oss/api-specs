@@ -2,6 +2,8 @@ get:
   operationId: getMachineAccountEntitlementsV1
   tags:
   - Machine Accounts
+  x-sailpoint-labels:
+  - SAF
   summary: List machine account entitlements
   description: |
     Use this API to list the entitlements held by a machine account. Use `limit` and `offset` to page through the results.
@@ -31,10 +33,10 @@ get:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '200':

@@ -1,6 +1,8 @@
 get:
   tags:
   - Machine Account Subtypes
+  x-sailpoint-labels:
+  - SAF
   summary: Machine Subtype Approval Config
   description: >-
     This endpoint retrieves the approval configuration for machine account creation and deletion at the machine subtype
@@ -23,10 +25,10 @@ get:
   - in: header
     name: X-SailPoint-Experimental
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   - in: path
     name: subtypeId
@@ -61,6 +63,8 @@ patch:
   operationId: updateMachineAccountSubtypeApprovalConfigV1
   tags:
   - Machine Account Subtypes
+  x-sailpoint-labels:
+  - SAF
   summary: Machine Subtype Approval Config
   description: >-
     Updates the approval configuration for machine account deletion at the specified machine subtype level. This
@@ -81,10 +85,10 @@ patch:
   - in: header
     name: X-SailPoint-Experimental
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   - in: path
     name: subtypeId

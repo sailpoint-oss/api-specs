@@ -2,6 +2,8 @@ get:
   operationId: getMachineMappingTargetAccountAttributesV1
   tags:
     - Machine Mapping Metadata
+  x-sailpoint-labels:
+    - SAF
   summary: List target account attributes
   description: |
     This API returns the account attribute names that a machine mapping can target.
@@ -31,10 +33,10 @@ get:
     - name: X-SailPoint-Experimental
       in: header
       description: Use this header to enable this experimental API.
-      example: true
+      example: 'true'
       schema:
         type: string
-        default: true
+        default: 'true'
       required: true
   responses:
     '200':

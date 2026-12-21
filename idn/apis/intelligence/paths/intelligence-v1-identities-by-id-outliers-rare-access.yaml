@@ -1,5 +1,8 @@
 get:
   operationId: getIntelIdentityRareAccessV1
+  x-sailpoint-lint-ignore:
+    path-single-resource-operations-must-define-404: >-
+      The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
   security:
   - userAuth:
     - sp:identity-sec-intel:read
@@ -10,13 +13,15 @@ get:
   - Any
   tags:
   - Intelligence
+  x-sailpoint-labels:
+  - SAF
   summary: List identity rare access
   description: |
     Continuation endpoint for the parent response's `outliers.rareAccess.next` link.
     Resolves the identity's first outlier, then returns one page of rare access
     items for the supplied limit and offset values. Pass `count=true` to receive
-    `X-Total-Count` (including `0` on empty pages). An identity with no outlier
-    returns an empty array with `X-Total-Count: 0` when `count=true`. Requires
+    `x-total-count` (including `0` on empty pages). An identity with no outlier
+    returns an empty array with `x-total-count: 0` when `count=true`. Requires
     tenant license idn:response-and-remediation and the IDA-outliers license.
 
     Not applicable to non-human identities (no outliers slice on the NHI envelope).
@@ -48,7 +53,7 @@ get:
     '200':
       description: One page of rare access items.
       headers:
-        X-Total-Count:
+        x-total-count:
           description: Total number of rare-access items for the resolved outlier; present only when `count=true` was sent (including `0` on empty pages).
           schema:
             type: integer

@@ -2,6 +2,8 @@ post:
   operationId: deleteMachineAccountV1
   tags:
   - Machine Accounts
+  x-sailpoint-labels:
+  - SAF
   summary: Delete machine account
   description: |
     Use this API to submit a request to delete a machine account from its source. Depending on the tenant's account deletion approval settings, the request can need approval before the account is deleted. The response returns the ID of the account request.
@@ -30,10 +32,10 @@ post:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   requestBody:
     required: true

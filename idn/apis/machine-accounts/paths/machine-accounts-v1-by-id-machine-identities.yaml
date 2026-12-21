@@ -1,7 +1,12 @@
 get:
   operationId: listMachineAccountMachineIdentitiesV1
+  x-sailpoint-lint-ignore:
+    path-list-endpoints-must-support-pagination: >-
+      The service returns the whole list and does not take limit or offset. Adding pagination is an API change for the owning team.
   tags:
   - Machine Accounts
+  x-sailpoint-labels:
+  - SAF
   summary: List linked machine identities
   description: |
     Use this API to list the machine identities that are linked to a machine account through source resource links. The response is an empty list when no machine identities are linked.
@@ -31,10 +36,10 @@ get:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '200':

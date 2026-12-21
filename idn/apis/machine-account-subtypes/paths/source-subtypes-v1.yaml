@@ -2,8 +2,13 @@ get:
   summary: Retrieve all subtypes
   description: Get all machine account subtypes.
   operationId: listSourceSubtypesV1
+  x-sailpoint-lint-ignore:
+    schema-optional-properties-must-have-default: >-
+      The service has no default for this optional value. A default would make generated SDKs send it on every request.
   tags:
   - Machine Account Subtypes
+  x-sailpoint-labels:
+  - SAF
   parameters:
   - in: query
     name: filters
@@ -45,10 +50,10 @@ get:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   - $ref: ../../shared/parameters/count.yaml
   - $ref: ../../shared/parameters/limit.yaml
@@ -103,16 +108,25 @@ post:
   summary: Create subtype
   description: Create a new machine account subtype.
   operationId: createSourceSubtypeV1
+  x-sailpoint-lint-ignore:
+    schema-optional-properties-must-have-default: >-
+      The service has no default for this optional value. A default would make generated SDKs send it on every request.
+    schema-property-names-must-not-be-type: >-
+      type is the existing wire name of this property. Renaming it would break existing clients.
+    path-create-operations-must-return-201: >-
+      The service returns 200, as the contract tests confirm. Changing the documented status would break existing clients.
   tags:
   - Machine Account Subtypes
+  x-sailpoint-labels:
+  - SAF
   parameters:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   requestBody:
     required: true

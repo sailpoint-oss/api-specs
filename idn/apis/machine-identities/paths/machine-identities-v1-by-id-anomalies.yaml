@@ -1,13 +1,18 @@
 get:
   operationId: listMachineIdentityAnomaliesV1
+  x-sailpoint-lint-ignore:
+    schema-optional-properties-must-have-default: >-
+      The service has no default for this optional value. A default would make generated SDKs send it on every request.
   tags:
   - Machine Identities
+  x-sailpoint-labels:
+  - SAF
   summary: List machine identity anomalies
   description: >-
     Returns a paginated list of anomalies detected for the specified machine identity (agent).
 
 
-    Set **count=true** to populate the *X-Total-Count* response header with the total number of
+    Set **count=true** to populate the *x-total-count* response header with the total number of
     anomalies for the agent. Combine **limit=0** with **count=true** to retrieve only the count
     with an empty result body.
   security:
@@ -43,10 +48,10 @@ get:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   - $ref: ../../shared/parameters/count.yaml
   - $ref: ../../shared/parameters/limit.yaml
@@ -55,7 +60,7 @@ get:
     '200':
       description: List of anomalies for the machine identity.
       headers:
-        X-Total-Count:
+        x-total-count:
           description: >-
             Total number of anomalies for the agent. Only returned when **count=true** is
             specified on the request.

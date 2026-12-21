@@ -2,6 +2,8 @@ get:
   operationId: getMachineAccountsSummaryV1
   tags:
   - Machine Accounts
+  x-sailpoint-labels:
+  - SAF
   summary: Get machine account candidate summary
   description: |
     Use this API to count the machine account candidates that are not yet linked to a machine identity, grouped by the classification method that found them. Candidates that are correlated to a human identity are counted in `human`; candidates that are not correlated to any identity are counted in `uncorrelated`.
@@ -24,8 +26,8 @@ get:
       type: string
     example: source.id eq "8d3e0094e99445de98eef6c75e25jc04"
     description: >-
-      Filter results using the standard syntax described in [V3 API Standard Collection
-      Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+      Filter results using the standard syntax described in [API Standard Collection
+      Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
 
       Filtering is supported for the following fields and operators:
@@ -38,10 +40,10 @@ get:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '200':

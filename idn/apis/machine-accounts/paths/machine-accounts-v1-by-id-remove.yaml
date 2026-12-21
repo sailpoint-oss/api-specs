@@ -2,6 +2,8 @@ post:
   operationId: deleteMachineAccountAsyncV1
   tags:
   - Machine Accounts
+  x-sailpoint-labels:
+  - SAF
   summary: Remove machine account
   description: |
     Use this API to remove a machine account from SailPoint Identity Security. The source account is left unchanged, and a removed machine account can be re-created during the next aggregation. The response returns the task ID.
@@ -36,10 +38,10 @@ post:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '202':

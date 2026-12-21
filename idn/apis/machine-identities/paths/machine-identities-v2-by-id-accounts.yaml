@@ -1,7 +1,12 @@
 get:
   operationId: listMachineIdentityAccountsV2
+  x-sailpoint-lint-ignore:
+    schema-optional-properties-must-have-default: >-
+      The service has no default for this optional value. A default would make generated SDKs send it on every request.
   tags:
     - Machine Identities
+  x-sailpoint-labels:
+    - SAF
   summary: List linked machine accounts
   description: |
     This API returns the machine accounts that are linked to a machine identity. It supports the same filters and
@@ -40,8 +45,8 @@ get:
         type: string
       example: hasEntitlements eq true
       description: >-
-        Filter results using the standard syntax described in [V3 API Standard Collection
-        Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+        Filter results using the standard syntax described in [API Standard Collection
+        Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
 
         Filtering is supported for the following fields and operators:
@@ -136,8 +141,8 @@ get:
         format: comma-separated
       example: id,name
       description: >-
-        Sort results using the standard syntax described in [V3 API Standard Collection
-        Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#sorting-results)
+        Sort results using the standard syntax described in [API Standard Collection
+        Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
 
         Sorting is supported for the following fields: **id, name, nativeIdentity, ownerIdentity, uuid, description,
@@ -152,10 +157,10 @@ get:
     - name: X-SailPoint-Experimental
       in: header
       description: Use this header to enable this experimental API.
-      example: true
+      example: 'true'
       schema:
         type: string
-        default: true
+        default: 'true'
       required: true
   responses:
     '200':

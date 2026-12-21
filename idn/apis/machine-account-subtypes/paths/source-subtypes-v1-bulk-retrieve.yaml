@@ -1,9 +1,14 @@
 post:
   tags:
   - Machine Account Subtypes
+  x-sailpoint-labels:
+  - SAF
   summary: Bulk Retrieve of Source Subtypes
   description: This endpoint retrieves the subtypes for given subtypeIds.
   operationId: loadBulkSourceSubtypesV1
+  x-sailpoint-lint-ignore:
+    path-bulk-operations-must-return-207: >-
+      The service returns 200 with the subtypes it found, as the contract tests confirm. Changing the documented status would break existing clients.
   security:
   - userAuth:
     - idn:sources:manage
@@ -17,10 +22,10 @@ post:
   - in: header
     name: X-SailPoint-Experimental
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   requestBody:
     required: true

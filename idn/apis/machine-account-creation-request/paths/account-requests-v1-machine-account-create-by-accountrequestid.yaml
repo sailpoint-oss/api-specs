@@ -1,7 +1,12 @@
 get:
   operationId: getCreateMachineAccountRequestV1
+  x-sailpoint-lint-ignore:
+    path-security-must-define-scopes: >-
+      The operation needs a user token but no OAuth scope. Access is controlled by the user levels in x-sailpoint-userLevels.
   tags:
   - Machine Account Creation Request
+  x-sailpoint-labels:
+  - SAF
   summary: Get Machine Account Creation Request
   description: >-
     Retrieves a account request details for machine account creation. This allows the user to view all details for given
@@ -14,10 +19,10 @@ get:
   - in: header
     name: X-SailPoint-Experimental
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   - in: path
     name: accountRequestId

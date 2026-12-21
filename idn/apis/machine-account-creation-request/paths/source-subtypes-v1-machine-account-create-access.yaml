@@ -1,6 +1,8 @@
 get:
   tags:
   - Machine Account Creation Request
+  x-sailpoint-labels:
+  - SAF
   summary: Machine Account Create Access
   description: >-
     This endpoint retrieves the list of sources and subtypes for which logged in user has the entitlement to create a
@@ -9,6 +11,9 @@ get:
     The response includes a list of object detailing the source, subtype and entitlement details which enables the
     clients to understand if they can submit the request to create a machine account for the given subtype.
   operationId: getMachineAccountCreateAccessInfoV1
+  x-sailpoint-lint-ignore:
+    path-security-must-define-scopes: >-
+      The operation needs a user token but no OAuth scope. Access is controlled by the user levels in x-sailpoint-userLevels.
   security:
   - userAuth: []
   x-sailpoint-userLevels:
@@ -18,10 +23,10 @@ get:
   - in: header
     name: X-SailPoint-Experimental
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   - name: offset
     in: query

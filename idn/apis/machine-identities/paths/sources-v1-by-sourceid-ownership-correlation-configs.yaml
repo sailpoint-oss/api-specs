@@ -2,9 +2,17 @@ get:
   x-sailpoint-lint-ignore:
     path-operation-check: >-
       The response is a wrapper object ({configs}) that holds the list. Renaming the existing operationId would be a breaking SDK change.
+    path-parameters-must-not-be-named-type: >-
+      type is the existing wire name of this parameter. Renaming it would break existing clients.
+    schema-optional-properties-must-have-default: >-
+      The service has no default for this optional value. A default would make generated SDKs send it on every request.
+    path-single-resource-operations-must-define-404: >-
+      The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
   operationId: listOwnershipCorrelationConfigsV1
   tags:
     - Machine Identities
+  x-sailpoint-labels:
+    - SAF
   summary: List ownership correlation configs
   description: >-
     Returns the OWNER_PRIMARY and OWNER_SECONDARY correlation configs for the specified source resource,
@@ -49,10 +57,10 @@ get:
     - name: X-SailPoint-Experimental
       in: header
       description: Use this header to enable this experimental API.
-      example: true
+      example: 'true'
       schema:
         type: string
-        default: true
+        default: 'true'
       required: true
   responses:
     '200':

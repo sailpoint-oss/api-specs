@@ -2,6 +2,8 @@ get:
   operationId: getUnsanctionedAnomalySummaryV1
   tags:
   - Machine Identities
+  x-sailpoint-labels:
+  - SAF
   summary: Get unsanctioned application anomaly summary
   description: >-
     Returns aggregate counts (distinct agents, distinct owners, and total events) for
@@ -16,10 +18,10 @@ get:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '200':

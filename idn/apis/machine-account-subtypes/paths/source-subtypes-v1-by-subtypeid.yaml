@@ -4,6 +4,8 @@ get:
   operationId: getSourceSubtypeByIdV1
   tags:
   - Machine Account Subtypes
+  x-sailpoint-labels:
+  - SAF
   parameters:
   - in: path
     name: subtypeId
@@ -16,10 +18,10 @@ get:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '200':
@@ -57,8 +59,13 @@ patch:
     Update fields of a machine account subtype by subtype ID.
     Patchable fields only include: `displayName`, `description`.
   operationId: patchMachineAccountSubtypeV1
+  x-sailpoint-lint-ignore:
+    path-single-resource-operations-must-define-404: >-
+      The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
   tags:
   - Machine Account Subtypes
+  x-sailpoint-labels:
+  - SAF
   parameters:
   - in: path
     name: subtypeId
@@ -71,10 +78,10 @@ patch:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   requestBody:
     required: true
@@ -126,8 +133,13 @@ delete:
     Note: If subtype has approval settings or entitlement for machine account creation enablement then it'll be also
     deleted.
   operationId: deleteMachineAccountSubtypeV1
+  x-sailpoint-lint-ignore:
+    path-single-resource-operations-must-define-404: >-
+      The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
   tags:
   - Machine Account Subtypes
+  x-sailpoint-labels:
+  - SAF
   parameters:
   - in: path
     name: subtypeId
@@ -140,10 +152,10 @@ delete:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '204':

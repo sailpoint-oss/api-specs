@@ -2,6 +2,8 @@ get:
   operationId: listMachineAccountMappingsV1
   tags:
   - Machine Account Mappings
+  x-sailpoint-labels:
+  - SAF
   summary: Machine account mapping for source
   description: Retrieves Machine account mappings for a specified source using Source ID.
   security:
@@ -29,10 +31,10 @@ get:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '200':
@@ -59,6 +61,8 @@ put:
   operationId: setMachineAccountMappingsV1
   tags:
   - Machine Account Mappings
+  x-sailpoint-labels:
+  - SAF
   summary: Update source's machine account mappings
   description: >-
     Use this API to update Machine Account Attribute Mapping for a Source. A token with ORG_ADMIN, SOURCE_ADMIN, or
@@ -84,10 +88,10 @@ put:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   requestBody:
     required: true
@@ -121,8 +125,13 @@ put:
       $ref: ../../shared/responses/500.yaml
 post:
   operationId: createMachineAccountMappingsV1
+  x-sailpoint-lint-ignore:
+    path-create-operations-must-return-201: >-
+      Clients rely on the documented 200 response. Changing it would break them.
   tags:
   - Machine Account Mappings
+  x-sailpoint-labels:
+  - SAF
   summary: Create machine account mappings
   security:
   - userAuth:
@@ -152,10 +161,10 @@ post:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   requestBody:
     required: true
@@ -189,6 +198,8 @@ delete:
   operationId: deleteMachineAccountMappingsV1
   tags:
   - Machine Account Mappings
+  x-sailpoint-labels:
+  - SAF
   summary: Delete source's machine account mappings
   description: |-
     Use this API to remove machine account attribute mappings for a Source. 
@@ -214,10 +225,10 @@ delete:
   - name: X-SailPoint-Experimental
     in: header
     description: Use this header to enable this experimental API.
-    example: true
+    example: 'true'
     schema:
       type: string
-      default: true
+      default: 'true'
     required: true
   responses:
     '204':

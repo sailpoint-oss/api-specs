@@ -1,5 +1,10 @@
 get:
   operationId: listPersonalAccessTokensV1
+  x-sailpoint-lint-ignore:
+    path-list-endpoints-must-support-pagination: >-
+      The service returns the whole list and does not take limit or offset. Adding pagination is an API change for the owning team.
+    path-query-parameters-must-be-camel-case: >-
+      owner-id is the existing wire name of this parameter. Renaming it would break existing clients.
   security:
   - userAuth:
     - sp:my-personal-access-tokens:read
@@ -10,6 +15,8 @@ get:
   - Any
   tags:
   - Personal Access Tokens
+  x-sailpoint-labels:
+  - SAF
   summary: List personal access tokens
   description: >-
     This gets a collection of personal access tokens associated with the optional `owner-id`.  query parameter. If the
@@ -68,6 +75,9 @@ get:
       $ref: ../../shared/responses/500.yaml
 post:
   operationId: createPersonalAccessTokenV1
+  x-sailpoint-lint-ignore:
+    path-create-operations-must-return-201: >-
+      The service returns 200, as the contract tests confirm. Changing the documented status would break existing clients.
   security:
   - userAuth:
     - sp:my-personal-access-tokens:manage
@@ -76,6 +86,8 @@ post:
   - Any
   tags:
   - Personal Access Tokens
+  x-sailpoint-labels:
+  - SAF
   summary: Create personal access token
   description: >-
     This creates a personal access token.

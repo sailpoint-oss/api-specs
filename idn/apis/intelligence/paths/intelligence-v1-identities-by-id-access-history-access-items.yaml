@@ -1,5 +1,8 @@
 get:
   operationId: getIntelIdentityAccessItemHistoryV1
+  x-sailpoint-lint-ignore:
+    path-single-resource-operations-must-define-404: >-
+      The contract tests don't confirm that the service returns 404 for an unknown ID, so 404 is not documented until the owning team confirms it.
   security:
   - userAuth:
     - sp:identity-sec-intel:read
@@ -10,11 +13,13 @@ get:
   - Any
   tags:
   - Intelligence
+  x-sailpoint-labels:
+  - SAF
   summary: List identity access item history
   description: |
     Continuation endpoint for the parent response's `accessHistory.accessItems.next` link.
     Returns one page of access-item history events for the supplied limit and offset values.
-    Pass `count=true` to receive `X-Total-Count` (including `0` on empty pages).
+    Pass `count=true` to receive `x-total-count` (including `0` on empty pages).
     Unsupported event types and per-record decode failures are dropped server-side.
     Requires tenant license idn:response-and-remediation.
 
@@ -47,7 +52,7 @@ get:
     '200':
       description: One page of access-item history events.
       headers:
-        X-Total-Count:
+        x-total-count:
           description: Total number of access-item history events for this identity; present only when `count=true` was sent (including `0` on empty pages).
           schema:
             type: integer

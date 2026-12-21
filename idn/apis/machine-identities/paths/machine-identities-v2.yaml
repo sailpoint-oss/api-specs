@@ -2,6 +2,8 @@ get:
   operationId: listMachineIdentitiesV2
   tags:
     - Machine Identities
+  x-sailpoint-labels:
+    - SAF
   summary: List machine identities
   description: This API returns a list of machine identities.
   security:
@@ -183,8 +185,12 @@ post:
   operationId: createMachineIdentityV2
   x-sailpoint-lint-ignore:
     path-201-responses-must-define-location-header: The service returns the created machine identity in the response body and does not set a Location header.
+    path-create-operations-must-return-201: >-
+      The service returns 200, as the contract tests confirm. Changing the documented status would break existing clients.
   tags:
     - Machine Identities
+  x-sailpoint-labels:
+    - SAF
   summary: Create machine identity
   description: >-
     Use this API to create a machine identity. Additional owners may be either up to ten human (IDENTITY)

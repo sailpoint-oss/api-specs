@@ -1,7 +1,12 @@
 get:
   operationId: listMachineIdentityEntitlementsV2
+  x-sailpoint-lint-ignore:
+    schema-optional-properties-must-have-default: >-
+      The service has no default for this optional value. A default would make generated SDKs send it on every request.
   tags:
     - Machine Identities
+  x-sailpoint-labels:
+    - SAF
   summary: List machine identity entitlements
   description: |
     This API returns the entitlements held by the machine accounts that are linked to a machine identity.
@@ -39,8 +44,8 @@ get:
         type: string
       example: entitlementName sw "Finance"
       description: >-
-        Filter results using the standard syntax described in [V3 API Standard Collection
-        Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+        Filter results using the standard syntax described in [API Standard Collection
+        Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
 
         Filtering is supported for the following fields and operators:
@@ -59,18 +64,18 @@ get:
         format: comma-separated
       example: entitlementName
       description: >-
-        Sort results using the standard syntax described in [V3 API Standard Collection
-        Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#sorting-results)
+        Sort results using the standard syntax described in [API Standard Collection
+        Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
 
         Sorting is supported for the following fields: **entitlementName**
     - name: X-SailPoint-Experimental
       in: header
       description: Use this header to enable this experimental API.
-      example: true
+      example: 'true'
       schema:
         type: string
-        default: true
+        default: 'true'
       required: true
   responses:
     '200':
