@@ -11778,7 +11778,7 @@
         ],
         "operationId": "createConnectorRule",
         "summary": "Create connector rule",
-        "description": "Create a connector rule from the available types.",
+        "description": "Create a connector rule from the available types.\n\nWhen connector rule changes require approval, the rule is saved as a pending change and the response is `202 Accepted`. Until the change is approved, the rule is not listed and getting it by ID returns `404`.\n\nReturns `400` when the name is already used by a connector rule or by a pending change, or when connector rule changes are disabled for the tenant.",
         "requestBody": {
           "required": true,
           "description": "Connector rule to create.",
@@ -11797,6 +11797,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ConnectorRuleResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Connector rule saved as a pending change, waiting for approval.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectorRuleDraftSubmission"
                 }
               }
             }
@@ -11911,7 +11921,7 @@
           "Connector Rule Management"
         ],
         "summary": "Update connector rule",
-        "description": "Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`",
+        "description": "Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`.\n\nWhen connector rule changes require approval, the change is saved as a pending change and the response is `202 Accepted`. The active rule is not changed until the change is approved.\n\nReturns `400` when the rule already has a pending change, or when connector rule changes are disabled for the tenant.",
         "operationId": "putConnectorRule",
         "parameters": [
           {
@@ -11945,6 +11955,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ConnectorRuleResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Connector rule saved as a pending change, waiting for approval.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectorRuleDraftSubmission"
                 }
               }
             }
@@ -11990,7 +12010,7 @@
           "Connector Rule Management"
         ],
         "summary": "Delete connector rule",
-        "description": "Delete the connector rule for the given ID.",
+        "description": "Delete the connector rule for the given ID. Returns `400` when the rule has a pending change, or when connector rule changes are disabled for the tenant.",
         "operationId": "deleteConnectorRule",
         "parameters": [
           {
@@ -76725,6 +76745,31 @@
             }
           }
         ]
+      },
+      "ConnectorRuleDraftSubmission": {
+        "description": "ConnectorRuleDraftSubmission",
+        "type": "object",
+        "title": "Connector Rule Draft Submission",
+        "required": [
+          "id",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the connector rule. For a new rule, this is the ID the rule has once the change is approved.",
+            "example": "8113d48c0b914f17b4c6072d4dcb9dfe"
+          },
+          "status": {
+            "type": "string",
+            "description": "Status of the submitted change. `PENDING_REVIEW` means the rule is being reviewed automatically and has not been sent to approvers yet. `PENDING_APPROVAL` means it is waiting for approvers.",
+            "enum": [
+              "PENDING_REVIEW",
+              "PENDING_APPROVAL"
+            ],
+            "example": "PENDING_APPROVAL"
+          }
+        }
       },
       "ConnectorRuleUpdateRequest": {
         "description": "ConnectorRuleUpdateRequest",
