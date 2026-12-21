@@ -398,6 +398,8 @@ tags:
       [Connector-executed rules](https://developer.sailpoint.com/docs/extensibility/rules/connector-rules) are rules that are executed in the SailPoint Identity Security virtual appliance (VA), usually extensions of the [connector](https://documentation.sailpoint.com/connectors/isc/landingpages/help/landingpages/isc_landing.html) itself, the bridge between the data source and SailPoint Identity Security. 
 
       This API allows administrators to view existing connector-executed rules, make changes to them, delete them, and create new ones from the available types.
+
+      Creating or updating a connector rule can require approval. When it does, the change is saved as a pending change and the API returns `202 Accepted`. The active rule is not changed until the change is approved, and approvers must re-authenticate to approve it. A rule can have only one pending change at a time. Use [Get pending connector rule change](https://developer.sailpoint.com/docs/api/get-connector-rule-draft-v-1) to read it.
   - name: Connectors
     description: |
       Use this API to implement connector functionality.
@@ -15342,7 +15344,7 @@ paths:
         - Connector Rule Management
       operationId: getConnectorRuleListV1
       summary: List connector rules
-      description: List existing connector rules.
+      description: List existing connector rules. New rules that are waiting for approval are not included.
       responses:
         '200':
           description: List of connector rules.
@@ -15379,7 +15381,12 @@ paths:
         - Connector Rule Management
       operationId: createConnectorRuleV1
       summary: Create connector rule
-      description: Create a connector rule from the available types.
+      description: |-
+        Create a connector rule from the available types.
+
+        When connector rule changes require approval, the rule is saved as a pending change and the response is `202 Accepted`. Until the change is approved, the rule is not listed and getting it by ID returns `404`. Use the returned `id` to get the pending change.
+
+        Returns `400` when the name is already used by a connector rule or by a pending change, or when connector rule changes are disabled for the tenant.
       requestBody:
         required: true
         description: Connector rule to create.
@@ -15394,6 +15401,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/connectorruleresponse'
+        '202':
+          description: Connector rule saved as a pending change, waiting for approval.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connectorruledraftsubmission'
         '400':
           $ref: '#/components/responses/400'
         '401':
@@ -15420,7 +15433,7 @@ paths:
         - Connector Rule Management
       summary: Get connector rule
       operationId: getConnectorRuleV1
-      description: Get a connector rule by ID.
+      description: Get a connector rule by ID. Returns `404` for a new rule that is waiting for approval. While an update is waiting for approval, this returns the active version of the rule.
       parameters:
         - name: id
           in: path
@@ -15466,7 +15479,12 @@ paths:
       tags:
         - Connector Rule Management
       summary: Update connector rule
-      description: 'Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`'
+      description: |-
+        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`.
+
+        When connector rule changes require approval, the change is saved as a pending change and the response is `202 Accepted`. The active rule is not changed until the change is approved.
+
+        Returns `400` when the rule already has a pending change, or when connector rule changes are disabled for the tenant.
       operationId: putConnectorRuleV1
       parameters:
         - name: id
@@ -15492,6 +15510,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/connectorruleresponse'
+        '202':
+          description: Change saved as a pending change, waiting for approval.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connectorruledraftsubmission'
         '400':
           $ref: '#/components/responses/400'
         '401':
@@ -15518,7 +15542,7 @@ paths:
       tags:
         - Connector Rule Management
       summary: Delete connector rule
-      description: Delete the connector rule for the given ID.
+      description: Delete the connector rule for the given ID. Returns `400` when the rule has a pending change, or when connector rule changes are disabled for the tenant.
       operationId: deleteConnectorRuleV1
       parameters:
         - name: id
@@ -15556,6 +15580,49 @@ paths:
         intervalSeconds: 1200
         type: tenant
         description: This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.
+  /connector-rules/v1/{id}/draft:
+    get:
+      tags:
+        - Connector Rule Management
+      summary: Get pending connector rule change
+      operationId: getConnectorRuleDraftV1
+      description: Get the pending change to a connector rule, whether it is under review, waiting for approval, rejected by the review, or rejected, cancelled or expired in approval. When the approval ended without approving the change, the response includes how it ended and the approval's comments. This works for a new rule as well as for an update to an existing rule. Returns `404` when the rule has no pending change.
+      parameters:
+        - name: id
+          in: path
+          description: ID of the connector rule, as returned when the change was submitted.
+          required: true
+          x-sailpoint-resource-operation-id: getConnectorRuleListV1
+          style: simple
+          explode: false
+          schema:
+            type: string
+          example: 8c190e6787aa4ed9a90bd9d5344523fb
+      responses:
+        '200':
+          description: Pending change to the connector rule.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connectorruledraftresponse'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+      security:
+        - userAuth:
+            - idn:rule-management-connector:read
+            - idn:rule-management-connector:manage
+      x-sailpoint-userLevels:
+        - ORG_ADMIN
   /connector-rules/v1/validate:
     post:
       tags:
@@ -89640,6 +89707,25 @@ components:
               nullable: true
               description: an ISO 8601 UTC timestamp when this rule was last modified
               example: 021-07-22T15:59:23Z
+    connectorruledraftsubmission:
+      description: ConnectorRuleDraftSubmission
+      type: object
+      title: Connector Rule Draft Submission
+      required:
+        - id
+        - status
+      properties:
+        id:
+          type: string
+          description: The ID of the connector rule. For a new rule, this is the ID the rule has once the change is approved. Use it to get the pending change.
+          example: 8113d48c0b914f17b4c6072d4dcb9dfe
+        status:
+          type: string
+          description: Status of the submitted change. `PENDING_REVIEW` means the rule is being reviewed automatically and has not been sent to approvers yet. `PENDING_APPROVAL` means it is waiting for approvers.
+          enum:
+            - PENDING_REVIEW
+            - PENDING_APPROVAL
+          example: PENDING_APPROVAL
     connectorruleupdaterequest:
       description: ConnectorRuleUpdateRequest
       allOf:
@@ -89652,6 +89738,108 @@ components:
               description: the ID of the rule to update
               example: 8113d48c0b914f17b4c6072d4dcb9dfe
         - $ref: '#/components/schemas/connectorrulecreaterequest'
+    connectorruledraftcomment:
+      description: ConnectorRuleDraftComment
+      type: object
+      title: Connector Rule Draft Comment
+      properties:
+        author:
+          type: string
+          nullable: true
+          description: Name of the person who made the comment.
+          example: Jane Doe
+        comment:
+          type: string
+          nullable: true
+          description: The comment text.
+          example: This rule calls an API that is not allowed in production.
+        created:
+          type: string
+          format: date-time
+          nullable: true
+          description: An ISO 8601 UTC timestamp when the comment was made.
+          example: '2026-12-09T10:12:40Z'
+    connectorruledraftapproval:
+      description: ConnectorRuleDraftApproval
+      type: object
+      title: Connector Rule Draft Approval
+      properties:
+        completed:
+          type: string
+          format: date-time
+          nullable: true
+          description: An ISO 8601 UTC timestamp when the approval ended.
+          example: '2026-12-09T10:12:45Z'
+        decidedBy:
+          type: string
+          nullable: true
+          description: Name of the approver who rejected the change. Only set when the status is `APPROVAL_REJECTED`.
+          example: Jane Doe
+        comments:
+          type: array
+          description: Comments made on the approval, oldest first.
+          items:
+            $ref: '#/components/schemas/connectorruledraftcomment'
+    connectorruledraftmetadata:
+      description: ConnectorRuleDraftMetadata
+      type: object
+      title: Connector Rule Draft Metadata
+      required:
+        - requestType
+        - status
+        - created
+      properties:
+        requestType:
+          type: string
+          description: Whether the change creates a new rule or updates an existing one.
+          enum:
+            - CREATE
+            - UPDATE
+          example: UPDATE
+        status:
+          type: string
+          description: 'Status of the change. `PENDING_REVIEW` means the rule is being reviewed automatically and has not been sent to approvers yet. `PENDING_APPROVAL` means it is waiting for approvers. `REVIEW_REJECTED` means the automatic review rejected the rule, so it was not sent to approvers. `APPROVAL_REJECTED`, `APPROVAL_CANCELLED` and `APPROVAL_EXPIRED` mean the approval was rejected by an approver, cancelled, or expired before anyone approved it. In those four statuses the change is not applied and does not block the rule: the next create or update of the rule replaces it, and deleting the rule removes it.'
+          enum:
+            - PENDING_REVIEW
+            - PENDING_APPROVAL
+            - REVIEW_REJECTED
+            - APPROVAL_REJECTED
+            - APPROVAL_CANCELLED
+            - APPROVAL_EXPIRED
+          example: PENDING_APPROVAL
+        authorId:
+          type: string
+          nullable: true
+          description: The ID of the identity that submitted the change.
+          example: 2c9180848186a61001818726beaa057c
+        created:
+          type: string
+          format: date-time
+          description: An ISO 8601 UTC timestamp when the change was submitted.
+          example: '2026-12-08T15:59:23Z'
+        modified:
+          type: string
+          format: date-time
+          nullable: true
+          description: An ISO 8601 UTC timestamp when the change was last modified.
+          example: '2026-12-08T15:59:23Z'
+        approval:
+          allOf:
+            - $ref: '#/components/schemas/connectorruledraftapproval'
+            - nullable: true
+          description: How the approval ended. Only set when the status is `APPROVAL_REJECTED`, `APPROVAL_CANCELLED` or `APPROVAL_EXPIRED`.
+    connectorruledraftresponse:
+      description: ConnectorRuleDraftResponse
+      type: object
+      title: Connector Rule Draft Response
+      required:
+        - rule
+        - draft
+      properties:
+        rule:
+          $ref: '#/components/schemas/connectorruleresponse'
+        draft:
+          $ref: '#/components/schemas/connectorruledraftmetadata'
     connectorrulevalidationresponse:
       description: ConnectorRuleValidationResponse
       type: object
@@ -89662,6 +89850,7 @@ components:
       properties:
         state:
           type: string
+          description: '`OK` when the code has no issues, `ERROR` when `details` lists issues to fix.'
           enum:
             - OK
             - ERROR
@@ -89686,7 +89875,7 @@ components:
                 example: 5
               message:
                 type: string
-                description: a description of the issue in the code
+                description: a description of the issue in the code. Some uses of APIs that are not permitted in connector rules are reported as a single generic message at line 1, column 1.
                 example: Remove reference to .decrypt(
     usagetype:
       type: string
