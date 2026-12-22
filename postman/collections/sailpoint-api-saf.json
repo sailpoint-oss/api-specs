@@ -5,7 +5,7 @@
       "description": "Use this API to list, view, and update credentials. A credential is a secret, such as an API key or access key, that a machine identity uses to authenticate, discovered from a connected source. You can update a credential's owners, description, and environment; the values discovered from the source are read-only.\n",
       "item": [
         {
-          "id": "e8399276-972e-4513-ba17-e41ddc1b971a",
+          "id": "b5e89c1d-ea8d-4a8b-8e9d-04a8e4d498b1",
           "name": "List credentials",
           "request": {
             "name": "List credentials",
@@ -90,7 +90,7 @@
           },
           "response": [
             {
-              "id": "c2a09826-e617-407c-a4fa-1af12fbc5ce9",
+              "id": "a4ae08dc-3afd-4899-aceb-f5247ea7259e",
               "name": "List of credentials.",
               "originalRequest": {
                 "url": {
@@ -195,7 +195,7 @@
           }
         },
         {
-          "id": "293e2d3c-bdef-4dd2-9f23-bc09e096c4bf",
+          "id": "37107adb-af03-4fb7-bc0e-61d3c30caa5b",
           "name": "Get credential",
           "request": {
             "name": "Get credential",
@@ -246,7 +246,7 @@
           },
           "response": [
             {
-              "id": "992fde35-5dcb-479a-9f56-8472d680b16a",
+              "id": "698e0869-2d40-410c-aabc-10ab0e2f42b9",
               "name": "Credential object.",
               "originalRequest": {
                 "url": {
@@ -317,7 +317,7 @@
           }
         },
         {
-          "id": "89456487-41c4-4809-8630-d391eb82d8bb",
+          "id": "154c626f-9706-4d79-9329-6db0c0c8d9fe",
           "name": "Partial update of credential",
           "request": {
             "name": "Partial update of credential",
@@ -381,7 +381,7 @@
           },
           "response": [
             {
-              "id": "be2f33b7-31b6-4290-a4a5-915f5c10d075",
+              "id": "e88b596c-34cd-4f0b-af04-27d4c09f65d7",
               "name": "Updated credential object.",
               "originalRequest": {
                 "url": {
@@ -471,7 +471,7 @@
       "description": "HTTP API that returns the Intelligence (identity context) for SecOps enrichment\nuse cases (SIEM/SOAR connectors, MCP, browser extension), and accepts asynchronous\nresponse actions for remediation. Identity reads are backed by Atlas internal-REST\ncalls to MICE, Shelby List Accounts, SDS Search, IDA-outliers, and identity-history.\n\n## License-based segmentation\n\n- **`idn:response-and-remediation`** (required): enforced on all `/intelligence/*` routes.\n- **`IDA-outliers`** (optional): governs the Human `outliers.rareAccess` slice only. When the\n  tenant lacks this license, the `outliers` key is omitted.\n- **`idg:base`** (optional): governs the root-level `identityGraph` deep link on aggregate\n  responses. When the tenant lacks this license, `identityGraph` is omitted.\n- **`idn:machine-identity-security`** (optional): governs the Human `nonHumanIdentityOwnership`\n  slice. When the tenant lacks this license, `nonHumanIdentityOwnership` is omitted on the\n  aggregate GET and the `/non-human-identity-ownership/{category}` child route returns\n  **403 Forbidden**.\n\n## Pagination\n\nThe aggregated Human GET embeds the first page of each paged slice. Each upstream paged call\nsends `count=true` and reads `x-total-count`. Parent slices expose `totalCount` when `items` is\nnon-empty and set `next` when `totalCount > offset + len(items)` (aggregate offset is always 0).\nEmpty slices render as `items: []` with no `totalCount`. `privilegedAccess` is never paged and\ncarries no `totalCount`. When licensed, `nonHumanIdentityOwnership` pages each\n`primaryOwned` / `secondaryOwned` bucket independently under `agents` and `applications`.\nNon-human identity aggregate `accounts` includes `totalCount` and `next`; continue with\n`GET .../accounts?isNHI=true` (bare array response).\n\nHuman child routes (`/accounts`, `/outliers/rare-access`, `/access-history/*`,\n`/non-human-identity-ownership/{category}`) follow the SailPoint V3 pattern: pass `count=true`\nto receive `x-total-count` (including `0` on empty pages). When `count` is omitted, upstream\ncount work is skipped and the header is omitted.\n",
       "item": [
         {
-          "id": "d027924b-97bd-4591-ab06-3fc4ae838f33",
+          "id": "18035853-7dc3-41ec-be2b-c60fecbc439f",
           "name": "Get identity by filter",
           "request": {
             "name": "Get identity by filter",
@@ -512,7 +512,7 @@
           },
           "response": [
             {
-              "id": "9adc58d4-edc3-40f8-9b2f-5cbcebd160c3",
+              "id": "8aada582-fd52-40a9-b4df-ca4a58f639db",
               "name": "Exactly one identity matched.",
               "originalRequest": {
                 "url": {
@@ -573,7 +573,7 @@
           }
         },
         {
-          "id": "b3db501d-4a66-4d58-aed5-f5d32ba0a96a",
+          "id": "d6de1c42-27d0-4fc4-b016-801dfaf930fa",
           "name": "List identity accounts",
           "request": {
             "name": "List identity accounts",
@@ -654,7 +654,7 @@
           },
           "response": [
             {
-              "id": "0aff47b3-af44-46e6-b7cd-436120a2ddcd",
+              "id": "e8416215-672c-4196-ac65-66c05ce6209b",
               "name": "Returns a bare array of accounts. The human path returns List Accounts wire objects. The NHI path (`isNHI=true`) returns machine account wire objects.",
               "originalRequest": {
                 "url": {
@@ -750,7 +750,7 @@
                     "type": "text/plain"
                   },
                   "key": "x-total-count",
-                  "value": "990"
+                  "value": "9180"
                 }
               ],
               "body": "[\n  {\n    \"id\": \"2c91808874ff91550175097daaec161c\",\n    \"name\": \"example.user\",\n    \"source\": {\n      \"id\": \"60de165099e649cb828553a5e8510fc4\",\n      \"name\": \"Example Directory\"\n    },\n    \"disabled\": false,\n    \"locked\": false,\n    \"authoritative\": false,\n    \"systemAccount\": false,\n    \"isMachine\": false,\n    \"manuallyCorrelated\": false,\n    \"nativeIdentity\": \"CN=example.user,OU=users\",\n    \"created\": \"2026-01-01T00:00:00Z\",\n    \"modified\": \"2026-05-01T00:00:00Z\"\n  }\n]",
@@ -764,7 +764,7 @@
           }
         },
         {
-          "id": "7f857626-36d5-46ef-ba25-0a44fd84cbc4",
+          "id": "6cebed42-c9b8-429e-bb2e-1254c3b25128",
           "name": "List identity rare access",
           "request": {
             "name": "List identity rare access",
@@ -837,7 +837,7 @@
           },
           "response": [
             {
-              "id": "c7395ef4-d626-4de9-953c-cf9a69989de9",
+              "id": "500eadde-1e66-4e6a-9b3f-ae5dd452269e",
               "name": "One page of rare access items.",
               "originalRequest": {
                 "url": {
@@ -925,7 +925,7 @@
                     "type": "text/plain"
                   },
                   "key": "x-total-count",
-                  "value": "990"
+                  "value": "9180"
                 }
               ],
               "body": "[\n  {\n    \"id\": \"outlier-access-001\",\n    \"displayName\": \"Example_Admin_Access\",\n    \"description\": null,\n    \"accessType\": \"ENTITLEMENT\",\n    \"sourceName\": \"Example SaaS Source\",\n    \"extremelyRare\": false\n  }\n]",
@@ -939,7 +939,7 @@
           }
         },
         {
-          "id": "d84741d0-77b1-438f-a9a1-f3546b86782c",
+          "id": "1b55fad4-96e4-401e-b4e9-e01cb556a901",
           "name": "List identity access item history",
           "request": {
             "name": "List identity access item history",
@@ -1012,7 +1012,7 @@
           },
           "response": [
             {
-              "id": "11b4eddf-b82b-45a8-b33b-7e7b496e72c8",
+              "id": "5e2dcbfc-fc34-4a14-a3c9-b8784e58bc29",
               "name": "One page of access-item history events.",
               "originalRequest": {
                 "url": {
@@ -1100,7 +1100,7 @@
                     "type": "text/plain"
                   },
                   "key": "x-total-count",
-                  "value": "990"
+                  "value": "9180"
                 }
               ],
               "body": "[\n  {\n    \"eventType\": \"AccessItemRemoved\",\n    \"dateTime\": \"2026-05-11T09:40:04.496Z\",\n    \"accessItem\": {\n      \"id\": \"access-item-001\",\n      \"accessType\": \"entitlement\",\n      \"displayName\": \"Example Access\",\n      \"sourceName\": \"Example Directory\"\n    }\n  }\n]",
@@ -1114,7 +1114,7 @@
           }
         },
         {
-          "id": "a5fe074e-38c8-4137-8c72-e930c04bdc64",
+          "id": "f743f676-26a3-46a4-a6ff-a4f50066552e",
           "name": "List identity certification history",
           "request": {
             "name": "List identity certification history",
@@ -1187,7 +1187,7 @@
           },
           "response": [
             {
-              "id": "0924c274-ace9-45ce-826f-a82f8b51fcc3",
+              "id": "697e98e9-c768-483d-b30e-0a236b199652",
               "name": "One page of certification history events.",
               "originalRequest": {
                 "url": {
@@ -1275,7 +1275,7 @@
                     "type": "text/plain"
                   },
                   "key": "x-total-count",
-                  "value": "990"
+                  "value": "9180"
                 }
               ],
               "body": "[\n  {\n    \"eventType\": \"IdentityCertified\",\n    \"dateTime\": \"2019-03-08T22:37:33.901Z\",\n    \"certificationId\": \"2c91808a77ff216301782327a50f09bf\",\n    \"certificationName\": \"Example certification\",\n    \"signedDate\": \"2019-03-08T22:37:33.901Z\"\n  }\n]",
@@ -1289,7 +1289,7 @@
           }
         },
         {
-          "id": "bfbdc951-d14a-49ef-b52f-d54349168b81",
+          "id": "17136fd0-e062-4be5-9f2a-1fcb4e02b7d5",
           "name": "List owned NHI identities",
           "request": {
             "name": "List owned NHI identities",
@@ -1381,7 +1381,7 @@
           },
           "response": [
             {
-              "id": "6b77b353-fe16-483c-8799-8f8c66180f86",
+              "id": "c05f1fe8-2f0b-4a2e-b23d-7168c5c78d57",
               "name": "One page of owned non-human identities for the requested category and role.",
               "originalRequest": {
                 "url": {
@@ -1488,7 +1488,7 @@
                     "type": "text/plain"
                   },
                   "key": "x-total-count",
-                  "value": "990"
+                  "value": "9180"
                 }
               ],
               "body": "[\n  {\n    \"id\": \"2c91808874ff91550175097daaec161e\",\n    \"displayName\": \"Example AI Agent\",\n    \"source\": {\n      \"id\": \"310a15aa1cf34939a8730cc16b6473da\",\n      \"name\": \"Example Source\",\n      \"type\": \"DelimitedFile\"\n    }\n  }\n]",
@@ -1502,7 +1502,7 @@
           }
         },
         {
-          "id": "6ef3debd-8042-46ce-a4db-2b78682379c6",
+          "id": "1801798a-338d-4451-b033-78ca29ab61d5",
           "name": "List NHI capabilities",
           "request": {
             "name": "List NHI capabilities",
@@ -1583,7 +1583,7 @@
           },
           "response": [
             {
-              "id": "70fa25ec-6408-4919-9cfc-195a8a691411",
+              "id": "f898024f-fb3f-4ee5-bc99-b9f6c593c9dd",
               "name": "One page of linked capabilities for the requested kind.",
               "originalRequest": {
                 "url": {
@@ -1679,7 +1679,7 @@
                     "type": "text/plain"
                   },
                   "key": "x-total-count",
-                  "value": "9134"
+                  "value": "6716"
                 }
               ],
               "body": "[\n  {\n    \"id\": \"7c2a9e14-6b3f-4d18-9a27-0e5f8c1b4d63\",\n    \"name\": \"example inventory tool\",\n    \"type\": \"TOOL\",\n    \"sourceName\": \"Example Source\"\n  },\n  {\n    \"id\": \"3f8b1c62-91e4-4a7d-b2c0-6d5e4f3a8b19\",\n    \"name\": \"example access tool\",\n    \"type\": \"TOOL\",\n    \"sourceName\": \"Example Source\"\n  }\n]",
@@ -1693,7 +1693,7 @@
           }
         },
         {
-          "id": "4bb368f1-80e4-4c3d-81b8-0650233dd6b9",
+          "id": "a3243d66-9102-4404-bd30-4fcb90cef764",
           "name": "List non-human identity risk factors",
           "request": {
             "name": "List non-human identity risk factors",
@@ -1765,7 +1765,7 @@
           },
           "response": [
             {
-              "id": "eb3047bc-25b8-49b9-9f44-30c5b9365444",
+              "id": "7421d4ff-4400-47df-8c05-1620db3204bc",
               "name": "One page of risk factors.",
               "originalRequest": {
                 "url": {
@@ -1852,7 +1852,7 @@
                     "type": "text/plain"
                   },
                   "key": "x-total-count",
-                  "value": "9134"
+                  "value": "6716"
                 }
               ],
               "body": "[\n  {\n    \"id\": \"no_human_owner\",\n    \"name\": \"No human owner confirmed\",\n    \"description\": \"No attributed owner means weak accountability for access and remediation.\",\n    \"severityValue\": \"CRITICAL\",\n    \"lastReceivedAt\": \"2026-10-10T16:45:29Z\",\n    \"status\": \"active\"\n  }\n]",
@@ -1866,7 +1866,7 @@
           }
         },
         {
-          "id": "54cd79f1-5d5d-4362-814b-50241a30a85f",
+          "id": "7d47162b-ddd5-42f2-94a0-599f581e8682",
           "name": "List non-human identity audit events",
           "request": {
             "name": "List non-human identity audit events",
@@ -1938,7 +1938,7 @@
           },
           "response": [
             {
-              "id": "ff18a4a6-00cc-4f1b-974d-89ca9ca91a6a",
+              "id": "3a6965ee-0a23-4d5f-86a3-8941baf398c3",
               "name": "One page of audit events.",
               "originalRequest": {
                 "url": {
@@ -2025,7 +2025,7 @@
                     "type": "text/plain"
                   },
                   "key": "x-total-count",
-                  "value": "9134"
+                  "value": "6716"
                 }
               ],
               "body": "[\n  {\n    \"id\": \"647081bc-53e3-4150-9a29-69d223ed579e\",\n    \"created\": \"2026-12-03T20:18:32.106Z\",\n    \"action\": \"INTEL_NHI_RESPONSE_ACTION_REQUESTED\",\n    \"name\": \"Request Response Action Submitted\",\n    \"operation\": \"REQUEST\",\n    \"status\": \"SUBMITTED\",\n    \"actor\": {\n      \"name\": \"soc@example.com\"\n    },\n    \"attributes\": {\n      \"ownerUpdateReason\": null,\n      \"sourceName\": \"CROWDSTRIKE\",\n      \"actionType\": \"DEACTIVATE_AGENT\",\n      \"reason\": \"Confirmed compromise, deactivate the agent.\",\n      \"externalAlertId\": \"CS-ALERT-12345\",\n      \"requestId\": \"8fce8b75-115d-48b7-bca6-e1f6f3d87d44\"\n    }\n  },\n  {\n    \"id\": \"df22bd8c087842cba45e16e6928af97a\",\n    \"created\": \"2026-11-17T16:56:38.682Z\",\n    \"action\": \"MACHINE_IDENTITY_UPDATED\",\n    \"name\": \"Update Machine Identity Passed\",\n    \"operation\": \"UPDATE\",\n    \"status\": \"PASSED\",\n    \"actor\": {\n      \"name\": \"support\"\n    },\n    \"attributes\": {\n      \"ownerUpdateReason\": \"MANUAL_OWNER_UPDATE\",\n      \"sourceName\": null,\n      \"actionType\": null,\n      \"reason\": null,\n      \"externalAlertId\": null,\n      \"requestId\": null\n    }\n  }\n]",
@@ -2039,7 +2039,7 @@
           }
         },
         {
-          "id": "6d251245-3dfa-4840-a6e0-1fe3cbc0e27c",
+          "id": "ba13a4cb-3f35-417c-9ffa-0217598b5dcc",
           "name": "Create a response action",
           "request": {
             "name": "Create a response action",
@@ -2083,7 +2083,7 @@
           },
           "response": [
             {
-              "id": "0f7c7b08-3a97-4fe8-8252-260f2853bd4e",
+              "id": "6e4df8d8-7f60-43e1-9ff4-d72ee66c9bc5",
               "name": "The response action was accepted and is being processed asynchronously.",
               "originalRequest": {
                 "url": {
@@ -2147,7 +2147,7 @@
           }
         },
         {
-          "id": "18070798-4db9-478e-8394-5d835bd2c968",
+          "id": "6743138f-7863-4bb9-b9cf-b0f35e7cb809",
           "name": "Get response action status",
           "request": {
             "name": "Get response action status",
@@ -2191,7 +2191,7 @@
           },
           "response": [
             {
-              "id": "0f0301c1-6373-4c05-94a0-04d13f63bcad",
+              "id": "02f30bb6-3994-46bc-92cb-ffd7401344f0",
               "name": "The current status of the response action.",
               "originalRequest": {
                 "url": {
@@ -2261,7 +2261,7 @@
       "description": "",
       "item": [
         {
-          "id": "e7c795e4-4d52-4640-9987-95a1f1c47249",
+          "id": "b1a9c044-ec30-4dc3-86d3-3ba96ba5e797",
           "name": "Classify single machine account",
           "request": {
             "name": "Classify single machine account",
@@ -2323,7 +2323,7 @@
           },
           "response": [
             {
-              "id": "3c2d7868-db2f-4cdd-ab8e-14fb74267f1e",
+              "id": "ecf26530-8c62-4c2c-9c17-b2d1e2a08631",
               "name": "Account classified as Machine.",
               "originalRequest": {
                 "url": {
@@ -2405,7 +2405,7 @@
           }
         },
         {
-          "id": "1cb61980-b470-4ca7-9c56-ffe8aecf0535",
+          "id": "fd31c9d6-7f70-4f43-b102-59135b29720d",
           "name": "Classify multiple machine accounts",
           "request": {
             "name": "Classify multiple machine accounts",
@@ -2468,7 +2468,7 @@
           },
           "response": [
             {
-              "id": "96de4bdb-c863-450e-8515-d36ebf8a2d6a",
+              "id": "e992d807-7cc9-4269-8319-531a59787876",
               "name": "Classification result for each requested account.",
               "originalRequest": {
                 "url": {
@@ -2557,7 +2557,7 @@
       "description": "Use this API to submit and retrieve machine account creation requests.\n",
       "item": [
         {
-          "id": "d9dfec56-6f48-4854-8cb3-0b463883339f",
+          "id": "b5479f39-1184-4608-af5a-6c9d2ea00142",
           "name": "Submit Machine Account Creation Request",
           "request": {
             "name": "Submit Machine Account Creation Request",
@@ -2610,7 +2610,7 @@
           },
           "response": [
             {
-              "id": "2da44a54-49f0-4a8c-87e7-e9a5b3e7ce51",
+              "id": "b5534ce3-3fdf-4b54-a82c-882f47557483",
               "name": "Machine account creation request result.",
               "originalRequest": {
                 "url": {
@@ -2683,7 +2683,7 @@
           }
         },
         {
-          "id": "f599c1c6-8914-443f-8c5c-6274c514d23f",
+          "id": "41b5a5d1-c7d1-4a88-93e4-418bd55fdc23",
           "name": "Machine Account Creation Request (v2)",
           "request": {
             "name": "Machine Account Creation Request (v2)",
@@ -2736,7 +2736,7 @@
           },
           "response": [
             {
-              "id": "e03b8d3f-5622-43cd-9ea1-f75cb0178147",
+              "id": "84b1eaff-687d-4695-9d60-eea421890433",
               "name": "Machine account creation request accepted.",
               "originalRequest": {
                 "url": {
@@ -2809,7 +2809,7 @@
           }
         },
         {
-          "id": "a8a09c46-c16e-4ae7-9fcc-d2073e0321fa",
+          "id": "7829973a-9b58-4c88-9cbd-b9b3971aa30e",
           "name": "Get Machine Account Creation Request",
           "request": {
             "name": "Get Machine Account Creation Request",
@@ -2861,7 +2861,7 @@
           },
           "response": [
             {
-              "id": "aaaf44fd-16bf-49af-a9c3-a5706b14c984",
+              "id": "747c0bfe-1887-4559-bc39-7098a004f006",
               "name": "Account Request Details object",
               "originalRequest": {
                 "url": {
@@ -2933,7 +2933,7 @@
           }
         },
         {
-          "id": "2e4a9898-91cc-48ba-8ec9-ca1673f812b4",
+          "id": "885a5ede-a39a-472d-8209-0c9da839eb1b",
           "name": "Create Machine Account (v2)",
           "request": {
             "name": "Create Machine Account (v2)",
@@ -2986,7 +2986,7 @@
           },
           "response": [
             {
-              "id": "e1a833ed-5d90-49ee-8268-7b141fbbd835",
+              "id": "a150b810-e06c-458a-aaa3-cd0cb08986f9",
               "name": "Machine account creation request result.",
               "originalRequest": {
                 "url": {
@@ -3059,7 +3059,7 @@
           }
         },
         {
-          "id": "f3c89262-a1ad-42f6-89e0-e768d0529eca",
+          "id": "d0cbc2f0-4e43-4e54-b383-fda2d9eed60c",
           "name": "Machine Account Create Access",
           "request": {
             "name": "Machine Account Create Access",
@@ -3118,7 +3118,7 @@
           },
           "response": [
             {
-              "id": "73ce3530-f24a-4c71-ae60-e50be526391c",
+              "id": "2a795ae5-dd05-49da-b6ca-acfcf40f03ab",
               "name": "List of source and the subtypes.",
               "originalRequest": {
                 "url": {
@@ -3203,7 +3203,7 @@
       "description": "",
       "item": [
         {
-          "id": "7bb8c50a-a02c-48a1-b587-ab1258315018",
+          "id": "a8e99198-74d5-49e2-9efc-df6cce4c41ea",
           "name": "Machine account mapping for source",
           "request": {
             "name": "Machine account mapping for source",
@@ -3274,7 +3274,7 @@
           },
           "response": [
             {
-              "id": "eb18ff26-1564-42f5-9d79-5f127f4e42d8",
+              "id": "0077aefa-bd18-450d-94a9-d0c385b8cfcd",
               "name": "An array of Attribute Mapping Objects",
               "originalRequest": {
                 "url": {
@@ -3365,7 +3365,7 @@
           }
         },
         {
-          "id": "55714ba7-6202-41a0-a47c-db06d49b5ff5",
+          "id": "6b369c57-7de3-4198-8801-5b2a4500ae76",
           "name": "Update source's machine account mappings",
           "request": {
             "name": "Update source's machine account mappings",
@@ -3430,7 +3430,7 @@
           },
           "response": [
             {
-              "id": "91253597-e29c-4325-bdfd-b456a7d95574",
+              "id": "e4e7633f-dbb5-4d9a-97ae-8d788fce31a3",
               "name": "Updated Machine Account Attributes for a Source.",
               "originalRequest": {
                 "url": {
@@ -3515,7 +3515,7 @@
           }
         },
         {
-          "id": "93445bba-de9b-44db-b2a6-0f162b02c499",
+          "id": "0b8f8b20-0754-4744-9f75-d4dcf50a3b4c",
           "name": "Create machine account mappings",
           "request": {
             "name": "Create machine account mappings",
@@ -3580,7 +3580,7 @@
           },
           "response": [
             {
-              "id": "94bc4f2e-5277-45bc-8fa5-f1ad95a679e6",
+              "id": "e872fba0-3e3b-4c8a-962a-1598e1498e6a",
               "name": "Newly created Attribute Mapping Object",
               "originalRequest": {
                 "url": {
@@ -3665,7 +3665,7 @@
           }
         },
         {
-          "id": "8e294b23-3851-42a3-83eb-353b18202b3c",
+          "id": "48dc7e67-dbca-4f54-a683-4a3b2dcdd491",
           "name": "Delete source's machine account mappings",
           "request": {
             "name": "Delete source's machine account mappings",
@@ -3717,7 +3717,7 @@
           },
           "response": [
             {
-              "id": "524a6fb9-59cb-4858-b7ac-eb69ed44f026",
+              "id": "2fb5e2ed-7fb8-4d47-940b-eced40f4e919",
               "name": "No content - indicates the request was successful but there is no content to be returned in the response.",
               "originalRequest": {
                 "url": {
@@ -3785,7 +3785,7 @@
       "description": "Use this API to review machine account discovery results. Machine account discovery analyzes accounts and recommends whether each account belongs to a machine rather than a person.\n\nYou can get the recommendation for an account, including the reasons behind it, and you can list the reasons that machine account discovery reports, with a readable message for each reason.\n",
       "item": [
         {
-          "id": "a6385e94-51bb-46e0-a9c6-42eb17776ab3",
+          "id": "1016688c-b817-4a8d-b927-db70076b2e15",
           "name": "Get machine account recommendation",
           "request": {
             "name": "Get machine account recommendation",
@@ -3837,7 +3837,7 @@
           },
           "response": [
             {
-              "id": "a8155c47-3282-4dd1-b84c-d27c26303f24",
+              "id": "b4050e89-36d8-4990-a64d-ea84cf7a89a5",
               "name": "Machine account recommendation for the account.",
               "originalRequest": {
                 "url": {
@@ -3909,7 +3909,7 @@
           }
         },
         {
-          "id": "b47f1056-8eeb-4faa-b4f2-45bb7bdb1e70",
+          "id": "9c19cfa7-11ce-4375-88dc-fbc6232983d5",
           "name": "List machine account discovery reasons",
           "request": {
             "name": "List machine account discovery reasons",
@@ -3959,7 +3959,7 @@
           },
           "response": [
             {
-              "id": "e9550935-bf57-4a50-a0d3-f6662a1f9885",
+              "id": "39525364-173a-47a0-b80f-3ccea3d72f1c",
               "name": "List of machine account discovery reasons.",
               "originalRequest": {
                 "url": {
@@ -4035,7 +4035,7 @@
       "description": "Use this API to get, update, and delete machine account subtypes. V2 paths are experimental\nand require the `X-SailPoint-Experimental` header.\n",
       "item": [
         {
-          "id": "a54d91f7-a719-4b92-b891-29087e0de515",
+          "id": "76f6a091-008c-412f-a65d-4c7b9d4d2e94",
           "name": "Bulk Retrieve of Source Subtypes",
           "request": {
             "name": "Bulk Retrieve of Source Subtypes",
@@ -4088,7 +4088,7 @@
           },
           "response": [
             {
-              "id": "606f9d5b-75a4-4a00-9115-b9c4694a1c7d",
+              "id": "bcba2781-813b-477c-9961-c0ff6d178775",
               "name": "List of source subtypes.",
               "originalRequest": {
                 "url": {
@@ -4161,7 +4161,7 @@
           }
         },
         {
-          "id": "f121af31-a4d8-41a6-b132-c8405cc97125",
+          "id": "4faade44-6e41-4517-a0aa-84871df44dc7",
           "name": "Retrieve all subtypes",
           "request": {
             "name": "Retrieve all subtypes",
@@ -4246,7 +4246,7 @@
           },
           "response": [
             {
-              "id": "1dfda160-a0d8-4c33-a84e-b2733f474251",
+              "id": "18740f8f-8215-4c90-b3fb-b1f59de769ee",
               "name": "List of machine account subtypes.",
               "originalRequest": {
                 "url": {
@@ -4351,7 +4351,7 @@
           }
         },
         {
-          "id": "8f380338-e13d-4231-af53-2d9c1b40afa4",
+          "id": "93c02e49-634b-426b-a2ec-d3bd623a4b16",
           "name": "Create subtype",
           "request": {
             "name": "Create subtype",
@@ -4403,7 +4403,7 @@
           },
           "response": [
             {
-              "id": "7d55ac1c-72dd-4803-9445-88d9d43cc822",
+              "id": "febe1b03-0ee6-475a-9304-a0e7ea7c9264",
               "name": "Created machine account subtype.",
               "originalRequest": {
                 "url": {
@@ -4475,7 +4475,7 @@
           }
         },
         {
-          "id": "ace6dbb0-26db-458c-9d0f-4e3ffa908d6c",
+          "id": "e006445e-aa51-45f6-a313-699941a1ceee",
           "name": "Get subtype by ID",
           "request": {
             "name": "Get subtype by ID",
@@ -4526,7 +4526,7 @@
           },
           "response": [
             {
-              "id": "d33ff380-f484-47d8-a886-910b694d29c7",
+              "id": "ee24e656-06d9-413b-9e9c-29e460cce99e",
               "name": "Machine account subtype object.",
               "originalRequest": {
                 "url": {
@@ -4597,7 +4597,7 @@
           }
         },
         {
-          "id": "81e668c7-22cf-49c5-98b0-afc9973d0411",
+          "id": "7b591969-a39e-4dfc-831f-05960f219041",
           "name": "Patch subtype by ID",
           "request": {
             "name": "Patch subtype by ID",
@@ -4661,7 +4661,7 @@
           },
           "response": [
             {
-              "id": "71f37776-cbb9-499e-a800-d5259650f31e",
+              "id": "90975201-e995-4618-b107-546d43cb2541",
               "name": "Updated machine account subtype.",
               "originalRequest": {
                 "url": {
@@ -4745,7 +4745,7 @@
           }
         },
         {
-          "id": "6bfa7930-5424-4bb6-9512-2fa0b2f01b54",
+          "id": "7fd2814a-5ea1-45f3-b2b0-0d504268aa66",
           "name": "Delete subtype by ID",
           "request": {
             "name": "Delete subtype by ID",
@@ -4796,7 +4796,7 @@
           },
           "response": [
             {
-              "id": "21ccb7fe-5db2-4230-9577-9e5ae08f85cd",
+              "id": "f80a3984-d41a-47ea-b50e-922664a76f5a",
               "name": "Subtype deleted successfully.",
               "originalRequest": {
                 "url": {
@@ -4857,7 +4857,7 @@
           }
         },
         {
-          "id": "3956b804-5f77-4bd0-b2ad-371bb056bbff",
+          "id": "e74fd892-50c4-4dbf-97cc-f840f16d2402",
           "name": "Machine Subtype Approval Config",
           "request": {
             "name": "Machine Subtype Approval Config",
@@ -4909,7 +4909,7 @@
           },
           "response": [
             {
-              "id": "b2cd8366-5296-4015-b6eb-f5c946e141a7",
+              "id": "65e870d2-64c8-46dc-9161-6446bb391a9c",
               "name": "Responds with a MachineAccountSubtypeConfigDto for machine account creation and deletion approval config by subtypeId.",
               "originalRequest": {
                 "url": {
@@ -4981,7 +4981,7 @@
           }
         },
         {
-          "id": "a7f8026b-7804-4cc2-b66f-002764df9db3",
+          "id": "be95626d-cba1-4c8f-9991-09b3abc432fe",
           "name": "Machine Subtype Approval Config",
           "request": {
             "name": "Machine Subtype Approval Config",
@@ -5046,7 +5046,7 @@
           },
           "response": [
             {
-              "id": "1626a0ac-9610-4e1b-856b-fdc3b81b1109",
+              "id": "e5a62795-30e6-46d5-b184-93301e064ee6",
               "name": "This response indicates the PATCH operation succeeded and the API returns the updated MachineAccountSubtypeConfigDto object.",
               "originalRequest": {
                 "url": {
@@ -5131,7 +5131,7 @@
           }
         },
         {
-          "id": "7245f8d0-325f-4a42-adc0-bfa7e3f254fa",
+          "id": "cb824fa9-821c-4351-aa68-9d03cd025334",
           "name": "Retrieve all tiered subtypes",
           "request": {
             "name": "Retrieve all tiered subtypes",
@@ -5252,7 +5252,7 @@
           },
           "response": [
             {
-              "id": "34b3c411-0928-4005-963f-12445184f56c",
+              "id": "5b392fa2-a143-4279-a18f-fcb7c31a1dcf",
               "name": "List of tiered machine account subtypes.",
               "originalRequest": {
                 "url": {
@@ -5393,7 +5393,7 @@
           }
         },
         {
-          "id": "c867cb4a-8d01-4c67-b09b-7c2a9fcb713d",
+          "id": "076822c9-9831-432d-b6c1-1014215b557b",
           "name": "Create a tiered subtype",
           "request": {
             "name": "Create a tiered subtype",
@@ -5445,7 +5445,7 @@
           },
           "response": [
             {
-              "id": "5e8d040f-0c25-4a7f-95cd-783a7ab1f8bd",
+              "id": "e6045aa6-5802-4741-bde4-b66ff4873db7",
               "name": "Created tiered machine account subtype.",
               "originalRequest": {
                 "url": {
@@ -5512,7 +5512,7 @@
                     "type": "text/plain"
                   },
                   "key": "location",
-                  "value": "http://tSQCrEZnIBtSFikcHtEGLS.kymMzfp0-aYwN"
+                  "value": "http://ZyJACkezDpXbGUKsoTEkayct.fftp56VOY-Z6wdnNbE-SGQhcJ96-p4sMiHvHvQmV0tTlCbieBks700TGzhci3vMFQuVJbW0hQ9"
                 }
               ],
               "body": "{\n  \"id\": \"43bdd144-4b17-4fce-a744-17c7fd3e717b\",\n  \"technicalName\": \"nonPersonal\",\n  \"displayName\": \"Non Personal\",\n  \"description\": \"Machine accounts for JDBC connectors\",\n  \"type\": \"MACHINE\",\n  \"targetType\": \"CONNECTOR\",\n  \"targetId\": \"JDBC\",\n  \"targetName\": \"JDBC\",\n  \"classification\": \"MACHINE\",\n  \"origin\": null,\n  \"profile\": null,\n  \"systemManaged\": false,\n  \"created\": \"2026-08-18T12:00:00.000Z\",\n  \"modified\": \"2026-08-18T12:00:00.000Z\",\n  \"target\": {\n    \"type\": \"CONNECTOR\",\n    \"id\": \"JDBC\",\n    \"name\": \"JDBC\"\n  }\n}",
@@ -5526,7 +5526,7 @@
           }
         },
         {
-          "id": "35ce1dc7-a7df-4b29-9d0f-3c5029e3ecba",
+          "id": "9ece259c-3fcc-4312-92bc-5dcc7e3835a1",
           "name": "List subtype targets",
           "request": {
             "name": "List subtype targets",
@@ -5612,7 +5612,7 @@
           },
           "response": [
             {
-              "id": "b36958b0-ab79-4509-bd3b-2c5bdcc007d9",
+              "id": "87d0fdc4-437e-4641-9350-8f02b80ec181",
               "name": "List of subtype target summaries.",
               "originalRequest": {
                 "url": {
@@ -5718,7 +5718,7 @@
           }
         },
         {
-          "id": "521238c3-c8cc-454e-ae48-43e2da86132c",
+          "id": "0f0c5ca5-7f51-4058-b81b-c12df7c8dcb8",
           "name": "Get tiered subtype by ID",
           "request": {
             "name": "Get tiered subtype by ID",
@@ -5769,7 +5769,7 @@
           },
           "response": [
             {
-              "id": "b5e89884-b5aa-4d78-b6f7-8bace520233d",
+              "id": "02ff9c40-619d-48f9-b660-86363f6e174d",
               "name": "Tiered machine account subtype, including `target.supportsProvisioning`.",
               "originalRequest": {
                 "url": {
@@ -5840,7 +5840,7 @@
           }
         },
         {
-          "id": "684ea4f7-97db-4749-83cc-376e945316fb",
+          "id": "31c1fd7f-b7dd-401c-a8d5-e7ff7ed37341",
           "name": "Patch tiered subtype by ID",
           "request": {
             "name": "Patch tiered subtype by ID",
@@ -5904,7 +5904,7 @@
           },
           "response": [
             {
-              "id": "306be03a-fdeb-49eb-94f3-ffa4a034738f",
+              "id": "b6d209ca-63a6-42e1-bf0d-89a2c39f0425",
               "name": "Updated tiered machine account subtype.",
               "originalRequest": {
                 "url": {
@@ -5988,7 +5988,7 @@
           }
         },
         {
-          "id": "11387338-12cf-4ded-938d-7fc213b324c7",
+          "id": "c8e7f7ee-9619-4c0e-a65e-113cc2af6ac6",
           "name": "Delete tiered subtype by ID",
           "request": {
             "name": "Delete tiered subtype by ID",
@@ -6039,7 +6039,7 @@
           },
           "response": [
             {
-              "id": "b9fc7bbd-6ab8-4ca9-9b4d-0ce3aa171d66",
+              "id": "0e4cf75d-40d9-4dff-aa45-e710212e1573",
               "name": "No content - indicates the request was successful but there is no content to be returned in the response.",
               "originalRequest": {
                 "url": {
@@ -6100,7 +6100,7 @@
           }
         },
         {
-          "id": "b82dd280-c645-4c2d-b2a3-65c64383849f",
+          "id": "50001305-348b-44cd-9ca1-e85f5331a43d",
           "name": "Create a source-tier override",
           "request": {
             "name": "Create a source-tier override",
@@ -6165,7 +6165,7 @@
           },
           "response": [
             {
-              "id": "a7c5bf1f-5736-4e3f-8d2a-5ebb5eb3035f",
+              "id": "c806e964-eff3-40d5-a2fe-4e2a6711e6aa",
               "name": "Created SOURCE-tier override.",
               "originalRequest": {
                 "url": {
@@ -6245,7 +6245,7 @@
                     "type": "text/plain"
                   },
                   "key": "location",
-                  "value": "http://tSQCrEZnIBtSFikcHtEGLS.kymMzfp0-aYwN"
+                  "value": "http://ZyJACkezDpXbGUKsoTEkayct.fftp56VOY-Z6wdnNbE-SGQhcJ96-p4sMiHvHvQmV0tTlCbieBks700TGzhci3vMFQuVJbW0hQ9"
                 }
               ],
               "body": "{\n  \"id\": \"7c1e4b3a-017c-4e5f-a2b3-00016d045837\",\n  \"technicalName\": \"nonPersonal\",\n  \"displayName\": \"Non Personal\",\n  \"description\": \"Machine accounts for JDBC connectors\",\n  \"type\": \"MACHINE\",\n  \"targetType\": \"SOURCE\",\n  \"targetId\": \"6d0458373bec4b4b80460992b76016da\",\n  \"targetName\": \"Corporate JDBC\",\n  \"classification\": \"MACHINE\",\n  \"origin\": null,\n  \"profile\": null,\n  \"systemManaged\": false,\n  \"created\": \"2026-09-30T12:00:00.000Z\",\n  \"modified\": \"2026-09-30T12:00:00.000Z\",\n  \"target\": {\n    \"type\": \"SOURCE\",\n    \"id\": \"6d0458373bec4b4b80460992b76016da\",\n    \"name\": \"Corporate JDBC\"\n  }\n}",
@@ -6259,7 +6259,7 @@
           }
         },
         {
-          "id": "34cbd699-cb73-425c-abf5-ceab172a612d",
+          "id": "271cbea1-0c60-44ee-b925-109fd7adeb0f",
           "name": "Get subtype provisioning policy",
           "request": {
             "name": "Get subtype provisioning policy",
@@ -6321,7 +6321,7 @@
           },
           "response": [
             {
-              "id": "b90440ec-fbc6-45d4-9519-10e508bb468c",
+              "id": "c9feb83f-4a56-44ab-8a4a-4acbe1947606",
               "name": "CREATE_MACHINE_ACCOUNT provisioning policy for the subtype.",
               "originalRequest": {
                 "url": {
@@ -6403,7 +6403,7 @@
           }
         },
         {
-          "id": "0bdb3261-f12c-4591-ae2b-37de2b505aae",
+          "id": "d3509a8b-e241-4332-8c2c-4ac7d3d16e37",
           "name": "Create subtype provisioning policy",
           "request": {
             "name": "Create subtype provisioning policy",
@@ -6478,7 +6478,7 @@
           },
           "response": [
             {
-              "id": "b6f147ca-fd42-49da-9700-b1ffe1de32e9",
+              "id": "9b140e53-2364-4f3e-899e-515b12eabb28",
               "name": "Stored CREATE_MACHINE_ACCOUNT provisioning policy.",
               "originalRequest": {
                 "url": {
@@ -6568,7 +6568,7 @@
                     "type": "text/plain"
                   },
                   "key": "location",
-                  "value": "http://tSQCrEZnIBtSFikcHtEGLS.kymMzfp0-aYwN"
+                  "value": "http://ZyJACkezDpXbGUKsoTEkayct.fftp56VOY-Z6wdnNbE-SGQhcJ96-p4sMiHvHvQmV0tTlCbieBks700TGzhci3vMFQuVJbW0hQ9"
                 }
               ],
               "body": "{\n  \"id\": \"54f626b4-c9d8-4f7e-b768-046c20583abb\",\n  \"subtypeId\": \"43bdd144-4b17-4fce-a744-17c7fd3e717b\",\n  \"name\": \"Create Machine Account\",\n  \"description\": \"Fields used when creating a machine account for this subtype\",\n  \"usageType\": \"CREATE_MACHINE_ACCOUNT\"\n}",
@@ -6582,7 +6582,7 @@
           }
         },
         {
-          "id": "19ea93a0-913d-4cda-a980-d2d348fc3a73",
+          "id": "def80ae4-356c-4f00-985e-a4b5818b6ce6",
           "name": "Patch subtype provisioning policy",
           "request": {
             "name": "Patch subtype provisioning policy",
@@ -6647,7 +6647,7 @@
           },
           "response": [
             {
-              "id": "696c282e-da43-4e82-be1e-d661744fba00",
+              "id": "2de030a2-95d3-43fd-b989-e80449b2ac7a",
               "name": "Updated CREATE_MACHINE_ACCOUNT provisioning policy.",
               "originalRequest": {
                 "url": {
@@ -6732,7 +6732,7 @@
           }
         },
         {
-          "id": "ded26705-220d-4ebe-b0a2-d1b0bb7cd440",
+          "id": "68277430-6161-44fd-890c-fd18a689c92f",
           "name": "Delete subtype provisioning policy",
           "request": {
             "name": "Delete subtype provisioning policy",
@@ -6784,7 +6784,7 @@
           },
           "response": [
             {
-              "id": "5ec1b865-1119-4640-a10d-a5e34cfa22b8",
+              "id": "29318401-3d55-4525-a477-77b102fae21a",
               "name": "No content - indicates the request was successful but there is no content to be returned in the response.",
               "originalRequest": {
                 "url": {
@@ -6852,7 +6852,7 @@
       "description": "Use this API to list, view, and update machine accounts, the accounts on connected sources that belong to a machine rather than a person. You can also enable, disable, reload, unlock, and remove machine accounts, and manage the machine account subtypes of a source. Update, enable, disable, and reload are also available in bulk.\n",
       "item": [
         {
-          "id": "745d0698-8c23-4f60-901d-3f1913f89337",
+          "id": "fb64e1c3-3f38-4441-a2e6-2432be8dbaef",
           "name": "List machine accounts",
           "request": {
             "name": "List machine accounts",
@@ -6937,7 +6937,7 @@
           },
           "response": [
             {
-              "id": "45842a74-5b19-4601-959e-407ca6cf33db",
+              "id": "1e7ad9c5-aac7-4c20-9003-374e88e9f584",
               "name": "List of machine account objects",
               "originalRequest": {
                 "url": {
@@ -7042,7 +7042,7 @@
           }
         },
         {
-          "id": "c33efa1b-46d4-4965-83fb-ef3af37e6025",
+          "id": "c53089b4-e8c7-4dc6-8d91-a7b7800e439b",
           "name": "Get machine account details",
           "request": {
             "name": "Get machine account details",
@@ -7093,7 +7093,7 @@
           },
           "response": [
             {
-              "id": "ca114b86-1885-4ed7-b54d-04ed1c7cf2fa",
+              "id": "eaf3f42e-a3cc-4281-a17e-dd5cf39898e7",
               "name": "Machine Account object.",
               "originalRequest": {
                 "url": {
@@ -7164,7 +7164,7 @@
           }
         },
         {
-          "id": "949eaeb2-5879-4031-82ce-18fdc16b06ae",
+          "id": "6b93d8c7-6e70-4405-a7fa-803cf0809f2b",
           "name": "Update machine account details",
           "request": {
             "name": "Update machine account details",
@@ -7228,7 +7228,7 @@
           },
           "response": [
             {
-              "id": "e06b06ee-b47c-49a2-b3e2-4b7be9cd37e1",
+              "id": "b583f84d-3817-4d23-a518-00448dc0a767",
               "name": "Updated Machine Account object.",
               "originalRequest": {
                 "url": {
@@ -7312,7 +7312,7 @@
           }
         },
         {
-          "id": "ea586b0f-9b40-49a7-ba0e-1964c2bf5508",
+          "id": "e8a14b8b-c175-41e9-9e3e-310e3e9e4c94",
           "name": "Enable machine account",
           "request": {
             "name": "Enable machine account",
@@ -7364,7 +7364,7 @@
           },
           "response": [
             {
-              "id": "ec4fbab0-eeb6-4cf3-98b0-e75514856c27",
+              "id": "9d749259-cf97-44c1-8300-34ae732a4a5e",
               "name": "Async task details.",
               "originalRequest": {
                 "url": {
@@ -7436,7 +7436,7 @@
           }
         },
         {
-          "id": "f03b30fc-9480-4068-bb05-9f0754c9f362",
+          "id": "449faf1c-139d-4134-a8c4-9ea80f8885ab",
           "name": "Disable machine account",
           "request": {
             "name": "Disable machine account",
@@ -7488,7 +7488,7 @@
           },
           "response": [
             {
-              "id": "e6e9b44b-8c44-4719-906f-c029f4733bca",
+              "id": "666428cb-0e19-48f0-b694-97686c3c59d5",
               "name": "Async task details.",
               "originalRequest": {
                 "url": {
@@ -7560,7 +7560,7 @@
           }
         },
         {
-          "id": "d5cddacd-19dc-4026-943a-e70a6b110eb0",
+          "id": "1f7bdc75-07ea-461f-a65e-8b195d162776",
           "name": "Reload machine account",
           "request": {
             "name": "Reload machine account",
@@ -7612,7 +7612,7 @@
           },
           "response": [
             {
-              "id": "e8f5465d-627a-46b8-96e5-b09a44110c44",
+              "id": "ea0ba562-8b4c-4ea7-ae8f-7a3312adb47e",
               "name": "Async task details.",
               "originalRequest": {
                 "url": {
@@ -7684,7 +7684,7 @@
           }
         },
         {
-          "id": "6a50436f-486e-45bf-b7d6-85ffd941cc85",
+          "id": "4c7caf6f-60bc-46a6-833f-11d2891bc293",
           "name": "Remove machine account",
           "request": {
             "name": "Remove machine account",
@@ -7736,7 +7736,7 @@
           },
           "response": [
             {
-              "id": "4bf4a2bd-f9ca-43cb-9067-276f4c44f851",
+              "id": "e3a56ff9-d611-4f85-8e50-d7f32c3cd411",
               "name": "Async task details.",
               "originalRequest": {
                 "url": {
@@ -7808,7 +7808,7 @@
           }
         },
         {
-          "id": "c7559c4c-3ea7-4235-9eca-774a5064ec0c",
+          "id": "08c0025e-d09e-4f9d-934e-ba413b616bf3",
           "name": "Unlock machine account",
           "request": {
             "name": "Unlock machine account",
@@ -7860,7 +7860,7 @@
           },
           "response": [
             {
-              "id": "36000174-a9fb-4a24-9a4a-2fa6495f94f6",
+              "id": "60e649ea-0711-40c7-a169-73e6517889c5",
               "name": "Async task details.",
               "originalRequest": {
                 "url": {
@@ -7932,7 +7932,7 @@
           }
         },
         {
-          "id": "027a78e3-699d-4111-a060-a19c94c94a25",
+          "id": "eb0311c6-b96e-4f34-9fe7-105e7ba751b8",
           "name": "Delete machine account",
           "request": {
             "name": "Delete machine account",
@@ -7997,7 +7997,7 @@
           },
           "response": [
             {
-              "id": "03042f52-a148-4fb2-859f-f56e4374fbda",
+              "id": "85dae7c1-1bd1-4edf-b160-deb079944741",
               "name": "The deletion request was accepted.",
               "originalRequest": {
                 "url": {
@@ -8082,7 +8082,7 @@
           }
         },
         {
-          "id": "c256af06-1a3d-43af-b6ed-e4b858590069",
+          "id": "67a59c3c-09e5-4cd3-a619-6c5659e62a7a",
           "name": "List machine account entitlements",
           "request": {
             "name": "List machine account entitlements",
@@ -8153,7 +8153,7 @@
           },
           "response": [
             {
-              "id": "a7d7deb8-6622-43de-b1ce-4157427fe736",
+              "id": "c8f34f1a-5fac-45a1-98d1-fc491c17bc1d",
               "name": "List of the machine account's entitlements.",
               "originalRequest": {
                 "url": {
@@ -8244,7 +8244,7 @@
           }
         },
         {
-          "id": "286ace18-4808-46e3-ba43-e1a54b8f2f53",
+          "id": "17ad22df-0cc8-4ff1-b063-fd301c2482d0",
           "name": "List linked machine identities",
           "request": {
             "name": "List linked machine identities",
@@ -8296,7 +8296,7 @@
           },
           "response": [
             {
-              "id": "fca3808b-511e-42ff-9b89-e105493adbf5",
+              "id": "edd31dae-4523-47e0-ad6d-8a87b0798347",
               "name": "List of machine identities linked to the machine account.",
               "originalRequest": {
                 "url": {
@@ -8368,7 +8368,7 @@
           }
         },
         {
-          "id": "b377e98a-03fc-4cc8-beef-2647ce95f57e",
+          "id": "66a948ff-25d2-4a55-901b-6607dd34b516",
           "name": "Get machine account candidate summary",
           "request": {
             "name": "Get machine account candidate summary",
@@ -8418,7 +8418,7 @@
           },
           "response": [
             {
-              "id": "4b4b6b35-536b-40e0-a3b0-adc80a2dd629",
+              "id": "a0638231-ee28-4bf6-9aba-d1724f602120",
               "name": "Machine account candidate counts.",
               "originalRequest": {
                 "url": {
@@ -8488,7 +8488,7 @@
           }
         },
         {
-          "id": "611d849c-7dc0-42c0-8de2-7b241b962cb4",
+          "id": "d7f23f31-a6b8-450f-9aea-eef770b7c78e",
           "name": "Update machine accounts in bulk",
           "request": {
             "name": "Update machine accounts in bulk",
@@ -8541,7 +8541,7 @@
           },
           "response": [
             {
-              "id": "13a432a0-1212-46a8-83a3-2cbcb1a55f67",
+              "id": "664a905d-fdf9-4558-bca7-6c800a3a9962",
               "name": "One result per requested machine account.",
               "originalRequest": {
                 "url": {
@@ -8614,7 +8614,7 @@
           }
         },
         {
-          "id": "5bf47e2c-363a-4878-afe8-0ae6f0636d26",
+          "id": "7f6fe264-0647-4cbb-955a-17feb62cf66a",
           "name": "Enable machine accounts in bulk",
           "request": {
             "name": "Enable machine accounts in bulk",
@@ -8667,7 +8667,7 @@
           },
           "response": [
             {
-              "id": "e036ae03-f226-4576-ad71-a637d4d2eb13",
+              "id": "1bd9ae2f-9ad6-40d9-a616-17d99a95ebf6",
               "name": "Async task details.",
               "originalRequest": {
                 "url": {
@@ -8740,7 +8740,7 @@
           }
         },
         {
-          "id": "60c611cd-0767-4d3f-a03e-34d48fcfbb85",
+          "id": "aa2c5af3-fbb5-4160-92b7-91380ac125e1",
           "name": "Disable machine accounts in bulk",
           "request": {
             "name": "Disable machine accounts in bulk",
@@ -8793,7 +8793,7 @@
           },
           "response": [
             {
-              "id": "05f81962-d9ab-4fc8-9304-aedfbb471f21",
+              "id": "02e6140c-e3f8-4301-bed5-89d81277eced",
               "name": "Async task details.",
               "originalRequest": {
                 "url": {
@@ -8866,7 +8866,7 @@
           }
         },
         {
-          "id": "f6f09b05-37cf-4733-9bbd-e87d0b5f4ba4",
+          "id": "3b026302-3c47-4df1-8f59-04025fb49376",
           "name": "Reload machine accounts in bulk",
           "request": {
             "name": "Reload machine accounts in bulk",
@@ -8919,7 +8919,7 @@
           },
           "response": [
             {
-              "id": "44566557-1a17-4f9d-9a2f-69ec43cb9401",
+              "id": "183754f7-f844-4de2-bae7-ee736e6ef70b",
               "name": "Async task details.",
               "originalRequest": {
                 "url": {
@@ -8992,7 +8992,7 @@
           }
         },
         {
-          "id": "30f2db9c-317f-4970-a23f-19d2f43f5c98",
+          "id": "0927e95d-2cee-4cc5-aa4b-a878e4e86688",
           "name": "List machine accounts",
           "request": {
             "name": "List machine accounts",
@@ -9086,7 +9086,7 @@
           },
           "response": [
             {
-              "id": "3bb76527-2cbc-4e2b-b403-5c46f1a24a7d",
+              "id": "cc85c740-d639-43db-b885-4b55d0dd53bc",
               "name": "List of machine accounts.",
               "originalRequest": {
                 "url": {
@@ -9200,7 +9200,7 @@
           }
         },
         {
-          "id": "39384df5-8309-4532-a504-eb079d47c5a4",
+          "id": "52616a50-d787-473d-b2d2-81078c075e15",
           "name": "Get machine account details",
           "request": {
             "name": "Get machine account details",
@@ -9251,7 +9251,7 @@
           },
           "response": [
             {
-              "id": "9e01329c-12b7-4896-a42c-e3d80197d6d5",
+              "id": "931c5c3f-8bee-4550-bc15-c4d98be0f887",
               "name": "Machine account object.",
               "originalRequest": {
                 "url": {
@@ -9322,7 +9322,7 @@
           }
         },
         {
-          "id": "504873e2-b391-40a7-870b-adb3086d44ba",
+          "id": "55b688b8-c0c3-4775-a62b-70c47ec8d789",
           "name": "Update machine account details",
           "request": {
             "name": "Update machine account details",
@@ -9386,7 +9386,7 @@
           },
           "response": [
             {
-              "id": "d3861314-fd6b-4e54-a089-e3aa19bdbeb0",
+              "id": "f050a511-1388-4435-b166-9d5eb039ff07",
               "name": "Updated machine account object.",
               "originalRequest": {
                 "url": {
@@ -9476,7 +9476,7 @@
       "description": "",
       "item": [
         {
-          "id": "dc3ca70b-967e-494d-8845-459e3fe8dada",
+          "id": "66f9b711-8202-4604-adce-5dec51a515bf",
           "name": "Machine classification config for source",
           "request": {
             "name": "Machine classification config for source",
@@ -9528,7 +9528,7 @@
           },
           "response": [
             {
-              "id": "7c0dd7c7-6bc4-4885-9a25-35e9dd8e68df",
+              "id": "ef42c572-acb1-461a-9326-b32648708cbd",
               "name": "A Config Object",
               "originalRequest": {
                 "url": {
@@ -9600,7 +9600,7 @@
           }
         },
         {
-          "id": "eeef69c2-4f86-43c5-aa4a-047c30c5457f",
+          "id": "467b4b0e-0dec-4cb7-bfcd-0a387a8f2d25",
           "name": "Update source's classification config",
           "request": {
             "name": "Update source's classification config",
@@ -9665,7 +9665,7 @@
           },
           "response": [
             {
-              "id": "c59af1bc-ca1a-4e81-b503-e251ee674a61",
+              "id": "0ad22197-f588-4f0c-8db9-bfd05548e7f3",
               "name": "Updated Machine Classification Config Object.",
               "originalRequest": {
                 "url": {
@@ -9750,7 +9750,7 @@
           }
         },
         {
-          "id": "e18458fd-5b27-4137-a5cd-75355e225fdd",
+          "id": "140939ba-1ac3-42ff-97be-e3e1bdcaaaaf",
           "name": "Delete source's classification config",
           "request": {
             "name": "Delete source's classification config",
@@ -9802,7 +9802,7 @@
           },
           "response": [
             {
-              "id": "d1aa23db-e063-414a-a788-b554560ca282",
+              "id": "e46a0a58-1cc3-46b0-a46b-796c394e2d1a",
               "name": "No content - indicates the request was successful but there is no content to be returned in the response.",
               "originalRequest": {
                 "url": {
@@ -9870,7 +9870,7 @@
       "description": "Use this API to list, view, create, update, and delete machine identities, the non-human identities that own machine accounts. You can also review their accounts, entitlements, and anomalies, and update or delete machine identities in bulk.\n",
       "item": [
         {
-          "id": "5841153a-a7f6-42d9-b534-969223c55ed1",
+          "id": "9e50d632-4517-450f-ac66-4bd11f472e52",
           "name": "List machine identities",
           "request": {
             "name": "List machine identities",
@@ -9955,7 +9955,7 @@
           },
           "response": [
             {
-              "id": "e301ed61-051f-44b6-bbe6-ef35917e869e",
+              "id": "88bda31c-a33b-431a-a1df-280705b51fdb",
               "name": "List of machine identities.",
               "originalRequest": {
                 "url": {
@@ -10060,7 +10060,7 @@
           }
         },
         {
-          "id": "d771d879-d0dc-4717-b003-7402e8003cc6",
+          "id": "3b2dc919-2611-42d9-a0b8-182f03b4e058",
           "name": "Create machine identity",
           "request": {
             "name": "Create machine identity",
@@ -10112,7 +10112,7 @@
           },
           "response": [
             {
-              "id": "2e689369-a153-4a8c-93f2-aa22315e2a2f",
+              "id": "869a681b-6caf-43d1-a3ff-f633ae45781f",
               "name": "Machine Identity created.",
               "originalRequest": {
                 "url": {
@@ -10184,7 +10184,7 @@
           }
         },
         {
-          "id": "82d81ae6-6a96-4546-ab30-2eba4ef8a3ce",
+          "id": "5c514fc3-9827-4d64-afa0-809c8f8cb88f",
           "name": "Get machine identity details",
           "request": {
             "name": "Get machine identity details",
@@ -10235,7 +10235,7 @@
           },
           "response": [
             {
-              "id": "200fef24-7ac6-4344-9366-60a29d4592e0",
+              "id": "15f5ec1a-42ba-4d17-a6f4-fe34190863d0",
               "name": "A machine identity object",
               "originalRequest": {
                 "url": {
@@ -10306,7 +10306,7 @@
           }
         },
         {
-          "id": "b218e279-4d84-4e29-988a-0a62695c10bd",
+          "id": "69288312-b206-4c8f-b3ba-41d7616f7a18",
           "name": "Update machine identity details",
           "request": {
             "name": "Update machine identity details",
@@ -10370,7 +10370,7 @@
           },
           "response": [
             {
-              "id": "85d61c40-d19a-4f30-9b43-b72d116ff632",
+              "id": "05a5bd2c-aade-4da2-84f5-98bd20b96823",
               "name": "Updated Machine Identity object.",
               "originalRequest": {
                 "url": {
@@ -10454,7 +10454,7 @@
           }
         },
         {
-          "id": "64c9897e-ea79-4ffc-b213-a1cb78440e28",
+          "id": "a436a01f-fa04-46cc-a79f-b50665918098",
           "name": "Delete machine identity",
           "request": {
             "name": "Delete machine identity",
@@ -10505,7 +10505,7 @@
           },
           "response": [
             {
-              "id": "678303f1-8a0f-4c40-af53-beca72d42663",
+              "id": "cb8268df-132c-4d19-b5f0-747cc8d40f8c",
               "name": "The machine identity was deleted. The response has no body.",
               "originalRequest": {
                 "url": {
@@ -10566,7 +10566,7 @@
           }
         },
         {
-          "id": "59d19358-5bde-4764-a385-1438a9c99e8e",
+          "id": "e7dbf2bf-fabd-4e3f-a52b-6fcfd5ee0db0",
           "name": "List machine identity anomalies",
           "request": {
             "name": "List machine identity anomalies",
@@ -10655,7 +10655,7 @@
           },
           "response": [
             {
-              "id": "d39fb7d4-87ba-4cc8-aa33-e742c0cd61f4",
+              "id": "6027ddc3-be82-49f7-ac8f-d68a81a9f8cf",
               "name": "List of anomalies for the machine identity.",
               "originalRequest": {
                 "url": {
@@ -10759,7 +10759,7 @@
                     "type": "text/plain"
                   },
                   "key": "x-total-count",
-                  "value": "3656"
+                  "value": "455"
                 }
               ],
               "body": "[\n  {\n    \"id\": \"rule-anom-001\",\n    \"anomalyType\": \"unsanctioned_app\",\n    \"description\": \"Agent accessed an unsanctioned application.\",\n    \"ruleId\": \"rule-tool-usage\",\n    \"dataSources\": [\n      \"SENTINEL\"\n    ],\n    \"detectedAt\": \"2026-07-13T10:14:00Z\",\n    \"evidence\": {\n      \"source\": \"SENTINEL\",\n      \"timestamp\": {\n        \"at\": \"2026-07-13T10:14:00Z\",\n        \"from\": \"2026-07-13T09:00:00Z\"\n      },\n      \"agentAttributeType\": \"shell_exec\",\n      \"agentAttributeValue\": \"curl external.example.com\",\n      \"baseline\": {\n        \"uiFeatureName\": \"outbound_volume\",\n        \"windowSize\": 7,\n        \"values\": [\n          3,\n          5,\n          4,\n          6,\n          5,\n          7,\n          5\n        ],\n        \"rawValue\": [\n          \"3\",\n          \"5\",\n          \"4\",\n          \"6\",\n          \"5\",\n          \"7\",\n          \"5\"\n        ],\n        \"upperBound\": [\n          8,\n          8.2,\n          8.1,\n          8.5,\n          8.3,\n          8.6,\n          8.4\n        ],\n        \"lowerBound\": [\n          1,\n          1.2,\n          1.1,\n          1.5,\n          1.3,\n          1.6,\n          1.4\n        ],\n        \"minimumValue\": 0,\n        \"fprValue\": 0.01\n      }\n    }\n  },\n  {\n    \"id\": \"rule-anom-001\",\n    \"anomalyType\": \"unsanctioned_app\",\n    \"description\": \"Agent accessed an unsanctioned application.\",\n    \"ruleId\": \"rule-tool-usage\",\n    \"dataSources\": [\n      \"SENTINEL\"\n    ],\n    \"detectedAt\": \"2026-07-13T10:14:00Z\",\n    \"evidence\": {\n      \"source\": \"SENTINEL\",\n      \"timestamp\": {\n        \"at\": \"2026-07-13T10:14:00Z\",\n        \"from\": \"2026-07-13T09:00:00Z\"\n      },\n      \"agentAttributeType\": \"shell_exec\",\n      \"agentAttributeValue\": \"curl external.example.com\",\n      \"baseline\": {\n        \"uiFeatureName\": \"outbound_volume\",\n        \"windowSize\": 7,\n        \"values\": [\n          3,\n          5,\n          4,\n          6,\n          5,\n          7,\n          5\n        ],\n        \"rawValue\": [\n          \"3\",\n          \"5\",\n          \"4\",\n          \"6\",\n          \"5\",\n          \"7\",\n          \"5\"\n        ],\n        \"upperBound\": [\n          8,\n          8.2,\n          8.1,\n          8.5,\n          8.3,\n          8.6,\n          8.4\n        ],\n        \"lowerBound\": [\n          1,\n          1.2,\n          1.1,\n          1.5,\n          1.3,\n          1.6,\n          1.4\n        ],\n        \"minimumValue\": 0,\n        \"fprValue\": 0.01\n      }\n    }\n  }\n]",
@@ -10773,7 +10773,7 @@
           }
         },
         {
-          "id": "00b1d12a-1965-4ff0-8bd2-346470d03c62",
+          "id": "2aa4c4b9-caec-43dc-8274-69be3a79b5dd",
           "name": "Delete AI agent asynchronously",
           "request": {
             "name": "Delete AI agent asynchronously",
@@ -10825,7 +10825,7 @@
           },
           "response": [
             {
-              "id": "64e60da3-31ad-41ab-8f07-319f8b0601e2",
+              "id": "6d7402fa-ce62-4be8-9c40-d013aaa46ab9",
               "name": "Status of the deletion task. The body is empty when the AI agent was deleted immediately.",
               "originalRequest": {
                 "url": {
@@ -10897,7 +10897,7 @@
           }
         },
         {
-          "id": "c202b143-33d7-40aa-b99a-78c84dead50d",
+          "id": "1b81c838-8c5d-41e2-80d1-1e90fa5a33df",
           "name": "Get unsanctioned application anomaly summary",
           "request": {
             "name": "Get unsanctioned application anomaly summary",
@@ -10938,7 +10938,7 @@
           },
           "response": [
             {
-              "id": "032e27d5-4d05-45fb-afb6-f432e2603d5b",
+              "id": "0a7c12d2-95bf-4b48-9f23-ed85c05cd9bf",
               "name": "Unsanctioned application anomaly summary.",
               "originalRequest": {
                 "url": {
@@ -10999,7 +10999,7 @@
           }
         },
         {
-          "id": "82bbe670-1d60-4c82-96b9-3198fc53b51a",
+          "id": "0d407d0a-9eac-421a-9f50-f7d1df0c75cb",
           "name": "Get owner machine identity counts",
           "request": {
             "name": "Get owner machine identity counts",
@@ -11049,7 +11049,7 @@
           },
           "response": [
             {
-              "id": "1764c16a-fb98-463c-81d2-4356d74912ee",
+              "id": "5c7b39a2-8b76-42e6-aeb7-91d4e8413060",
               "name": "Machine identity and machine account counts for the owner.",
               "originalRequest": {
                 "url": {
@@ -11119,7 +11119,7 @@
           }
         },
         {
-          "id": "9f0e1eaa-77fa-436d-bb8c-ba9a74593be7",
+          "id": "0725b810-6e28-4418-a589-aee92d821e1f",
           "name": "Get AI agent counts",
           "request": {
             "name": "Get AI agent counts",
@@ -11159,7 +11159,7 @@
           },
           "response": [
             {
-              "id": "a4f46f17-e418-47ac-8dc0-8bc411d2a0a5",
+              "id": "7c009508-1daa-4bda-a044-3cb9c36a3af4",
               "name": "AI agent summary counts.",
               "originalRequest": {
                 "url": {
@@ -11219,7 +11219,7 @@
           }
         },
         {
-          "id": "5e98bc28-c1d2-4704-a383-59fbebb42bb4",
+          "id": "7a89c8b5-c1fa-4037-93a5-52f3a7ed39c3",
           "name": "Get application counts",
           "request": {
             "name": "Get application counts",
@@ -11259,7 +11259,7 @@
           },
           "response": [
             {
-              "id": "038e9c5b-31b4-4f90-a2a6-9775a4bea9a4",
+              "id": "2944987b-4f51-491a-80ca-f758e3dcb638",
               "name": "Application summary counts.",
               "originalRequest": {
                 "url": {
@@ -11319,7 +11319,7 @@
           }
         },
         {
-          "id": "d9a94c1d-3071-4d2a-8ea0-f564775faede",
+          "id": "ed2c803f-3566-4209-b0a0-214408f85d27",
           "name": "Get daily non-human entity counts",
           "request": {
             "name": "Get daily non-human entity counts",
@@ -11388,7 +11388,7 @@
           },
           "response": [
             {
-              "id": "4a45bf3e-e5ff-417a-b552-0ab1ad738d0b",
+              "id": "95f12a9a-6863-4d02-bfbc-94f49c836c7d",
               "name": "Daily counts for the window.",
               "originalRequest": {
                 "url": {
@@ -11477,7 +11477,7 @@
           }
         },
         {
-          "id": "6f262c1b-3c2d-4a01-bb0a-0fdc343d6336",
+          "id": "6174d279-31e4-4674-bb60-68da14ba508a",
           "name": "List machine identities",
           "request": {
             "name": "List machine identities",
@@ -11562,7 +11562,7 @@
           },
           "response": [
             {
-              "id": "b53c4812-fdea-415c-8021-c88be4c267f3",
+              "id": "b1783a84-1edd-461e-9730-916cb0856bca",
               "name": "List of machine identities.",
               "originalRequest": {
                 "url": {
@@ -11667,7 +11667,7 @@
           }
         },
         {
-          "id": "c6e1b935-72e3-453b-b164-723c5fb7c2e6",
+          "id": "b89e789c-e056-4fdc-8c23-97b91db728ca",
           "name": "Create machine identity",
           "request": {
             "name": "Create machine identity",
@@ -11719,7 +11719,7 @@
           },
           "response": [
             {
-              "id": "ce9f971f-e4b2-4f00-9111-4f119cc57a28",
+              "id": "03d0a7d2-ba05-4b27-95cd-1eb14f26b008",
               "name": "Machine identity created (same schema family as v2 GET/PATCH).",
               "originalRequest": {
                 "url": {
@@ -11791,7 +11791,7 @@
           }
         },
         {
-          "id": "69860742-9a6a-4c4c-87dd-0d42d5017384",
+          "id": "644a4672-64fe-42e6-8905-831a89ab73a3",
           "name": "Get machine identity details",
           "request": {
             "name": "Get machine identity details",
@@ -11842,7 +11842,7 @@
           },
           "response": [
             {
-              "id": "ba25bae0-b0b7-4781-ac92-5896084637c5",
+              "id": "814193d9-09d8-467e-98b6-305d5a39f383",
               "name": "A machine identity object.",
               "originalRequest": {
                 "url": {
@@ -11913,7 +11913,7 @@
           }
         },
         {
-          "id": "8b89ec22-0291-474e-bd03-852396969650",
+          "id": "36c01b93-78ae-4127-9b20-96099ea86b6f",
           "name": "Partial update of machine identity",
           "request": {
             "name": "Partial update of machine identity",
@@ -11977,7 +11977,7 @@
           },
           "response": [
             {
-              "id": "8efa3dc1-ec37-44b7-a668-2328671af116",
+              "id": "4653d95b-19b1-4f33-9ac4-bb4a392a5c20",
               "name": "Updated machine identity object.",
               "originalRequest": {
                 "url": {
@@ -12061,7 +12061,7 @@
           }
         },
         {
-          "id": "1059746b-9a28-462e-abd2-3dfbf7182cad",
+          "id": "0cd969e0-aa7c-4071-a4e9-51c184034e6e",
           "name": "Delete machine identity",
           "request": {
             "name": "Delete machine identity",
@@ -12112,7 +12112,7 @@
           },
           "response": [
             {
-              "id": "f63c5acc-6da8-4d22-ada2-e901560dd16d",
+              "id": "0676aca6-9a45-455b-8e3d-6cf88971b8a0",
               "name": "The machine identity was deleted. The response has no body.",
               "originalRequest": {
                 "url": {
@@ -12173,7 +12173,7 @@
           }
         },
         {
-          "id": "c9a284c4-780d-4c1e-8ab9-a6d36d427a2a",
+          "id": "2d1f8093-17ef-4c55-9547-7703d6facb2d",
           "name": "Delete AI agent asynchronously",
           "request": {
             "name": "Delete AI agent asynchronously",
@@ -12225,7 +12225,7 @@
           },
           "response": [
             {
-              "id": "f64bbb69-de56-4860-91bd-bd0442499028",
+              "id": "6ce1bb68-19c0-4437-928c-698cbdfe5fba",
               "name": "Status of the deletion task. The body is empty when the AI agent was deleted immediately.",
               "originalRequest": {
                 "url": {
@@ -12297,7 +12297,7 @@
           }
         },
         {
-          "id": "20321753-443d-4d1c-938e-092414c33509",
+          "id": "62eb1662-151e-4d7b-a642-5b4d56b6455a",
           "name": "List linked machine accounts",
           "request": {
             "name": "List linked machine accounts",
@@ -12395,7 +12395,7 @@
           },
           "response": [
             {
-              "id": "7e006f76-8996-4963-ab24-56a4e760e73f",
+              "id": "b94c1d3a-0cbc-469f-8a9c-9438cf220e79",
               "name": "List of machine accounts linked to the machine identity.",
               "originalRequest": {
                 "url": {
@@ -12513,7 +12513,7 @@
           }
         },
         {
-          "id": "ce3ca930-9666-4466-9085-0fd67eb8b916",
+          "id": "958cd7d5-835a-42d8-b4d3-bcecbddf07e9",
           "name": "List machine identity capabilities",
           "request": {
             "name": "List machine identity capabilities",
@@ -12565,7 +12565,7 @@
           },
           "response": [
             {
-              "id": "5f014862-cf1e-4bb5-a780-eab4c5dc65c5",
+              "id": "df745f11-0858-4566-bc55-129f5132f161",
               "name": "List of capabilities linked to the machine identity.",
               "originalRequest": {
                 "url": {
@@ -12637,7 +12637,7 @@
           }
         },
         {
-          "id": "065ec9d1-a35d-4839-abf3-6e2e72484276",
+          "id": "df8258df-deea-49a3-b00c-3239ac27aef5",
           "name": "List machine identity entitlements",
           "request": {
             "name": "List machine identity entitlements",
@@ -12735,7 +12735,7 @@
           },
           "response": [
             {
-              "id": "1e6a31fe-5821-4feb-9f2f-73933534e2a9",
+              "id": "9b965707-1692-4a05-83da-0b8e46719b98",
               "name": "List of entitlements of the machine identity.",
               "originalRequest": {
                 "url": {
@@ -12853,7 +12853,7 @@
           }
         },
         {
-          "id": "e36a0c4f-5e61-4c99-9787-f3c83efce577",
+          "id": "2e0d6847-d37e-4cc5-9023-361dac8d2ea9",
           "name": "Get AI agent counts",
           "request": {
             "name": "Get AI agent counts",
@@ -12893,7 +12893,7 @@
           },
           "response": [
             {
-              "id": "2f9413b1-bd05-4236-a85b-d59a09c4a7aa",
+              "id": "337d6d3a-2d90-41dc-aa1b-22502b8699ba",
               "name": "AI agent summary counts.",
               "originalRequest": {
                 "url": {
@@ -12953,7 +12953,7 @@
           }
         },
         {
-          "id": "73996929-7ad5-4e17-aa19-54e437364f35",
+          "id": "90a48b9f-6b9e-4f5a-92ee-380c961235eb",
           "name": "Get application counts",
           "request": {
             "name": "Get application counts",
@@ -12993,7 +12993,7 @@
           },
           "response": [
             {
-              "id": "17ccaa50-0e45-4dd5-8390-8dadae7c2268",
+              "id": "b298c4b7-1e48-4e8a-90c1-6d731c34e2df",
               "name": "Application summary counts.",
               "originalRequest": {
                 "url": {
@@ -13053,7 +13053,7 @@
           }
         },
         {
-          "id": "26fa6b4c-1ccb-44d8-bef9-c75e47c9ca74",
+          "id": "e12cf569-e1a9-4614-822f-6c42596bf1d2",
           "name": "List AI agent hostnames",
           "request": {
             "name": "List AI agent hostnames",
@@ -13121,7 +13121,7 @@
           },
           "response": [
             {
-              "id": "43ca8d6c-2561-46c2-ab2e-f90715ed66b4",
+              "id": "67ccddf0-30b1-4e0d-a15f-94d08c09ce1c",
               "name": "A page of AI agent hostnames.",
               "originalRequest": {
                 "url": {
@@ -13209,7 +13209,7 @@
           }
         },
         {
-          "id": "d23a6d5c-b8fb-42e5-a4d1-4a7daf8e0201",
+          "id": "4e35c97a-1789-45f1-be23-75a6728ca70f",
           "name": "Bulk update machine identities",
           "request": {
             "name": "Bulk update machine identities",
@@ -13262,7 +13262,7 @@
           },
           "response": [
             {
-              "id": "6c7f1e27-3f01-429a-a9ce-fc5ab5e9d5f7",
+              "id": "9be890b8-83c1-4f3f-ab4d-2aad2a57e28b",
               "name": "A result for each requested machine identity ID.",
               "originalRequest": {
                 "url": {
@@ -13335,7 +13335,7 @@
           }
         },
         {
-          "id": "a50ead06-1e94-439c-8abd-c7adfdba79f3",
+          "id": "997ce786-994e-457e-b626-3955ced74ce4",
           "name": "Bulk delete machine identities",
           "request": {
             "name": "Bulk delete machine identities",
@@ -13388,7 +13388,7 @@
           },
           "response": [
             {
-              "id": "51f040e2-daad-4c6b-8202-44a33a9395bf",
+              "id": "ead9f221-77c1-41ca-9e09-7cc4052b5d24",
               "name": "A result for each requested machine identity ID.",
               "originalRequest": {
                 "url": {
@@ -13461,7 +13461,7 @@
           }
         },
         {
-          "id": "489d6f92-5803-49f0-b1a5-01967b0e81ce",
+          "id": "417fcdfe-020e-4266-94c4-22d639ee77e3",
           "name": "List ownership correlation configs",
           "request": {
             "name": "List ownership correlation configs",
@@ -13562,7 +13562,7 @@
           },
           "response": [
             {
-              "id": "1f812593-eca8-4de7-9892-33ee3253a80f",
+              "id": "e82889c2-d699-4d68-89e0-82ec7bc2aa8a",
               "name": "List of correlation configs.",
               "originalRequest": {
                 "url": {
@@ -13683,7 +13683,7 @@
           }
         },
         {
-          "id": "85e5104d-c1bd-48b1-a8df-2a13df119f26",
+          "id": "83610e3e-81e0-47f8-bb66-951f0ac7b7b4",
           "name": "Get ownership correlation config",
           "request": {
             "name": "Get ownership correlation config",
@@ -13758,7 +13758,7 @@
           },
           "response": [
             {
-              "id": "1cd5f7dc-97b0-429b-b101-5fc3fe4a1dc7",
+              "id": "04ffeb75-f64e-42b4-81c4-14281166f339",
               "name": "The requested correlation config.",
               "originalRequest": {
                 "url": {
@@ -13853,7 +13853,7 @@
           }
         },
         {
-          "id": "1e707e37-021f-4c31-a943-57771c87ccb5",
+          "id": "e3b577f2-2836-4441-8a6d-db8fa9f3f93b",
           "name": "Patch ownership correlation config",
           "request": {
             "name": "Patch ownership correlation config",
@@ -13941,7 +13941,7 @@
           },
           "response": [
             {
-              "id": "855a40fa-9c79-42a1-bd99-b7882095147a",
+              "id": "66100d02-2841-4e82-9abf-5c991aa5b100",
               "name": "The updated correlation config.",
               "originalRequest": {
                 "url": {
@@ -14049,7 +14049,7 @@
           }
         },
         {
-          "id": "ad28e337-7986-4fff-b9be-b4d9240d6c79",
+          "id": "d17a2b8c-1a50-4b19-a44c-52f592f16a0a",
           "name": "Delete ownership correlation config",
           "request": {
             "name": "Delete ownership correlation config",
@@ -14124,7 +14124,7 @@
           },
           "response": [
             {
-              "id": "fdd7ebe2-c5a2-434e-92ff-b9b434c2a519",
+              "id": "508195f8-2451-4c37-bd75-b32310b229f1",
               "name": "No content - indicates the request was successful but there is no content to be returned in the response.",
               "originalRequest": {
                 "url": {
@@ -14209,7 +14209,7 @@
           }
         },
         {
-          "id": "632b6f0c-c391-49f8-a646-5c3922b5c29c",
+          "id": "97ec059e-4ef0-486b-b94a-e1b18eb8bb4d",
           "name": "Start machine identity aggregation",
           "request": {
             "name": "Start machine identity aggregation",
@@ -14274,7 +14274,7 @@
           },
           "response": [
             {
-              "id": "cbdd17e8-e32e-46a2-a81f-9fe15d53b79d",
+              "id": "032068c4-ad1a-40d9-9b65-966a75bff783",
               "name": "Machine Identity Aggregation was started successfully.",
               "originalRequest": {
                 "url": {
@@ -14359,7 +14359,7 @@
           }
         },
         {
-          "id": "1776b03c-79e3-4625-a335-58fd24e08ba5",
+          "id": "58a31d60-a18d-4bc3-b98b-0cdb6e2132a2",
           "name": "List machine identity's user entitlements",
           "request": {
             "name": "List machine identity's user entitlements",
@@ -14444,7 +14444,7 @@
           },
           "response": [
             {
-              "id": "75a52fe5-ecb7-460b-be28-3f820f74c2ac",
+              "id": "25a14065-e967-4851-8c11-9e5b9efdd1c1",
               "name": "List of machine identity user entitlements.",
               "originalRequest": {
                 "url": {
@@ -14555,7 +14555,7 @@
       "description": "Use this API to implement machine identity lifecycle action functionality.\nWith this functionality in place, administrators and machine identity owners can activate or deactivate machine identities, track the approval and provisioning status of each request, and cancel requests before provisioning starts.\n\nA lifecycle action is a request to change whether a machine identity is active.\nFor example, an administrator may deactivate an agent while a security review is in progress, and then activate it again once the review is complete.\n\nLifecycle actions are currently supported only for machine identities of type Agent.\n",
       "item": [
         {
-          "id": "85a2376b-09f4-4ccd-85b2-e77109602489",
+          "id": "d43d0ee8-c84f-412a-92de-ea95ddd20921",
           "name": "Submit machine identity lifecycle action",
           "request": {
             "name": "Submit machine identity lifecycle action",
@@ -14620,7 +14620,7 @@
           },
           "response": [
             {
-              "id": "c2b0dabe-f579-4007-8fa1-f52ed63eec6b",
+              "id": "172f884a-11e3-426a-a155-252e00ff2c3a",
               "name": "Accepted. The lifecycle request was created.",
               "originalRequest": {
                 "url": {
@@ -14705,7 +14705,7 @@
           }
         },
         {
-          "id": "749beb0a-9b63-4a8e-b7fa-e443f8f4f86d",
+          "id": "28a76fb1-9d2e-4a17-a172-c4516ee43bb2",
           "name": "List machine identity lifecycle actions",
           "request": {
             "name": "List machine identity lifecycle actions",
@@ -14791,7 +14791,7 @@
           },
           "response": [
             {
-              "id": "bb79de6b-4060-4cee-a34a-6c6422d358f2",
+              "id": "b81f89b5-7a35-4203-9467-992d2e72be70",
               "name": "Lifecycle action requests that you submitted.",
               "originalRequest": {
                 "url": {
@@ -14892,7 +14892,7 @@
                     "type": "text/plain"
                   },
                   "key": "X-Total-Count",
-                  "value": "1013"
+                  "value": "7390"
                 },
                 {
                   "disabled": true,
@@ -14915,7 +14915,7 @@
           }
         },
         {
-          "id": "c1a33c64-f928-46f5-9b68-83136292eb72",
+          "id": "b520abe3-3a9c-4b4c-8ed6-bec4f0eb90f3",
           "name": "Get machine identity lifecycle action",
           "request": {
             "name": "Get machine identity lifecycle action",
@@ -14967,7 +14967,7 @@
           },
           "response": [
             {
-              "id": "5fe0490a-1319-45f1-9e83-5344df72df3b",
+              "id": "b31be4f4-9d5c-43b4-9e73-bca410050c23",
               "name": "The lifecycle action request.",
               "originalRequest": {
                 "url": {
@@ -15039,7 +15039,7 @@
           }
         },
         {
-          "id": "2e7ada70-45de-415d-86ef-127e1d618ad6",
+          "id": "52ff885b-e224-4c2e-9a89-bd0a73f8e019",
           "name": "Cancel machine identity lifecycle action",
           "request": {
             "name": "Cancel machine identity lifecycle action",
@@ -15105,7 +15105,7 @@
           },
           "response": [
             {
-              "id": "f7254bdc-1821-47d2-8889-d6914bfb10bb",
+              "id": "470c2011-0a70-4e66-b28a-adc6e2c803f2",
               "name": "Accepted. The lifecycle request cancel was accepted.",
               "originalRequest": {
                 "url": {
@@ -15197,7 +15197,7 @@
       "description": "Use this API to get reference data about machine identities, such as the machine identity subtypes available in the tenant. Use these values to build filters and forms for machine identities.\n",
       "item": [
         {
-          "id": "40e1fb46-2fef-4363-aa96-e9c59d5d1c65",
+          "id": "a6323b61-bac0-4f77-962f-94b427646d28",
           "name": "List machine identity subtypes",
           "request": {
             "name": "List machine identity subtypes",
@@ -15237,7 +15237,7 @@
           },
           "response": [
             {
-              "id": "6f03b83d-4e2b-44db-b497-18143678aa5a",
+              "id": "f2a266d4-6295-4cd8-9695-57d1200e56d2",
               "name": "List of machine identity subtypes.",
               "originalRequest": {
                 "url": {
@@ -15303,7 +15303,7 @@
       "description": "Use this API to get the identity and account attributes you can use as targets when you map source attributes for machine account classification. The lists tell you which attribute names a mapping can write to before you configure it.\n",
       "item": [
         {
-          "id": "16b78d3c-10c0-4fca-b67f-00a1f690c00c",
+          "id": "aa6e4a9a-1cf1-4dae-b3ce-1ff85258406f",
           "name": "List target identity attributes",
           "request": {
             "name": "List target identity attributes",
@@ -15343,7 +15343,7 @@
           },
           "response": [
             {
-              "id": "f8f11406-4e68-4d42-81ba-49860f3a7767",
+              "id": "e69240b5-0511-4a1f-a896-d1a1a7047dce",
               "name": "Target identity attributes.",
               "originalRequest": {
                 "url": {
@@ -15403,7 +15403,7 @@
           }
         },
         {
-          "id": "44105f68-fe6a-4b38-8ded-ab78c0c045cc",
+          "id": "668e8e83-2669-4e34-bf60-96bef1808278",
           "name": "List target account attributes",
           "request": {
             "name": "List target account attributes",
@@ -15443,7 +15443,7 @@
           },
           "response": [
             {
-              "id": "143d895e-cbc1-44bc-badf-2d04cfece9f1",
+              "id": "a6a31e28-137d-4781-86df-ea641d83ac90",
               "name": "Target account attributes.",
               "originalRequest": {
                 "url": {
@@ -15509,7 +15509,7 @@
       "description": "Use this API to implement personal access token (PAT) functionality. \nWith this functionality in place, users can use PATs as an alternative to passwords for authentication in SailPoint Identity Security. \n\nPATs embed user information into the client ID and secret. \nThis replaces the API clients' need to store and provide a username and password to establish a connection, improving SailPoint Identity Security organizations' integration security. \n\nIn SailPoint Identity Security, users can do the following to create and manage their PATs: Select the dropdown menu under their names, select Preferences, and then select Personal Access Tokens. \nThey must then provide a description about the token's purpose. \nThey can then select 'Create Token' at the bottom of the page to generate and view the Secret and Client ID. \n\nRefer to [Managing Personal Access Tokens](https://documentation.sailpoint.com/saas/help/common/api_keys.html?h=token#generating-a-personal-access-token) for more information about PATs.\n",
       "item": [
         {
-          "id": "ae9ff2c1-5e51-43ad-8da5-9e8f8cdb1874",
+          "id": "5e8a50fe-7541-4d06-afdc-199dbda21723",
           "name": "List personal access tokens",
           "request": {
             "name": "List personal access tokens",
@@ -15558,7 +15558,7 @@
           },
           "response": [
             {
-              "id": "d95726ae-8d18-4baf-8aad-3c6459bacdbf",
+              "id": "576f203d-56b8-4f4a-bec7-4e9bce938f01",
               "name": "List of personal access tokens.",
               "originalRequest": {
                 "url": {
@@ -15627,7 +15627,7 @@
           }
         },
         {
-          "id": "5941475f-07a7-4172-8a89-39905865b99b",
+          "id": "194819d4-b310-4afb-91e2-86e483f3016f",
           "name": "Create personal access token",
           "request": {
             "name": "Create personal access token",
@@ -15670,7 +15670,7 @@
           },
           "response": [
             {
-              "id": "e2e4f089-bf80-4323-99e9-c33b76d3c7bc",
+              "id": "c3d56686-14e8-4c91-b0f6-587c959c9c82",
               "name": "Created. Note - this is the only time Personal Access Tokens' secret attribute will be displayed.",
               "originalRequest": {
                 "url": {
@@ -15733,7 +15733,7 @@
           }
         },
         {
-          "id": "508e05b7-9be6-4216-b7a3-5508ae35ddf9",
+          "id": "0cbe5404-3234-4100-95b2-51eb2d724687",
           "name": "Patch personal access token",
           "request": {
             "name": "Patch personal access token",
@@ -15788,7 +15788,7 @@
           },
           "response": [
             {
-              "id": "20d912f7-cf69-45d7-9f48-8ca6eeca73c6",
+              "id": "b361ad12-5f12-4ee5-8cfa-92677e31b1ef",
               "name": "Indicates the PATCH operation succeeded, and returns the PAT's new representation.",
               "originalRequest": {
                 "url": {
@@ -15863,7 +15863,7 @@
           }
         },
         {
-          "id": "5dfb2ecc-f413-4957-a73f-331add6a631e",
+          "id": "48231290-cf7a-4239-99f6-fdb21704a608",
           "name": "Delete personal access token",
           "request": {
             "name": "Delete personal access token",
@@ -15905,7 +15905,7 @@
           },
           "response": [
             {
-              "id": "e1efb142-d3dd-4992-a044-c62c529d7bf8",
+              "id": "6abc1dbb-ba07-45ef-be62-4869376a6b9d",
               "name": "No content.",
               "originalRequest": {
                 "url": {
@@ -15957,7 +15957,7 @@
           }
         },
         {
-          "id": "882909df-ca3c-4709-99ab-8f47fa70c958",
+          "id": "ab30c757-e6e0-4ae5-83c0-20896b7a93dc",
           "name": "Bulk update personal access tokens",
           "request": {
             "name": "Bulk update personal access tokens",
@@ -16001,7 +16001,7 @@
           },
           "response": [
             {
-              "id": "e3fe2fbd-c2c7-4399-ba36-fe3f5844c61e",
+              "id": "014884ad-43ac-4fa2-b3b6-52b5ec5f9802",
               "name": "The bulk update succeeded. Returns the updated representation of each personal access token, sorted by `id`.",
               "originalRequest": {
                 "url": {
@@ -16071,7 +16071,7 @@
       "description": "Use this API to list machine identities with a reduced, public-safe payload for catalog and request workflows.\nResponses always include `id`, `name`, and `description`. When your tenant returns enriched public machine identity data, responses also include `subtype` and the primary `owner` (`id`, `name`, and `email`). When those enriched fields are not enabled for your tenant, `subtype` and `owner` are omitted or null and requests that filter or sort on `subtype` or filter on `owner.id`/`owner` return `400 Bad Request`.\n",
       "item": [
         {
-          "id": "bbe83e08-1295-4010-9a24-861145ff8d39",
+          "id": "0855e815-bb0a-496d-b283-e3af2a60e98b",
           "name": "List public machine identities",
           "request": {
             "name": "List public machine identities",
@@ -16156,7 +16156,7 @@
           },
           "response": [
             {
-              "id": "19c87896-adad-4682-9345-16321282c2a0",
+              "id": "777720cb-9489-4e19-b8d3-868e61e1c927",
               "name": "A list of public machine identity objects.",
               "originalRequest": {
                 "url": {
@@ -16366,7 +16366,7 @@
     }
   ],
   "info": {
-    "_postman_id": "eda9744c-d866-4c44-974b-0afa1cfe99f7",
+    "_postman_id": "03a9237b-1816-49c7-bd48-c3d3f415a797",
     "name": "SailPoint Agentic Fabric API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": {
