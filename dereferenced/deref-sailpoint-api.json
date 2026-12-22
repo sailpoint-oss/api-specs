@@ -34658,7 +34658,7 @@
           "Generic Request Approval Config"
         ],
         "summary": "Patch generic request approval config",
-        "description": "Use this API to update the approval configuration of one scope using a JSON Patch payload. Use the `id` returned\nby the get API.\n\n\nPatchable paths are `/approvalConfig`, which replaces every action at once, and `/approvalConfig/{ACTION}` for each\naction the scope's target type supports. One request can update several actions. `id`, `targetType`, and\n`targetId` identify the scope and can't be patched; a patch that targets any other path returns `400`.\n\n\nTo return an action to the organization-level approval configuration, `remove` it or `replace` it with `{}`.\n\n\nEach configured action uses one scheme:\n\n\n**APPROVAL**: requires `approvers` and `comments`. `approvers` is a comma-separated list of approver tokens:\n`sourceOwner`, `manager`, `machineIdentityPrimaryOwner`, `machineIdentitySecondaryOwners`,\n`machineIdentityAllOwners`, `workgroup:{governanceGroupId}`, and `identity:{identityId}`. For the\n**SUBTYPE** **DELETE** action, `accountOwner` is also allowed. Tokens without an ID can appear at most once, and\nIDs must be unique and must exist. `comments` is one of `ALL`, `APPROVAL`, `REJECTION`, or `OFF`.\n\n\n**WORKFLOW**: requires `workflowId`, the UUID of a workflow. The same workflow can't be used for more than one\naction. When workflow approvals are enabled for the tenant, the workflow must exist, be enabled, and use the\ntrigger for its action (`idn:machine-identity-activate` for ACTIVATE, `idn:machine-identity-deactivate` for\nDEACTIVATE).\n\n\nThe **GLOBAL** scope only accepts the **WORKFLOW** scheme.\n\n\nThe ID must be a UUID; any other value returns `400`. When no approval configuration exists for the ID, this API\nreturns `404`.\n\n\nWhen agentic identity provisioning is not enabled for the tenant, this API returns `404`. When this API is not\nenabled for the tenant, it returns `403`.\n",
+        "description": "Use this API to update the approval configuration of one scope using a JSON Patch payload. Use the `id` returned\nby the get API.\n\n\nPatchable paths are `/approvalConfig`, which replaces every action at once, and `/approvalConfig/{ACTION}` for each\naction the scope's target type supports. One request can update several actions. `id`, `targetType`, and\n`targetId` identify the scope and can't be patched; a patch that targets any other path returns `400`.\n\n\nTo return an action to the organization-level approval configuration, `remove` it or `replace` it with `{}`.\n\n\nEach configured action uses one scheme:\n\n\n**APPROVAL**: requires `approvers` and `comments`. `approvers` is a comma-separated list of approver tokens:\n`sourceOwner`, `manager`, `machineIdentityPrimaryOwner`, `machineIdentitySecondaryOwners`,\n`machineIdentityAllOwners`, `workgroup:{governanceGroupId}`, and `identity:{identityId}`. For the\n**SUBTYPE** **DELETE** action, `accountOwner` is also allowed. Tokens without an ID can appear at most once, and\nIDs must be unique and must exist. `comments` is one of `ALL`, `APPROVAL`, `REJECTION`, or `OFF`.\n\n\n**WORKFLOW**: requires `workflowId`, the UUID of an enabled workflow that uses the\n`idn:machine-identity-request-submitted` trigger. Supported for `ACTIVATE` and `DEACTIVATE` actions, and the same\nworkflow can be used for both actions.\n\n\nThe **GLOBAL** scope only accepts the **WORKFLOW** scheme.\n\n\nThe ID must be a UUID; any other value returns `400`. When no approval configuration exists for the ID, this API\nreturns `404`.\n\n\nWhen agentic identity provisioning is not enabled for the tenant, this API returns `404`. When this API is not\nenabled for the tenant, it returns `403`.\n",
         "security": [
           {
             "userAuth": [
@@ -34692,10 +34692,10 @@
             "name": "X-SailPoint-Experimental",
             "in": "header",
             "description": "Use this header to enable this experimental API.",
-            "example": true,
+            "example": "true",
             "schema": {
               "type": "string",
-              "default": true
+              "default": "true"
             },
             "required": true
           }
@@ -147852,6 +147852,11 @@
             "type": "string",
             "description": "ID of the approval settings used for the request.",
             "example": "6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa_aws:bedrock:agent-42"
+          },
+          "workflowId": {
+            "type": "string",
+            "description": "ID of the workflow definition used when the request uses the WORKFLOW approval scheme.",
+            "example": "5a7c9e1b-2d4f-4a6c-8e0b-1d3f5a7c9e2b"
           },
           "provisioning": {
             "$ref": "#/components/schemas/lifecycleprovisioning"

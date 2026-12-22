@@ -26402,10 +26402,9 @@ paths:
         IDs must be unique and must exist. `comments` is one of `ALL`, `APPROVAL`, `REJECTION`, or `OFF`.
 
 
-        **WORKFLOW**: requires `workflowId`, the UUID of a workflow. The same workflow can't be used for more than one
-        action. When workflow approvals are enabled for the tenant, the workflow must exist, be enabled, and use the
-        trigger for its action (`idn:machine-identity-activate` for ACTIVATE, `idn:machine-identity-deactivate` for
-        DEACTIVATE).
+        **WORKFLOW**: requires `workflowId`, the UUID of an enabled workflow that uses the
+        `idn:machine-identity-request-submitted` trigger. Supported for `ACTIVATE` and `DEACTIVATE` actions, and the same
+        workflow can be used for both actions.
 
 
         The **GLOBAL** scope only accepts the **WORKFLOW** scheme.
@@ -26438,10 +26437,10 @@ paths:
         - name: X-SailPoint-Experimental
           in: header
           description: Use this header to enable this experimental API.
-          example: true
+          example: 'true'
           schema:
             type: string
-            default: true
+            default: 'true'
           required: true
       requestBody:
         required: true
@@ -109464,6 +109463,10 @@ components:
           type: string
           description: ID of the approval settings used for the request.
           example: 6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa_aws:bedrock:agent-42
+        workflowId:
+          type: string
+          description: ID of the workflow definition used when the request uses the WORKFLOW approval scheme.
+          example: 5a7c9e1b-2d4f-4a6c-8e0b-1d3f5a7c9e2b
         provisioning:
           $ref: '#/components/schemas/lifecycleprovisioning'
     lifecycleactionrequest:
