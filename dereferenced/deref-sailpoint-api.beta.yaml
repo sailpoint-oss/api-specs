@@ -6912,6 +6912,10 @@ paths:
       summary: Create connector rule
       description: |-
         Creates a new connector rule.
+
+        When connector rule changes require approval, the rule is saved as a pending change and the response is `202 Accepted`. Until the change is approved, the rule is not listed and getting it by ID returns `404`.
+
+        Returns `400` when the name is already used by a connector rule or by a pending change, or when connector rule changes are disabled for the tenant.
         A token with ORG_ADMIN authority is required to call this API.
       requestBody:
         required: true
@@ -6927,6 +6931,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ConnectorRuleResponse'
+        '202':
+          description: Connector rule saved as a pending change, waiting for approval.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectorRuleDraftSubmission'
         '400':
           $ref: '#/components/responses/400'
         '401':
@@ -7004,6 +7014,10 @@ paths:
       summary: Update a connector rule
       description: |-
         Updates an existing connector rule with the one provided in the request body. Note that the fields 'id', 'name', and 'type' are immutable.
+
+        When connector rule changes require approval, the change is saved as a pending change and the response is `202 Accepted`. The active rule is not changed until the change is approved.
+
+        Returns `400` when the rule already has a pending change, or when connector rule changes are disabled for the tenant.
         A token with ORG_ADMIN authority is required to call this API.
       operationId: updateConnectorRule
       parameters:
@@ -7030,6 +7044,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ConnectorRuleResponse'
+        '202':
+          description: Connector rule saved as a pending change, waiting for approval.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectorRuleDraftSubmission'
         '400':
           $ref: '#/components/responses/400'
         '401':
@@ -7057,7 +7077,7 @@ paths:
         - Connector Rule Management
       summary: Delete a connector-rule
       description: |-
-        Deletes the connector rule specified by the given ID.
+        Deletes the connector rule specified by the given ID. Returns `400` when the rule has a pending change, or when connector rule changes are disabled for the tenant.
         A token with ORG_ADMIN authority is required to call this API.
       operationId: deleteConnectorRule
       parameters:
@@ -41688,11 +41708,17 @@ components:
           example: firstName
         description:
           type: string
+          nullable: true
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Existing optional field that the client sets. There is no meaningful default (Rule 316).
           description: the description of the argument
           example: the first name of the identity
         type:
           type: string
           nullable: true
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Existing optional field that the client sets. There is no meaningful default (Rule 316).
+            schema-property-names-must-not-be-type: type is the existing wire name. Renaming it would break existing clients (Rule 410).
           description: the programmatic type of the argument
           example: String
       required:
@@ -41730,10 +41756,16 @@ components:
           maxLength: 128
         description:
           type: string
+          nullable: true
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Existing optional field that the client sets. There is no meaningful default (Rule 316).
           description: a description of the rule's purpose
           example: This rule does that
         type:
           type: string
+          x-sailpoint-lint-ignore:
+            schema-enum-values-must-be-upper-snake-case: Existing rule type names are the wire values. Renaming them would break existing clients (Rule 240).
+            schema-property-names-must-not-be-type: type is the existing wire name. Renaming it would break existing clients (Rule 410).
           enum:
             - BuildMap
             - ConnectorAfterCreate
@@ -41760,6 +41792,8 @@ components:
           description: the type of rule
           example: BuildMap
         signature:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Existing optional field that the client sets. There is no meaningful default (Rule 316).
           description: The rule's function signature. Describes the rule's input arguments and output (if any)
           type: object
           required:
@@ -41774,6 +41808,8 @@ components:
         sourceCode:
           $ref: '#/components/schemas/SourceCode'
         attributes:
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Existing optional field that the client sets. There is no meaningful default (Rule 316).
           type: object
           nullable: true
           description: a map of string to objects
@@ -41801,6 +41837,25 @@ components:
               nullable: true
               description: an ISO 8601 UTC timestamp when this rule was last modified
               example: 021-07-22T15:59:23Z
+    ConnectorRuleDraftSubmission:
+      description: ConnectorRuleDraftSubmission
+      type: object
+      title: Connector Rule Draft Submission
+      required:
+        - id
+        - status
+      properties:
+        id:
+          type: string
+          description: The ID of the connector rule. For a new rule, this is the ID the rule has once the change is approved.
+          example: 8113d48c0b914f17b4c6072d4dcb9dfe
+        status:
+          type: string
+          description: Status of the submitted change. `PENDING_REVIEW` means the rule is being reviewed automatically and has not been sent to approvers yet. `PENDING_APPROVAL` means it is waiting for approvers.
+          enum:
+            - PENDING_REVIEW
+            - PENDING_APPROVAL
+          example: PENDING_APPROVAL
     ConnectorRuleUpdateRequest:
       description: ConnectorRuleUpdateRequest
       allOf:
