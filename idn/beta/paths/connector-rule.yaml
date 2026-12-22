@@ -59,6 +59,14 @@ put:
     Updates an existing connector rule with the one provided in the request body.
     Note that the fields 'id', 'name', and 'type' are immutable.
 
+
+    When connector rule changes require approval, the change is saved as a pending change and the response is `202
+    Accepted`. The active rule is not changed until the change is approved.
+
+
+    Returns `400` when the rule already has a pending change, or when connector rule changes are disabled for the
+    tenant.
+
     A token with ORG_ADMIN authority is required to call this API.
 
   operationId: updateConnectorRule
@@ -87,6 +95,12 @@ put:
         application/json:
           schema:
             $ref: '../schemas/ConnectorRuleResponse.yaml'
+    '202':
+      description: Connector rule saved as a pending change, waiting for approval.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/ConnectorRuleDraftSubmission.yaml'
     '400':
       $ref: '../../v3/responses/400.yaml'
     '401':
@@ -115,6 +129,8 @@ delete:
   summary: Delete a connector-rule
   description: >-
     Deletes the connector rule specified by the given ID.
+    Returns `400` when the rule has a pending change, or when connector rule changes are disabled for the
+    tenant.
 
     A token with ORG_ADMIN authority is required to call this API.
 
