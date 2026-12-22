@@ -13,6 +13,7 @@ info:
     name: MIT
     url: https://opensource.org/licenses/MIT
   version: v1
+  x-audience: external-public
 servers:
   - url: https://{tenant}.api.identitynow.com
     description: This is the production API server.
@@ -38,8 +39,6 @@ paths:
     $ref: ./paths/entitlement-connections-v1.yaml
   /entitlement-connections/v1/current-identity:
     $ref: ./paths/entitlement-connections-v1-current-identity.yaml
-  /entitlement-connections/v1/{connectionId}:
-    $ref: ./paths/entitlement-connections-v1-by-connectionid.yaml
 security:
   - userAuth:
       - sp:scopes:all
