@@ -7,7 +7,8 @@ post:
     Queries](https://developer.sailpoint.com/docs/api/standard-collection-parameters#paginating-search-queries) for more
     information about how to implement `searchAfter` paging. The search query itself has a size limitation of
     approximately 800 objects when filtering by large lists of IDs or values (e.g., using `terms` filters with extensive
-    lists).
+    lists). The `query` string can't be longer than 32,000 characters, and longer queries are rejected. To search for a
+    large list of values, split the list across multiple requests.
 
     **Note:** Response fields with an underscore (`_`) prefix, such as `_type` and `_index`, are internal metadata fields. These fields are for SailPoint internal use only and are subject to change without notice. Do not rely on them in your integrations.
   externalDocs:
@@ -113,7 +114,7 @@ post:
             filter-terms:
               $ref: ../examples/filterterms.yaml
       headers:
-        X-Total-Count:
+        x-total-count:
           schema:
             type: integer
           description: The total result count (returned only if the *count* parameter is specified as *true*).
